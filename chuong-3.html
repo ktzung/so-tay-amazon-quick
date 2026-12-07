@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KÍCH HOẠT, ĐĂNG NHẬP VÀ LÀM VIỆC VỚI AGENTS · Chương 3 · Sổ tay Amazon Quick</title>
+<meta name="description" content="Sổ tay này gộp hai mục trùng nhau trong tài liệu gốc (“HƯỚNG DẪN ACTIVE VÀ LOG IN QUICK SUITE” xuất hiện 2 lần, một bản theo luồng IAM Identity Center, một bản…">
+<meta name="theme-color" content="#1c2a3a">
+<link rel="canonical" href="https://ktzung.github.io/so-tay-amazon-quick/chuong-3.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head><body>
+<a class="skip" href="#main">Bỏ qua để vào nội dung</a>
+<header class="topbar">
+ <div class="bar wrap">
+  <a class="brand" href="index.html"><span class="mark">QU</span>
+   <span>Sổ tay Amazon Quick<b>cho nhà giáo Việt Nam</b></span></a>
+  <div class="tools">
+   <button class="btn-search" id="open-search" aria-label="Tìm trong tài liệu">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Tìm</span><kbd>Ctrl K</kbd></button>
+   <button class="btn-theme" id="toggle-theme" aria-label="Đổi nền sáng tối">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+   <button class="btn-menu" id="toggle-nav" aria-expanded="false">Mục lục</button>
+  </div>
+ </div>
+ <nav class="mainnav" id="mainnav"><a href="index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="chuong-1.html">Chương 1</a><a href="chuong-2.html">Chương 2</a><a href="chuong-3.html" aria-current="page">Chương 3</a><a href="chuong-4.html">Chương 4</a><a href="chuong-5.html">Chương 5</a><a href="chuong-6.html">Chương 6</a><a href="chuong-7.html">Chương 7</a><a href="chuong-8.html">Chương 8</a><a href="chuong-9.html">Chương 9</a><a href="chuong-10.html">Chương 10</a><a href="tra-cuu.html">Tra cứu</a><a href="mau-cau-lenh.html">Mẫu &amp; câu lệnh</a></nav>
+</header>
+<div class="search-modal" id="search-modal" hidden>
+ <div class="search-box wrap">
+  <input id="search-input" type="search" placeholder="Tìm cụm từ, ví dụ: subscription, agent hour, SPICE, MCP…" autocomplete="off">
+  <div class="search-results" id="search-results"></div>
+  <p class="search-hint">Esc để đóng · Enter để mở kết quả đầu tiên</p>
+ </div>
+</div>
+<main id="main">
+<section class="ch-banner"><div class="wrap"><span class="ch-ghost">03</span><p class="ch-eyebrow">Chương 3 · Đăng nhập &amp; Agents</p><h1>KÍCH HOẠT, ĐĂNG NHẬP VÀ LÀM VIỆC VỚI AGENTS</h1><p class="ch-lead">Sổ tay này gộp hai mục trùng nhau trong tài liệu gốc (“HƯỚNG DẪN ACTIVE VÀ LOG IN QUICK SUITE” xuất hiện 2 lần, một bản theo luồng IAM Identity Center, một bản…</p><ul class="ch-meta"><li><b>8</b>mục</li><li><b>6</b>bảng</li><li><b>3</b>hộp lưu ý</li><li><b>1</b>khối mã</li><li><b>10</b>ảnh</li></ul></div></section><section class="doc"><div class="wrap"><div class="doc-grid"><nav class="toc" id="toc" aria-label="Mục lục trang này"><p class="toc-title">Mục lục trang này</p><ul><li><a href="#3-1-chon-cua-vao-tai-khoan-quyet-dinh-mot-chieu" class="lvl2">3.1 Chọn cửa vào tài khoản — quyết định một chiều</a><ul></ul></li><li><a href="#3-2-luong-b-nhan-loi-moi-qua-aws-iam-identity-center" class="lvl2">3.2 Luồng B — nhận lời mời qua AWS IAM Identity Center</a><ul><li><a href="#buoc-1-tim-email-loi-moi">Bước 1 · Tìm email lời mời</a></li><li><a href="#buoc-2-accept-va-dat-mat-khau-lan-dau">Bước 2 · Accept và đặt mật khẩu lần đầu</a></li><li><a href="#buoc-3-bind-mfa-bat-buoc-ve-mat-an-ninh-du-to-chuc-chua-ep">Bước 3 · Bind MFA (bắt buộc về mặt an ninh, dù tổ chức chưa…</a></li><li><a href="#buoc-4-vao-quick-tu-access-portal">Bước 4 · Vào Quick từ access portal</a></li><li><a href="#neu-ban-nhan-email-reset-password-thay-vi-email-invitation">Nếu bạn nhận email “reset password” thay vì email invitation</a></li></ul></li><li><a href="#3-3-dang-nhap-truc-tiep-bang-quick-account-name" class="lvl2">3.3 Đăng nhập trực tiếp bằng Quick account name</a><ul><li><a href="#cau-hinh-firewall-proxy-cho-nguoi-dung-cong-ty">Cấu hình firewall / proxy cho người dùng công ty</a></li></ul></li><li><a href="#3-4-agents-hai-loai-mot-cach-goi-moi" class="lvl2">3.4 Agents — hai loại, một cách gọi mới</a><ul><li><a href="#tao-custom-agent-2-duong">Tạo custom agent — 2 đường</a></li></ul></li><li><a href="#3-5-giao-dien-chat-va-thanh-cong-cu-ban-da-doi-chieu-tai-lieu-chinh-th" class="lvl2">3.5 Giao diện chat và thanh công cụ (bản đã đối chiếu tài liệu chính…</a><ul></ul></li><li><a href="#3-6-gioi-han-ky-thuat-cua-agents" class="lvl2">3.6 Giới hạn kỹ thuật của Agents</a><ul></ul></li><li><a href="#3-7-nhung-mo-ta-trong-tai-lieu-goc-can-sua" class="lvl2">3.7 Những mô tả trong tài liệu gốc cần sửa</a><ul></ul></li><li><a href="#3-8-mau-hoi-thoai-thiet-lap-agent-hieu-qua" class="lvl2">3.8 Mẫu hội thoại thiết lập agent hiệu quả</a><ul></ul></li></ul></nav><article class="prose"><section class="sec sec-intro">
+<p><em>Sổ tay này <strong>gộp hai mục trùng nhau</strong> trong tài liệu gốc (“HƯỚNG DẪN ACTIVE VÀ LOG IN QUICK SUITE” xuất hiện 2 lần, một bản theo luồng IAM Identity Center, một bản theo luồng account name). Hai luồng là thật và khác nhau — tách rõ ở Mục 3.2 và 3.3.</em></p>
+<p>Bộ ảnh gốc của luồng kích hoạt: ảnh <code>002</code> → <code>017</code> trong <code>anh/DANH_MUC.md</code>.</p>
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Thuật ngữ xuất hiện trong chương</strong> — chi tiết ở <a href="chuong-9.html">Chương 9</a>/<a href="chuong-10.html">Chương 10</a>: <strong>IAM Identity Center</strong> = dịch vụ AWS cho phép nhân sự đăng nhập sang AWS/app bằng tài khoản công ty → <a class="term-ref" href="chuong-9.html#a-5-iam-identity-center-truoc-day-aws-sso" title="Mở mục giải thích: 9-A.5">9-A.5</a> · <strong>“AWS SSO”</strong> = <strong>nhãn cũ</strong> hiện trong app Authenticator, chính là Identity Center → <a class="term-ref" href="chuong-9.html#a-5-iam-identity-center-truoc-day-aws-sso" title="Mở mục giải thích: 9-A.5">9-A.5</a> · <strong>access portal / start URL</strong> = cổng liệt kê app bạn được dùng (<code>amzn.awsapps.com/start</code>) → <a class="term-ref" href="chuong-9.html#a-5-iam-identity-center-truoc-day-aws-sso" title="Mở mục giải thích: 9-A.5">9-A.5</a> · <strong>invitation</strong> = thư mời gán bạn vào Identity Center, có hạn chấp nhận · <strong>MFA</strong> = xác thực 2 yếu tố; <strong>TOTP</strong> = mã 6 số đổi mỗi 30 giây (lệch giờ điện thoại → mã sai) → <a class="term-ref" href="chuong-9.html#a-14-mfa-totp" title="Mở mục giải thích: 9-A.14">9-A.14</a> · <strong>account name</strong> = tên tài khoản Quick khi đăng nhập trực tiếp (luồng A) khác <strong>AWS account ID</strong> (12 số) → <a class="term-ref" href="chuong-9.html#a-1-aws-account-tai-khoan-aws" title="Mở mục giải thích: 9-A.1">9-A.1</a> · <strong>firewall allowlist / DNS / TLS inspection</strong> = chặn-mở tên miền, phân giải tên, mở khoá kênh HTTPS — nguyên nhân phổ biến của “mạng công ty không vào được Quick” → <a class="term-ref" href="chuong-10.html#phan-h-viet-tat-tra-nhanh" title="Mở mục giải thích: 10-H">10-H</a> · <strong>agent / My Assistant / custom agent</strong> → <a class="term-ref" href="chuong-10.html#phan-d-thuat-ngu-san-pham-amazon-quick" title="Mở mục giải thích: 10-D">10-D</a> · <strong>Instructions</strong> = mô tả công việc của agent (≤50k ký tự) · <strong>Capabilities</strong> = bật/tắt quyền dùng công cụ · <strong>persona</strong> = “vai trò” đóng gói từ hai thứ trên → <a class="term-ref" href="chuong-10.html#phan-d-thuat-ngu-san-pham-amazon-quick" title="Mở mục giải thích: 10-D">10-D</a> · <strong>context (ngữ cảnh)</strong> = mọi thứ AI nhìn thấy khi trả lời → <a class="term-ref" href="chuong-9.html#b-5-prompt-context-ngu-canh-session-phien" title="Mở mục giải thích: 9-B.5">9-B.5</a> · <strong>session (hội thoại)</strong> = chuỗi hội thoại giữ context, trần 3 phiên đồng thời — <strong>khác</strong> “session 30 phút” dùng tính phí Reader ở 10-E · <strong>Knowledge mode</strong> = chọn AI được đọc kho nào (All / Selected / Off) · <strong>slash command</strong> = lệnh gõ <code>/</code> để điều khiển hội thoại (<code>/clear</code> xoá context, <code>/compact</code> nén) → <a class="term-ref" href="chuong-9.html#b-5-prompt-context-ngu-canh-session-phien" title="Mở mục giải thích: 9-B.5">9-B.5</a> · <strong>quota</strong> = trần kỹ thuật kèm hạn mức dùng · <strong>Limit Profile / agent hour</strong> = van chặn chi và đơn vị đo → <a class="term-ref" href="chuong-2.html#2-3-agent-hours-dong-tien-tieu-dung-ai" title="Mở mục giải thích: 2.3">2.3</a>, 10-F.</p>
+</div></aside>
+<hr/>
+</section><section class="sec"><h2 id="3-1-chon-cua-vao-tai-khoan-quyet-dinh-mot-chieu">3.1 Chọn cửa vào tài khoản — quyết định một chiều</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th><strong>Nhóm A: đăng ký bằng email / social</strong></th>
+<th><strong>Nhóm B: đăng ký qua AWS Management Console</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gói</td>
+<td data-label="Nhóm A: đăng ký bằng email / social">Free, Plus, Max</td>
+<td data-label="Nhóm B: đăng ký qua AWS Management Console">Essentials, Professional, Enterprise</td>
+</tr>
+<tr>
+<td>Bắt đầu</td>
+<td data-label="Nhóm A: đăng ký bằng email / social"><code>aws.amazon.com/quick</code> → <em>Try Quick for free</em></td>
+<td data-label="Nhóm B: đăng ký qua AWS Management Console">Provision bằng AWS account, định danh qua <strong>IAM Identity Center</strong> hoặc <strong>IAM Federation</strong></td>
+</tr>
+<tr>
+<td>Định danh</td>
+<td data-label="Nhóm A: đăng ký bằng email / social">Email cá nhân/doanh nghiệp, Google/Apple…</td>
+<td data-label="Nhóm B: đăng ký qua AWS Management Console">Directory của tổ chức (Entra, Google Workspace, Okta…)</td>
+</tr>
+<tr>
+<td>Tính năng chỉ có ở nhóm B</td>
+<td data-label="Nhóm A: đăng ký bằng email / social">—</td>
+<td data-label="Nhóm B: đăng ký qua AWS Management Console"><strong>Quick Sight (BI)</strong>, <strong>Quick Automate</strong>, desktop access cho tổ chức, Limit Profiles, gộp hoá đơn</td>
+</tr>
+<tr>
+<td>Phí hạ tầng</td>
+<td data-label="Nhóm A: đăng ký bằng email / social">Không áp dụng</td>
+<td data-label="Nhóm B: đăng ký qua AWS Management Console">$250/account/tháng (miễn trong trial)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cảnh báo:</strong> <em>“Identity methods can’t be changed after your account is created.”</em>Region mặc định <code>us-east-1</code>. Trước khi bấm đăng ký, trả lời: tổ chức có cần BI/Automate/quản trị tập trung không? Nếu có → bắt buộc Nhóm B, đừng pilot bằng Nhóm A rồi migrate (không migrate được).</p>
+<hr/>
+</section><section class="sec"><h2 id="3-2-luong-b-nhan-loi-moi-qua-aws-iam-identity-center">3.2 Luồng B — nhận lời mời qua AWS IAM Identity Center</h2>
+<h3 id="buoc-1-tim-email-loi-moi">Bước 1 · Tìm email lời mời</h3>
+<p>Subject: <strong>“Invitation to join AWS IAM Identity Center”</strong>. Trong email có <strong>account name</strong> (ví dụ tài liệu gốc: <code>mgztest</code>) — dùng lại ở bước đăng nhập sau.</p>
+<figure class="shot"><div class="shot-scroll"><a class="shot-link" href="assets/anh/002_HU_O_NG_DA_N_ACTIVE_VA_LOG_IN_QUICK_SUITE_.png" rel="noopener" target="_blank"><img alt="Email invitation" decoding="async" loading="lazy" src="assets/anh/002_HU_O_NG_DA_N_ACTIVE_VA_LOG_IN_QUICK_SUITE_.png"/></a></div><figcaption><span class="shot-tag">Hình 1</span><span class="shot-ref">Email invitation</span></figcaption></figure>
+<h3 id="buoc-2-accept-va-dat-mat-khau-lan-dau">Bước 2 · Accept và đặt mật khẩu lần đầu</h3>
+<p>Mở đường link trong email → <em>Accept invitation</em> → màn hình <strong>“New user sign up”</strong> → đặt mật khẩu mới.</p>
+<p>Yêu cầu mật khẩu: <strong>8–64 ký tự</strong>, đủ <strong>4 nhóm</strong> (chữ hoa, chữ thường, số, ký tự đặc biệt).</p>
+<figure class="shot"><div class="shot-scroll"><a class="shot-link" href="assets/anh/003_Truy_ca_p_va_o_du_o_ng_link_co_trong_email.png" rel="noopener" target="_blank"><img alt="Accept va dat mat khau" decoding="async" loading="lazy" src="assets/anh/003_Truy_ca_p_va_o_du_o_ng_link_co_trong_email.png"/></a></div><figcaption><span class="shot-tag">Hình 2</span><span class="shot-ref">Accept va dat mat khau</span></figcaption></figure>
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Ghi chú minh bạch:</strong> màn hình “Accept invitation → New user sign up → Set new password” thuộc <strong>tài liệu IAM Identity Center</strong> (<code>howtoactivateaccount.html</code>), không mô tả trong Quick User Guide. Quick guide chỉ đề cập: <em>“If your account is multi-factor authentication enabled, enter the multi-factor authentication code.”</em> Khi soạn hướng dẫn nội bộ, nên dẫn cả hai nguồn.</p>
+</div></aside>
+<h3 id="buoc-3-bind-mfa-bat-buoc-ve-mat-an-ninh-du-to-chuc-chua-ep">Bước 3 · Bind MFA (bắt buộc về mặt an ninh, dù tổ chức chưa ép)</h3>
+<ul>
+<li>Vào mục chỉ định MFA → <strong>Show QR code</strong>.</li>
+<li>Mở <strong>Google Authenticator</strong> hoặc <strong>Microsoft Authenticator</strong> → biểu tượng quét QR (góc dưới bên phải).</li>
+<li>Sau khi quét, điện thoại hiện mã 6 số với tên mục <strong>“AWS SSO”</strong>. Nhập 6 số này vào ô <em>Authentication code</em> → xác nhận gán MFA.</li>
+</ul>
+<figure class="shot"><div class="shot-scroll"><a class="shot-link" href="assets/anh/006_Cho_n_show_QR_code_Mo_app_Google_Authentic.png" rel="noopener" target="_blank"><img alt="QR MFA" decoding="async" loading="lazy" src="assets/anh/006_Cho_n_show_QR_code_Mo_app_Google_Authentic.png"/></a></div><figcaption><span class="shot-tag">Hình 3</span><span class="shot-ref">QR MFA</span></figcaption></figure> <figure class="shot"><div class="shot-scroll"><a class="shot-link" href="assets/anh/007_MFA_Man_hinh_QR.png" rel="noopener" target="_blank"><img alt="Man hinh QR" decoding="async" loading="lazy" src="assets/anh/007_MFA_Man_hinh_QR.png"/></a></div><figcaption><span class="shot-tag">Hình 4</span><span class="shot-ref">Man hinh QR</span></figcaption></figure> <figure class="shot"><div class="shot-scroll"><a class="shot-link" href="assets/anh/009_MFA_Authenticator_ma_so.png" rel="noopener" target="_blank"><img alt="Ma 6 so AWS SSO" decoding="async" loading="lazy" src="assets/anh/009_MFA_Authenticator_ma_so.png"/></a></div><figcaption><span class="shot-tag">Hình 5</span><span class="shot-ref">Ma 6 so AWS SSO</span></figcaption></figure>
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p>Tên mục “AWS SSO” do chính app Authenticator hiển thị theo nhãn mà trang MFA sinh ra; <strong>không có tài liệu Quick nào quy định phải dùng app A hay B</strong> — chỉ cần app TOTP chuẩn.</p>
+</div></aside>
+<h3 id="buoc-4-vao-quick-tu-access-portal">Bước 4 · Vào Quick từ access portal</h3>
+<p>Màn hình chuyển sang <strong>AWS access portal</strong> → tab <strong>Applications</strong> → chọn biểu tượng <strong>Quick</strong> → giao diện Quick mở ra.</p>
+<figure class="shot"><div class="shot-scroll"><a class="shot-link" href="assets/anh/011_Ma_n_hi_nh_se_chuye_n_sang_giao_die_n_acce.png" rel="noopener" target="_blank"><img alt="Access portal" decoding="async" loading="lazy" src="assets/anh/011_Ma_n_hi_nh_se_chuye_n_sang_giao_die_n_acce.png"/></a></div><figcaption><span class="shot-tag">Hình 6</span><span class="shot-ref">Access portal</span></figcaption></figure>
+<h3 id="neu-ban-nhan-email-reset-password-thay-vi-email-invitation">Nếu bạn nhận email “reset password” thay vì email invitation</h3>
+<p>Đây là trường hợp tài khoản đã tồn tại nhưng chưa kích hoạt (gặp khi admin invite nhiều lần). Làm theo đường dẫn reset → đặt mật khẩu mới → <strong>đăng nhập lại bằng trang sign-in ở Mục 3.3</strong>, không quay lại portal.</p>
+<figure class="shot"><div class="shot-scroll"><a class="shot-link" href="assets/anh/004_1_1_Ne_u_ba_n_kho_ng_nha_n_du_o_c_email_ph.png" rel="noopener" target="_blank"><img alt="Email reset password" decoding="async" loading="lazy" src="assets/anh/004_1_1_Ne_u_ba_n_kho_ng_nha_n_du_o_c_email_ph.png"/></a></div><figcaption><span class="shot-tag">Hình 7</span><span class="shot-ref">Email reset password</span></figcaption></figure>
+<hr/>
+</section><section class="sec"><h2 id="3-3-dang-nhap-truc-tiep-bang-quick-account-name">3.3 Đăng nhập trực tiếp bằng Quick account name</h2>
+<p>Dùng khi đã có mật khẩu (luồng B) hoặc tổ chức cấp URL riêng.</p>
+<ol type="1">
+<li>Mở <strong><code>https://quicksight.aws.amazon.com/</code></strong> → màn hình <strong>Sign in</strong>.</li>
+<li><strong>Quick account name</strong>: nhập tên tài khoản trong email mời (ví dụ <code>mgztest</code>).</li>
+<li><strong>Username</strong>: tên user được cấp (ví dụ <code>thong</code>).</li>
+<li><strong>Password</strong>: mật khẩu vừa đổi ở bước kích hoạt.</li>
+<li>Nhập mã MFA nếu tài khoản bật MFA.</li>
+</ol>
+<figure class="shot"><div class="shot-scroll"><a class="shot-link" href="assets/anh/014_Chuye_n_sang_giao_die_n_Sign_in_Quick_acco.png" rel="noopener" target="_blank"><img alt="Sign in account name" decoding="async" loading="lazy" src="assets/anh/014_Chuye_n_sang_giao_die_n_Sign_in_Quick_acco.png"/></a></div><figcaption><span class="shot-tag">Hình 8</span><span class="shot-ref">Sign in account name</span></figcaption></figure> <figure class="shot"><div class="shot-scroll"><a class="shot-link" href="assets/anh/015_Tie_p_tu_c_nha_p_username_da_hie_n_thi_o_p.png" rel="noopener" target="_blank"><img alt="Nhap username" decoding="async" loading="lazy" src="assets/anh/015_Tie_p_tu_c_nha_p_username_da_hie_n_thi_o_p.png"/></a></div><figcaption><span class="shot-tag">Hình 9</span><span class="shot-ref">Nhap username</span></figcaption></figure> <figure class="shot"><div class="shot-scroll"><a class="shot-link" href="assets/anh/017_Sau_khi_nha_p_xong_giao_die_n_se_chuye_n_t.png" rel="noopener" target="_blank"><img alt="Giao dien Quick" decoding="async" loading="lazy" src="assets/anh/017_Sau_khi_nha_p_xong_giao_die_n_se_chuye_n_t.png"/></a></div><figcaption><span class="shot-tag">Hình 10</span><span class="shot-ref">Giao dien Quick</span></figcaption></figure>
+<p><strong>User license loại Pro</strong> có thể đăng nhập qua <strong>AWS SDK/CLI-style start URL</strong>: <code>https://amzn.awsapps.com/start</code>.</p>
+<h3 id="cau-hinh-firewall-proxy-cho-nguoi-dung-cong-ty">Cấu hình firewall / proxy cho người dùng công ty</h3>
+<p>Cho phép các domain sau tới máy trạm: <code>signin.aws</code> (đăng nhập), <code>awsapps.com</code> (Identity Center portal), <code>quicksight.aws.amazon.com</code> (ứng dụng), <code>*.amazonaws.com</code> cho tải file/log. Nếu công ty chặn TLS-inspection, loại trừ các domain này — đây là nguyên nhân phổ biến gây “bấm Sign in không thấy gì”.</p>
+<hr/>
+</section><section class="sec"><h2 id="3-4-agents-hai-loai-mot-cach-goi-moi">3.4 Agents — hai loại, một cách gọi mới</h2>
+<p>Tài liệu hiện hành gọi <strong>“Agents”</strong>, không còn “Chat Agents”. Trang admin vẫn gọi agent mặc định là <strong>My Assistant</strong>.</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th></th>
+<th><strong>Agent hệ thống</strong></th>
+<th><strong>Custom agent</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Có từ khi nào</td>
+<td data-label="Agent hệ thống">Tự tạo khi thuê bao bắt đầu</td>
+<td data-label="Custom agent">Người dùng tạo</td>
+</tr>
+<tr>
+<td>Tên hiển thị</td>
+<td data-label="Agent hệ thống">My Assistant</td>
+<td data-label="Custom agent">Do bạn đặt</td>
+</tr>
+<tr>
+<td>Kiến thức</td>
+<td data-label="Agent hệ thống"><em>“The system default agent isn’t linked to specific knowledge sources, actions, or spaces… This setting can’t be changed.”</em> → dùng phạm vi dữ liệu mà <strong>người hỏi</strong> có quyền</td>
+<td data-label="Custom agent">Gắn Spaces, connectors, skills, tài liệu tham chiếu ngay trong định nghĩa agent</td>
+</tr>
+<tr>
+<td>Tuỳ biến</td>
+<td data-label="Agent hệ thống">Admin chỉnh <strong>Chat agent persona</strong> (<em>“personality, identity, tone, and response style”</em>), <strong>Reference documents</strong>, <strong>Customization</strong> tại <em>Manage Quick → Customization → Chat agent customization</em></td>
+<td data-label="Custom agent">Người tạo chỉnh toàn bộ instructions + capabilities</td>
+</tr>
+<tr>
+<td>Chia sẻ</td>
+<td data-label="Agent hệ thống">Mọi user có quyền chat</td>
+<td data-label="Custom agent"><strong>Owner / Viewer</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="tao-custom-agent-2-duong">Tạo custom agent — 2 đường</h3>
+<p><strong>Đường 1 · Từ hội thoại (khuyên dùng).</strong> Trong chat, mô tả agent bạn muốn → Quick soạn thảo cấu hình chi tiết → bạn rà soát → publish. Đây là cách nhanh nhất vì không phải hiểu trước kiến trúc.</p>
+<p><strong>Đường 2 · Từ file.</strong> <em>Customize → Agents → Create → From file</em> — nhập cấu hình dạng file khi đã chuẩn hoá agent cho cả phòng.</p>
+<p>Đường thủ công: <em>Customize → Agents → Create</em> rồi điền ba tab:</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Tab</th>
+<th>Nội dung</th>
+<th>Giới hạn đã kiểm chứng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Tab"><strong>Instructions</strong></td>
+<td data-label="Nội dung">Persona, nguyên tắc trả lời, quy ước output</td>
+<td data-label="Giới hạn đã kiểm chứng"><strong>≤ 50.000 ký tự</strong>; gõ <code>@</code> để tham chiếu <strong>space / connector / skill / agent</strong>; đặt <strong>Welcome message và starter prompts</strong> tại đây</td>
+</tr>
+<tr>
+<td data-label="Tab"><strong>Capabilities</strong></td>
+<td data-label="Nội dung">Web search, Skills, Spaces, Connectors, Reference documents</td>
+<td data-label="Giới hạn đã kiểm chứng">—</td>
+</tr>
+<tr>
+<td data-label="Tab"><strong>Reference documents</strong></td>
+<td data-label="Nội dung">Tài liệu cố định làm “kinh thánh” của agent</td>
+<td data-label="Giới hạn đã kiểm chứng"><strong>≤ 10 file</strong>, <strong>≤ 50 MB tổng</strong>, <strong>≤ 100.000 ký tự</strong> text trích xuất; định dạng <code>.pdf .txt .html .md .csv .doc .docx</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Quyền chia sẻ:</strong> <em>Owner</em> và <em>Viewer</em>. Lưu ý hay bị hiểu sai: <em>“Sharing an agent doesn’t share its spaces or connectors.”</em> → người nhận agent vẫn phải có quyền trên nguồn dữ liệu, nếu không câu trả lời sẽ thiếu ngữ cảnh.</p>
+<p><strong>Phối hợp đa agent:</strong> gộp tối đa <strong>20 agent</strong> cho một tác vụ; agent nhận việc <strong>không được chuyển tiếp</strong> cho agent thứ ba (chống vòng lặp).</p>
+<hr/>
+</section><section class="sec"><h2 id="3-5-giao-dien-chat-va-thanh-cong-cu-ban-da-doi-chieu-tai-lieu-chinh-th">3.5 Giao diện chat và thanh công cụ (bản đã đối chiếu tài liệu chính thức)</h2>
+<p><strong>Header:</strong> chọn agent (dropdown My Assistant/custom), <em>New conversation</em>, đổi tên/xuất bản ghi.</p>
+<p><strong>Thanh công cụ phía dưới:</strong></p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Nút</th>
+<th>Bản chất</th>
+<th>Chi tiết đã kiểm chứng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Nút"><strong>Knowledge</strong></td>
+<td data-label="Bản chất">Thu hẹp phạm vi tìm</td>
+<td data-label="Chi tiết đã kiểm chứng">3 chế độ: <em>All data and apps</em> / <em>General knowledge</em> / <em>Specific data and apps</em>. Agent đã gắn kiến thức trước thì có thêm <em>Pre-defined knowledge</em> / <em>Additional data and apps</em></td>
+</tr>
+<tr>
+<td data-label="Nút"><strong>Response mode</strong></td>
+<td data-label="Bản chất">Lượng suy luận (= lượng tiền)</td>
+<td data-label="Chi tiết đã kiểm chứng"><strong>Fast / Balanced / Smart</strong> — xem Chương 2</td>
+</tr>
+<tr>
+<td data-label="Nút"><strong>Thinking effort</strong></td>
+<td data-label="Bản chất">Đào sâu thêm trong Balanced/Smart</td>
+<td data-label="Chi tiết đã kiểm chứng"><strong>Off / Low / Medium / High</strong> (chỉ hiện trên Balanced/Smart)</td>
+</tr>
+<tr>
+<td data-label="Nút"><strong>Web search</strong> 🌐</td>
+<td data-label="Bản chất">Tìm internet</td>
+<td data-label="Chi tiết đã kiểm chứng">Icon quả địa cầu; <em>“available to users only if it has been enabled by admin”</em></td>
+</tr>
+<tr>
+<td data-label="Nút"><strong>Attachments</strong> 📎</td>
+<td data-label="Bản chất">Đính kèm file vào hội thoại</td>
+<td data-label="Chi tiết đã kiểm chứng"><strong>20 file/đợt</strong>; ảnh (<code>.jpeg</code>, <code>.png</code>) và spreadsheet <strong>≤ 10 MB/file</strong>; loại khác <strong>≤ 50 MB</strong>; <strong>tổng text trích xuất &lt; 665.000 ký tự</strong>; <strong>không hỗ trợ audio/video</strong>; hội thoại bị xoá sau <strong>365 ngày không hoạt động</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Lệnh gạch chéo (gõ trong ô nhập):</strong> <code>/clear</code> (xóa ngữ cảnh) · <code>/compact</code> (nén hội thoại) · <code>/export</code> · <code>/mode</code> · <code>/rename</code> · <code>/copy</code> · <code>/skills</code> · <code>/connectors</code> · <code>/goal</code> · <code>/help</code>.</p>
+<hr/>
+</section><section class="sec"><h2 id="3-6-gioi-han-ky-thuat-cua-agents">3.6 Giới hạn kỹ thuật của Agents</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Hạng mục</th>
+<th>Trần</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Hạng mục">Phiên chat đồng thời</td>
+<td data-label="Trần"><strong>3</strong> / user</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Agent run</td>
+<td data-label="Trần"><strong>30</strong> / user</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Tool call trong một run</td>
+<td data-label="Trần"><strong>20</strong></td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Phê duyệt hành động hết hạn sau</td>
+<td data-label="Trần"><strong>12 giờ</strong></td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Custom agent</td>
+<td data-label="Trần"><strong>100</strong> / account</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Agent phối hợp trong 1 tác vụ</td>
+<td data-label="Trần"><strong>20</strong></td>
+</tr>
+<tr>
+<td data-label="Hạng mục">File đính kèm / agent</td>
+<td data-label="Trần"><strong>1 GB</strong></td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Skill</td>
+<td data-label="Trần"><strong>1.000</strong> (6 MB/skill)</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Connector</td>
+<td data-label="Trần"><strong>100</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+</section><section class="sec"><h2 id="3-7-nhung-mo-ta-trong-tai-lieu-goc-can-sua">3.7 Những mô tả trong tài liệu gốc cần sửa</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Tài liệu gốc (22/05/2026)</th>
+<th>Thực tế tài liệu chính thức (07/12/2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Tài liệu gốc (22/05/2026)">“Communication Style – Chọn preset (Executive / Technical / Creative)”</td>
+<td data-label="Thực tế tài liệu chính thức (07/12/2026)"><strong>Không tồn tại</strong> trang/cấu hình này. Persona tích hợp trong <strong>Chat agent persona</strong> + Instructions</td>
+</tr>
+<tr>
+<td data-label="Tài liệu gốc (22/05/2026)">“AI Model – Dropdown chọn chế độ AI model”</td>
+<td data-label="Thực tế tài liệu chính thức (07/12/2026)">Không có bộ chọn mô hình. Cái bạn chọn là <strong>Response mode (Fast/Balanced/Smart)</strong> + <strong>Thinking effort</strong></td>
+</tr>
+<tr>
+<td data-label="Tài liệu gốc (22/05/2026)">“Attachments: tối đa 20 file, mỗi file &lt; 50MB”</td>
+<td data-label="Thực tế tài liệu chính thức (07/12/2026)">20 file, nhưng <strong>10 MB</strong> cho ảnh/spreadsheet, 50 MB cho loại khác, và <strong>trần tổng 665.000 ký tự text</strong></td>
+</tr>
+<tr>
+<td data-label="Tài liệu gốc (22/05/2026)">“Space: Tối đa 100 files/Space”</td>
+<td data-label="Thực tế tài liệu chính thức (07/12/2026)"><strong>≤ 10.000 file và &lt; 10 GB</strong> tổng (chi tiết Chương 4)</td>
+</tr>
+<tr>
+<td data-label="Tài liệu gốc (22/05/2026)">“Tạo chat agent → Create chat agent → Generate/Skip”</td>
+<td data-label="Thực tế tài liệu chính thức (07/12/2026)">Đường UI đã đổi thành **Customize → Agents → Create → From chat</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+</section><section class="sec"><h2 id="3-8-mau-hoi-thoai-thiet-lap-agent-hieu-qua">3.8 Mẫu hội thoại thiết lập agent hiệu quả</h2>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>Bạn: "/goal Tạo agent 'Hồ sơ thi đua' cho khối chuyên môn.
+Nhiệm vụ: tổng hợp minh chứng từ Space 'Thi_dua_2026', soạn báo cáo theo mẫu
+Sở GD&amp;ĐT, luôn trích nguồn từng số liệu, KHÔNG tự suy đoán số liệu thiếu —
+nếu thiếu thì liệt kê mục cần bổ sung. Trả lời bằng tiếng Việt, văn phong hành chính."</code><button class="code-copy" type="button">sao chép</button></pre>
+<p>Ba nguyên tắc rút ra từ cơ chế hoạt động của Quick: 1. <strong>Nói rõ hành vi khi thiếu dữ liệu</strong> (“báo thiếu, đừng bịa”) — vì agent có xu thế lấp khoảng trống. 2. <strong>Neo agent vào Space/connector bằng <code>@</code></strong> trong Instructions thay vì dán lại nội dung — dữ liệu cập nhật, câu trả lời cập nhật theo. 3. <strong>Yêu cầu trích dẫn + kiểm chứng chéo</strong> trước khi dùng kết quả cho văn bản ban hành. Người ký vẫn là người, không phải agent.</p>
+</section></article></div></div></section>
+<nav class="pager wrap" aria-label="Sang trang khác"><a href="chuong-2.html"><small>← Trang trước · Chương 2</small>Chương 2 — Chi phí thật &amp; cách kiểm soát</a><a class="next" href="chuong-4.html"><small>Chương 4 · Trang tiếp →</small>Chương 4 — Spaces · Research · Flows</a></nav></main>
+<footer class="site-foot"><div class="wrap">
+ <p><strong>Sổ tay Amazon Quick</strong> — hướng dẫn thực hành làm việc với AI agent, dành cho giáo viên và giảng viên, đọc được trên điện thoại và máy tính.</p>
+ <p class="foot-note">Amazon Quick, Amazon Q, Quick Sight, Bedrock và tên các dịch vụ AWS là nhãn hiệu của Amazon; trong sổ tay chúng chỉ được nhắc tới nhằm nhận diện tính năng. Đây là tài liệu độc lập, không phải ấn bản chính thức của AWS. <a href="index.html#nguon">Nguồn tài liệu &amp; ghi nhận</a> · <a href="https://ktzung.github.io/so-tay-amazon-kiro/">Sổ tay Amazon Kiro</a></p>
+</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

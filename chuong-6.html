@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KẾT NỐI DỮ LIỆU, ACTIONS (OAuth) VÀ MCP · Chương 6 · Sổ tay Amazon Quick</title>
+<meta name="description" content="Giữ nguyên mọi bước thao tác đã được kiểm chứng trong tổ chức ở tài liệu gốc; bổ sung các ràng buộc chính thức và chỗ cần sửa. Ảnh thao tác: 040 → 089 trong…">
+<meta name="theme-color" content="#1c2a3a">
+<link rel="canonical" href="https://ktzung.github.io/so-tay-amazon-quick/chuong-6.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head><body>
+<a class="skip" href="#main">Bỏ qua để vào nội dung</a>
+<header class="topbar">
+ <div class="bar wrap">
+  <a class="brand" href="index.html"><span class="mark">QU</span>
+   <span>Sổ tay Amazon Quick<b>cho nhà giáo Việt Nam</b></span></a>
+  <div class="tools">
+   <button class="btn-search" id="open-search" aria-label="Tìm trong tài liệu">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Tìm</span><kbd>Ctrl K</kbd></button>
+   <button class="btn-theme" id="toggle-theme" aria-label="Đổi nền sáng tối">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+   <button class="btn-menu" id="toggle-nav" aria-expanded="false">Mục lục</button>
+  </div>
+ </div>
+ <nav class="mainnav" id="mainnav"><a href="index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="chuong-1.html">Chương 1</a><a href="chuong-2.html">Chương 2</a><a href="chuong-3.html">Chương 3</a><a href="chuong-4.html">Chương 4</a><a href="chuong-5.html">Chương 5</a><a href="chuong-6.html" aria-current="page">Chương 6</a><a href="chuong-7.html">Chương 7</a><a href="chuong-8.html">Chương 8</a><a href="chuong-9.html">Chương 9</a><a href="chuong-10.html">Chương 10</a><a href="tra-cuu.html">Tra cứu</a><a href="mau-cau-lenh.html">Mẫu &amp; câu lệnh</a></nav>
+</header>
+<div class="search-modal" id="search-modal" hidden>
+ <div class="search-box wrap">
+  <input id="search-input" type="search" placeholder="Tìm cụm từ, ví dụ: subscription, agent hour, SPICE, MCP…" autocomplete="off">
+  <div class="search-results" id="search-results"></div>
+  <p class="search-hint">Esc để đóng · Enter để mở kết quả đầu tiên</p>
+ </div>
+</div>
+<main id="main">
+<section class="ch-banner"><div class="wrap"><span class="ch-ghost">06</span><p class="ch-eyebrow">Chương 6 · Kết nối dữ liệu, Actions, MCP</p><h1>KẾT NỐI DỮ LIỆU, ACTIONS (OAuth) VÀ MCP</h1><p class="ch-lead">Giữ nguyên mọi bước thao tác đã được kiểm chứng trong tổ chức ở tài liệu gốc; bổ sung các ràng buộc chính thức và chỗ cần sửa. Ảnh thao tác: 040 → 089 trong…</p><ul class="ch-meta"><li><b>10</b>mục</li><li><b>7</b>bảng</li><li><b>3</b>hộp lưu ý</li><li><b>2</b>khối mã</li><li><b>2</b>ảnh</li></ul></div></section><section class="doc"><div class="wrap"><div class="doc-grid"><nav class="toc" id="toc" aria-label="Mục lục trang này"><p class="toc-title">Mục lục trang này</p><ul><li><a href="#6-1-hai-chieu-cua-mot-ket-noi-knowledge-va-actions" class="lvl2">6.1 Hai chiều của một kết nối: Knowledge và Actions</a><ul></ul></li><li><a href="#6-2-mau-oauth-redirect-uri-sua-mot-chi-tiet-de-chet-nguoi" class="lvl2">6.2 Mẫu OAuth redirect URI — sửa một chi tiết dễ chết người</a><ul></ul></li><li><a href="#6-3-microsoft-graph-outlook-onedrive-sharepoint-teams-actions" class="lvl2">6.3 Microsoft Graph — Outlook, OneDrive, SharePoint, Teams (Actions)</a><ul><li><a href="#buoc-trong-entra-theo-tai-lieu-goc">Bước trong Entra (theo tài liệu gốc)</a></li><li><a href="#buoc-trong-quick">Bước trong Quick</a></li></ul></li><li><a href="#6-4-slack-actions-khac-voi-quick-bot-o-chuong-5" class="lvl2">6.4 Slack — Actions (khác với Quick bot ở Chương 5)</a><ul><li><a href="#phia-slack-api">Phía Slack API</a></li><li><a href="#phia-quick">Phía Quick</a></li></ul></li><li><a href="#6-5-jira-actions" class="lvl2">6.5 Jira — Actions</a><ul><li><a href="#phia-atlassian-developer">Phía Atlassian Developer</a></li><li><a href="#phia-quick-2">Phía Quick</a></li></ul></li><li><a href="#6-6-google-drive-qua-mcp-va-nghia-vu-tham-dinh" class="lvl2">6.6 Google Drive qua MCP — và nghĩa vụ thẩm định</a><ul></ul></li><li><a href="#6-7-amazon-s3-cung-account-va-cross-account" class="lvl2">6.7 Amazon S3 — cùng account và cross-account</a><ul><li><a href="#cung-account-bucket-thuoc-chinh-aws-account-chua-quick">Cùng account (bucket thuộc chính AWS account chứa Quick)</a></li><li><a href="#cross-account-bucket-o-aws-account-khac-chi-trong-cung-region">Cross-account (bucket ở AWS account khác) — chỉ trong cùng…</a></li></ul></li><li><a href="#6-8-ket-noi-mcp-quy-tac-ky-thuat-bat-buoc-phai-hieu-truoc-khi-tu-viet" class="lvl2">6.8 Kết nối MCP — quy tắc kỹ thuật bắt buộc phải hiểu trước khi tự…</a><ul></ul></li><li><a href="#6-9-bang-endpoint-tra-nhanh" class="lvl2">6.9 Bảng endpoint tra nhanh</a><ul></ul></li><li><a href="#6-10-checklist-an-toan-truoc-khi-bat-actions-cho-to-chuc" class="lvl2">6.10 Checklist an toàn trước khi bật Actions cho tổ chức</a><ul></ul></li></ul></nav><article class="prose"><section class="sec sec-intro">
+<p><em>Giữ nguyên mọi bước thao tác đã được kiểm chứng trong tổ chức ở tài liệu gốc; bổ sung các ràng buộc chính thức và chỗ cần sửa. Ảnh thao tác: <code>040</code>→<code>089</code> trong <code>anh/DANH_MUC.md</code>.</em></p>
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Thuật ngữ xuất hiện trong chương</strong> — chi tiết ở <a href="chuong-9.html">Chương 9</a>/<a href="chuong-10.html">Chương 10</a>: <strong>connector / integration</strong> = cầu nối tới hệ thống ngoài (79 tích hợp, năng lực không đồng đều) → <a class="term-ref" href="chuong-10.html#phan-d-thuat-ngu-san-pham-amazon-quick" title="Mở mục giải thích: 10-D">10-D</a> · <strong>Knowledge vs Actions</strong> = cho AI <em>đọc</em> vs cho AI <em>làm</em>; là <strong>hai ô bật riêng</strong> → 10-I số 7 · <strong>OAuth 2.0</strong> = chuẩn ủy quyền: màn hình xin phép (consent) → mã (code) → <strong>access token</strong> sống ngắn + <strong>refresh token</strong> → <a class="term-ref" href="chuong-9.html#a-9-oauth-2-0-access-token-refresh-token-scopes-consent" title="Mở mục giải thích: 9-A.9">9-A.9</a> · <strong>Authorization URL / Token URL</strong> = hai endpoint của luồng OAuth (mở màn đăng nhập / đổi mã lấy token) → <a class="term-ref" href="chuong-9.html#a-8-oidc-openid-connect" title="Mở mục giải thích: 9-A.8">9-A.8</a> · <strong>Client ID</strong> = tên công khai của app; <strong>Client secret</strong> = mật khẩu của app, bí mật, chỉ hiện một lần → <a class="term-ref" href="chuong-9.html#a-10-client-id-client-secret-public-client-confidential-client" title="Mở mục giải thích: 9-A.10">9-A.10</a> · <strong>public client / confidential client / PKCE</strong> → <a class="term-ref" href="chuong-9.html#a-10-client-id-client-secret-public-client-confidential-client" title="Mở mục giải thích: 9-A.10">9-A.10</a>, 9-A.12 · <strong>Redirect URI / OAuth callback</strong> = <code>https://{region}.quicksight.aws.amazon.com/sn/oauthcallback</code>; <code>{region}</code> là region của <strong>instance Quick</strong>, khớp tuyệt đối từng ký tự → <a class="term-ref" href="chuong-9.html#a-11-redirect-uri-va-vi-sao-no-gay-loi-redirect-uri-mismatch" title="Mở mục giải thích: 9-A.11">9-A.11</a> · <strong>scope</strong> = danh sách việc được phép làm (Jira <code>read:jira-work</code>, Graph <code>Sites.Read.All</code>…) — chỉ xin đủ dùng → <a class="term-ref" href="chuong-10.html#phan-g-thuat-ngu-ket-noi-du-lieu-tich-hop-giao-thuc" title="Mở mục giải thích: 10-G">10-G</a> · <strong>Microsoft Graph API</strong> = API hợp nhất M365 (<code>graph.microsoft.com/v1.0</code>) · <strong>single vs multi-tenant (<code>common</code>)</strong> = app chỉ nhận tổ chức mình vs nhận mọi tổ chức → <a class="term-ref" href="chuong-9.html#a-13-tenant-single-tenant-vs-multi-tenant-upn-vs-email" title="Mở mục giải thích: 9-A.13">9-A.13</a> · <strong>Jira <code>yourInstanceId</code> (site ID)</strong> = định danh cloud site lấy từ URL Jira · <strong>S3 bucket/object/prefix</strong> = kho đối tượng AWS và đường dẫn trong đó → <a class="term-ref" href="chuong-10.html#phan-g-thuat-ngu-ket-noi-du-lieu-tich-hop-giao-thuc" title="Mở mục giải thích: 10-G">10-G</a> · <strong>ARN</strong> (<code>arn:aws:iam::…</code>) = định danh đầy đủ của tài nguyên/role AWS · <strong>service role</strong> = role mà dịch vụ AWS mượn để thay mặt bạn gọi dữ liệu · <strong>IAM policy / Sid</strong> = đoạn JSON quy định quyền / nhãn của một statement → <a class="term-ref" href="chuong-9.html#a-4-iam-identity-and-access-management" title="Mở mục giải thích: 9-A.4">9-A.4</a> · <strong>cross-account</strong> = Quick đọc bucket ở AWS account khác, <strong>chỉ khi cùng region</strong> → <a class="term-ref" href="chuong-10.html#phan-g-thuat-ngu-ket-noi-du-lieu-tich-hop-giao-thuc" title="Mở mục giải thích: 10-G">10-G</a> · <strong>MCP (Model Context Protocol)</strong> = chuẩn cắm công cụ ngoài cho AI → <a class="term-ref" href="chuong-10.html#phan-g-thuat-ngu-ket-noi-du-lieu-tich-hop-giao-thuc" title="Mở mục giải thích: 10-G">10-G</a> · <strong>remote server vs <code>stdio</code></strong> = Quick chỉ nhận server HTTP từ xa, <strong>không</strong> chạy tiến trình cục bộ → <a class="term-ref" href="chuong-10.html#phan-g-thuat-ngu-ket-noi-du-lieu-tich-hop-giao-thuc" title="Mở mục giải thích: 10-G">10-G</a> · <strong>SSE vs HTTP streaming</strong> = hai cách vận chuyển message, Quick ưu tiên streaming → <a class="term-ref" href="chuong-10.html#phan-g-thuat-ngu-ket-noi-du-lieu-tich-hop-giao-thuc" title="Mở mục giải thích: 10-G">10-G</a> · <strong>DCR (Dynamic Client Registration)</strong> = server OAuth tự đăng ký client, khỏi nhập secret tay → <a class="term-ref" href="chuong-10.html#phan-g-thuat-ngu-ket-noi-du-lieu-tich-hop-giao-thuc" title="Mở mục giải thích: 10-G">10-G</a> · <strong>RFC 9728 / RFC 8707</strong> = hai chuẩn phát hiện cấu hình OAuth và chỉ định token dành cho hệ nào (sinh claim <code>aud</code>) → <a class="term-ref" href="chuong-10.html#phan-g-thuat-ngu-ket-noi-du-lieu-tich-hop-giao-thuc" title="Mở mục giải thích: 10-G">10-G</a> · <strong>tool / tool call</strong> = khả năng AI gọi ra ngoài / mỗi lần gọi; <strong>thời gian chờ tool trả lời vẫn tính agent hours</strong> → <a class="term-ref" href="chuong-9.html#b-9-tool-tool-call-action" title="Mở mục giải thích: 9-B.9">9-B.9</a> · <strong>timeout 5 phút → HTTP 424</strong> = 424 “Failed Dependency”: bước fail vì phần nó phụ thuộc fail → <a class="term-ref" href="chuong-10.html#phan-g-thuat-ngu-ket-noi-du-lieu-tich-hop-giao-thuc" title="Mở mục giải thích: 10-G">10-G</a> · <strong>VPC connection / private endpoint</strong> = đường riêng vào mạng nội bộ AWS, <strong>cấu hình ở AWS Console</strong> → <a class="term-ref" href="chuong-9.html#a-4-iam-identity-and-access-management" title="Mở mục giải thích: 9-A.4">9-A.4</a>, 10-G · <strong>CloudTrail / data events</strong> = nhật ký cuộc gọi API / loại ghi cả việc đọc-ghi dữ liệu cụ thể → 10-J · <strong>third-party MCP endpoint</strong> = server do bên thứ ba vận hành → bắt buộc rà soát bảo mật &amp; DPA trước khi dùng.</p>
+</div></aside>
+<hr/>
+</section><section class="sec"><h2 id="6-1-hai-chieu-cua-mot-ket-noi-knowledge-va-actions">6.1 Hai chiều của một kết nối: Knowledge và Actions</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Chiều</th>
+<th>Ý nghĩa</th>
+<th>Rủi ro cần quản</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Chiều"><strong>Knowledge</strong></td>
+<td data-label="Ý nghĩa">Quick <strong>đọc</strong> để index và trả lời (có trích dẫn)</td>
+<td data-label="Rủi ro cần quản">Lộ dữ liệu nhạy cảm qua câu trả lời; tốn index storage</td>
+</tr>
+<tr>
+<td data-label="Chiều"><strong>Actions</strong></td>
+<td data-label="Ý nghĩa">Quick <strong>ghi/thao tác</strong> ngược lại hệ thống (tạo issue, gửi tin, cập nhật bản ghi)</td>
+<td data-label="Rủi ro cần quản">Hành động thật xảy ra; cần con người duyệt và log</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tài liệu chính thức liệt kê <strong>79 integration</strong>, nhưng <strong>chỉ 5 nguồn hỗ trợ cả hai chiều</strong>: <strong>Amazon S3, Atlassian Confluence Cloud, Google Drive, Microsoft OneDrive, Microsoft SharePoint Online</strong>.</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Ngoại lệ đáng chú ý</th>
+<th>Hệ quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Ngoại lệ đáng chú ý"><strong>Web Crawler</strong></td>
+<td data-label="Hệ quả">Chỉ <strong>Knowledge</strong> — đừng mong bot cập nhật gì qua đó</td>
+</tr>
+<tr>
+<td data-label="Ngoại lệ đáng chú ý"><strong>Jira Cloud</strong></td>
+<td data-label="Hệ quả">Chỉ <strong>Actions</strong> (Confluence mới có Knowledge) → muốn AI trả lời từ nội dung ticket Jira, phải đưa nội dung sang Confluence/Space</td>
+</tr>
+<tr>
+<td data-label="Ngoại lệ đáng chú ý"><strong>Amazon S3 cross-account</strong></td>
+<td data-label="Hệ quả"><strong>Chỉ hỗ trợ trong cùng region</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Nguyên tắc chọn:</strong> bắt đầu bằng <strong>Knowledge hẹp</strong> (một thư mục), chỉ mở <strong>Actions</strong> cho tác vụ đảo ngược được và có người duyệt.</p>
+<hr/>
+</section><section class="sec"><h2 id="6-2-mau-oauth-redirect-uri-sua-mot-chi-tiet-de-chet-nguoi">6.2 Mẫu OAuth redirect URI — sửa một chi tiết dễ chết người</h2>
+<p>Mẫu chung cho <strong>mọi</strong> Action connector OAuth (Microsoft, Slack, Jira, Google…):</p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>https://{region}.quicksight.aws.amazon.com/sn/oauthcallback</code><button class="code-copy" type="button">sao chép</button></pre>
+<ul>
+<li><code>{region}</code> = <strong>region của instance Quick</strong>, <strong>không phải</strong> region của hệ thống bên kia.</li>
+<li>Tài liệu gốc hardcode <code>https://us-east-1.quicksight.aws.amazon.com/sn/oauthcallback</code> → <strong>đúng chỉ khi instance ở us-east-1</strong>. Nếu sau này tạo instance ở <code>ap-southeast-2</code>, mọi app registration cũ phải <strong>bổ sung redirect URI mới</strong>, nếu không OAuth sẽ trả <code>redirect_uri_mismatch</code>.</li>
+<li>Việc phải làm: ghi <strong>region của instance vào hồ sơ triển khai</strong> và kiểm tra lại trước mỗi lần tạo app registration.</li>
+</ul>
+<hr/>
+</section><section class="sec"><h2 id="6-3-microsoft-graph-outlook-onedrive-sharepoint-teams-actions">6.3 Microsoft Graph — Outlook, OneDrive, SharePoint, Teams (Actions)</h2>
+<h3 id="buoc-trong-entra-theo-tai-lieu-goc">Bước trong Entra (theo tài liệu gốc)</h3>
+<ol type="1">
+<li>Đăng nhập <code>entra.microsoft.com</code> — <strong>dùng tài khoản có quyền quản trị app</strong>; tài liệu gốc khuyên dùng tài khoản cá nhân cho bước đăng ký app, nhưng <strong>app phải nằm trong tenant chứa dữ liệu doanh nghiệp</strong>, nếu không người dùng không cấp quyền (consent) được. Hãy thống nhất một account quản trị.</li>
+<li><strong>App registrations → New registration</strong>.</li>
+<li>Điền:
+<ul>
+<li><strong>Supported account types:</strong> <em>Any Entra ID Tenant + Personal Microsoft accounts</em></li>
+<li><strong>Select a platform:</strong> <strong>Web</strong></li>
+<li><strong>Redirect URI:</strong> <code>https://us-east-1.quicksight.aws.amazon.com/sn/oauthcallback</code> <em>(thay <code>us-east-1</code> bằng region instance — Mục 6.2)</em></li>
+</ul></li>
+<li>Mở app vừa tạo → <strong>lưu Application (client) ID</strong>.</li>
+<li><strong>Certificates &amp; secrets → New client secret</strong> → <strong>lưu Value</strong> (chỉ hiện một lần).</li>
+<li><em>(Khuyến nghị kiểm tra thêm)</em> <strong>API permissions → Add a permission → Microsoft Graph → Delegated</strong> rồi thêm các quyền tối thiểu cho nghiệp vụ (ví dụ <code>Mail.Read</code>, <code>Sites.Read.All</code>) và <strong>Grant admin consent</strong> — tài liệu gốc <strong>bỏ qua bước này</strong>; thiếu scope thì kết nối vẫn login được nhưng action trả 403.</li>
+</ol>
+<h3 id="buoc-trong-quick">Bước trong Quick</h3>
+<ol start="7" type="1">
+<li><strong>Integrations → Actions → Microsoft</strong> (Graph).</li>
+<li>Điền:</li>
+</ol>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Trường</th>
+<th>Giá trị</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Trường">Name</td>
+<td data-label="Giá trị">Tên integration</td>
+</tr>
+<tr>
+<td data-label="Trường">Authentication settings</td>
+<td data-label="Giá trị"><strong>User authentication</strong></td>
+</tr>
+<tr>
+<td data-label="Trường">Base URL</td>
+<td data-label="Giá trị"><code>https://graph.microsoft.com/v1.0</code></td>
+</tr>
+<tr>
+<td data-label="Trường">Client ID</td>
+<td data-label="Giá trị">Bước 4</td>
+</tr>
+<tr>
+<td data-label="Trường">Client secret</td>
+<td data-label="Giá trị">Bước 5</td>
+</tr>
+<tr>
+<td data-label="Trường">Token URL</td>
+<td data-label="Giá trị"><code>https://login.microsoftonline.com/common/oauth2/v2.0/token</code></td>
+</tr>
+<tr>
+<td data-label="Trường">Authorization URL</td>
+<td data-label="Giá trị"><code>https://login.microsoftonline.com/common/oauth2/v2.0/authorize</code></td>
+</tr>
+</tbody>
+</table></div>
+<ol start="9" type="1">
+<li>Mở integration → <strong>Sign in</strong> bằng tài khoản Microsoft → thành công là dùng được Actions.</li>
+</ol>
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p>Dùng <code>common</code> ở hai endpoint nghĩa là <strong>đa tenant</strong>. Nếu chính sách công ty là single-tenant, thay <code>common</code> bằng <strong>Tenant ID</strong> ở cả hai URL và đổi <em>Supported account types</em> thành single tenant — phải sửa <strong>đồng bộ</strong>, lệch một chỗ là lỗi <code>AADSTS90002</code>.</p>
+</div></aside>
+<hr/>
+</section><section class="sec"><h2 id="6-4-slack-actions-khac-voi-quick-bot-o-chuong-5">6.4 Slack — Actions (khác với Quick bot ở Chương 5)</h2>
+<h3 id="phia-slack-api">Phía Slack API</h3>
+<ol type="1">
+<li><code>api.slack.com</code> → <strong>Create New App</strong> → đặt App Name, chọn workspace.</li>
+<li>Lưu <strong>Client ID</strong> và <strong>Client Secret</strong>.</li>
+<li><strong>OAuth &amp; Permissions</strong> → thêm <strong>Redirect URL</strong> khớp cấu hình Quick (<code>https://{region}.quicksight.aws.amazon.com/sn/oauthcallback</code>).</li>
+<li>Cấu hình <strong>Scopes</strong> theo đúng hành động bot cần làm (nguyên tắc tối thiểu: chỉ đọc thì <code>chat:read</code>, <code>channels:read</code>; cần gửi thì thêm <code>chat:write</code>).</li>
+</ol>
+<h3 id="phia-quick">Phía Quick</h3>
+<ol start="5" type="1">
+<li><strong>Integrations → Actions → Slack → +</strong>.</li>
+<li>Điền Name + Description → chọn <strong>connection type</strong>.</li>
+<li>Điền thông số OAuth:</li>
+</ol>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Trường</th>
+<th>Giá trị</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Trường">Base URL</td>
+<td data-label="Giá trị"><code>https://slack.com/api</code></td>
+</tr>
+<tr>
+<td data-label="Trường">Client ID / Client Secret</td>
+<td data-label="Giá trị">Từ Slack app</td>
+</tr>
+<tr>
+<td data-label="Trường">Token URL</td>
+<td data-label="Giá trị"><code>https://slack.com/api/oauth.v2.access</code></td>
+</tr>
+<tr>
+<td data-label="Trường">Authorization URL</td>
+<td data-label="Giá trị"><code>https://slack.com/oauth/v2/authorize</code></td>
+</tr>
+<tr>
+<td data-label="Trường">Redirect URL</td>
+<td data-label="Giá trị">URI đã cấu hình trong Slack App</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="8" type="1">
+<li><strong>Create and continue</strong> → chọn user được chia sẻ → <strong>Done</strong> → mở Action vừa tạo → <strong>Sign in</strong> → dùng được.</li>
+</ol>
+<hr/>
+</section><section class="sec"><h2 id="6-5-jira-actions">6.5 Jira — Actions</h2>
+<h3 id="phia-atlassian-developer">Phía Atlassian Developer</h3>
+<ol type="1">
+<li>Đăng nhập <strong>Developer console</strong> → tạo App với <strong>OAuth 2.0</strong>.</li>
+<li>Lưu <strong>yourInstanceId</strong> (App ID) — xuất hiện trong URL/setting.</li>
+<li><strong>Permissions → Jira API → Add → Configure</strong>.</li>
+<li><strong>Classic scopes:</strong> <code>read:jira-work</code>, <code>manage:jira-project</code>, <code>manage:jira-configuration</code>, <code>read:jira-user</code>, <code>write:jira-work</code>, <code>manage:jira-webhook</code>.</li>
+<li><strong>Granular scopes:</strong> <code>read:board-scope:jira-software</code>, <code>read:sprint:jira-software</code>, <code>write:sprint:jira-software</code>, <code>delete:sprint:jira-software</code>, <code>write:board-scope:jira-software</code>, <code>read:project:jira</code>.</li>
+<li><strong>Authorization → Configure URL callback</strong> → <code>https://us-east-1.quicksight.aws.amazon.com/sn/oauthcallback</code> <em>(điều chỉnh region theo instance)</em>.</li>
+<li>Lấy <strong>Client ID</strong> và <strong>Client Secret</strong> trong Settings.</li>
+</ol>
+<h3 id="phia-quick-2">Phía Quick</h3>
+<ol start="8" type="1">
+<li><strong>Integrations → Actions → Jira</strong>, điền:</li>
+</ol>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Trường</th>
+<th>Giá trị</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Trường">Base URL</td>
+<td data-label="Giá trị"><code>https://api.atlassian.com/ex/jira/{yourInstanceId}</code></td>
+</tr>
+<tr>
+<td data-label="Trường">Client ID / Client Secret</td>
+<td data-label="Giá trị">Bước 7</td>
+</tr>
+<tr>
+<td data-label="Trường">Token URL</td>
+<td data-label="Giá trị"><code>https://auth.atlassian.com/oauth/token</code></td>
+</tr>
+<tr>
+<td data-label="Trường">Authorization URL</td>
+<td data-label="Giá trị"><code>https://auth.atlassian.com/authorize</code></td>
+</tr>
+</tbody>
+</table></div>
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Chỉ Jira Cloud.</strong> Nếu dùng Jira Server/Data Center tự hosted thì không có integration này. Và nhớ: Jira chỉ có <strong>Actions</strong> — Quick <strong>không</strong> index nội dung Jira để trả lời câu hỏi.</p>
+</div></aside>
+<hr/>
+</section><section class="sec"><h2 id="6-6-google-drive-qua-mcp-va-nghia-vu-tham-dinh">6.6 Google Drive qua MCP — và nghĩa vụ thẩm định</h2>
+<p>Tài liệu gốc làm Drive Actions bằng <strong>MCP (Model Context Protocol)</strong>:</p>
+<ol type="1">
+<li>Quick → <strong>Integrations → Actions → Model Context Protocol</strong>.</li>
+<li>Điền <strong>Name</strong>, <strong>Description</strong>, <strong>MCP server endpoint</strong>: <code>https://googledrive.run.tools</code> → <strong>Next</strong>.</li>
+<li><strong>Create and continue</strong> → đăng nhập Gmail và cấp quyền → <strong>Next</strong> → <strong>Done</strong>.</li>
+</ol>
+<p>⚠️ <strong>Điểm phải đưa vào hồ sơ an toàn:</strong> <code>googledrive.run.tools</code> là <strong>server MCP của bên thứ ba</strong>, không thuộc Google hay AWS. Trước khi dùng cho dữ liệu thật, bắt buộc: xác minh ai vận hành, chính sách xử lý token/dữ liệu, có log không, và nếu có thể thay bằng <strong>Google Drive connector chính thức</strong> (hỗ trợ cả Knowledge + Actions) thì ưu tiên connector chính thức.</p>
+<hr/>
+</section><section class="sec"><h2 id="6-7-amazon-s3-cung-account-va-cross-account">6.7 Amazon S3 — cùng account và cross-account</h2>
+<h3 id="cung-account-bucket-thuoc-chinh-aws-account-chua-quick">Cùng account (bucket thuộc chính AWS account chứa Quick)</h3>
+<ol type="1">
+<li><strong>Integrations → Amazon S3 → Add bucket → Next</strong>.</li>
+<li>Chọn nguồn: <strong>bucket từ chính tài khoản AWS</strong> hoặc <strong>bucket từ tài khoản AWS khác</strong>.</li>
+<li>Nhập <strong>bucket name</strong> → <strong>Next</strong> → chọn dữ liệu/thư mục muốn đưa vào knowledge base → <strong>Create</strong>.</li>
+</ol>
+<figure class="shot"><div class="shot-scroll"><a class="shot-link" href="assets/anh/040_2_Cho_n_Add_bucket_de_the_m_Nha_n_Next.png" rel="noopener" target="_blank"><img alt="Them bucket" decoding="async" loading="lazy" src="assets/anh/040_2_Cho_n_Add_bucket_de_the_m_Nha_n_Next.png"/></a></div><figcaption><span class="shot-tag">Hình 1</span><span class="shot-ref">Them bucket</span></figcaption></figure> <figure class="shot"><div class="shot-scroll"><a class="shot-link" href="assets/anh/043_Cho_n_du_lie_u_muo_n_the_m_va_o_knowledge_.png" rel="noopener" target="_blank"><img alt="Chon du lieu" decoding="async" loading="lazy" src="assets/anh/043_Cho_n_du_lie_u_muo_n_the_m_va_o_knowledge_.png"/></a></div><figcaption><span class="shot-tag">Hình 2</span><span class="shot-ref">Chon du lieu</span></figcaption></figure>
+<h3 id="cross-account-bucket-o-aws-account-khac-chi-trong-cung-region">Cross-account (bucket ở AWS account khác) — <strong>chỉ trong cùng region</strong></h3>
+<ol type="1">
+<li>Trong Quick: bấm <strong>Copy policy</strong> để lấy JSON policy mẫu.</li>
+<li>Sang AWS Console của account chứa bucket → chọn bucket → <strong>Permissions → Bucket policy → Edit</strong>.</li>
+<li>Dán policy đã copy → <strong>Save</strong>.</li>
+<li>Quay lại Quick: nhập <strong>AWS account ID</strong> + <strong>S3 bucket URL</strong> → <strong>Next</strong> → các bước còn lại như cùng account.</li>
+</ol>
+<p>Policy mẫu phải đáp ứng (theo tài liệu chính thức):</p>
+<pre class="lst"><span class="lst-cap">Văn bản</span><code>{
+  "Sid": "AllowQuickSuiteS3Access",
+  "Effect": "Allow",
+  "Principal": { "AWS": "arn:aws:iam::&lt;QUICK_ACCOUNT_ID&gt;:role/service-role/aws-quicksight-service-role-v0" },
+  "Action": ["s3:GetObject","s3:ListBucket","s3:GetBucketLocation","s3:GetObjectVersion","s3:ListBucketVersions"],
+  "Resource": ["arn:aws:s3:::&lt;bucket&gt;","arn:aws:s3:::&lt;bucket&gt;/*"]
+}</code><button class="code-copy" type="button">sao chép</button></pre>
+<p><em>(Version <code>"2012-10-17"</code>. Giữ nguyên Sid — AWS dựa vào đó để nhận diện quyền dành cho Quick.)</em></p>
+<ol start="5" type="1">
+<li><strong>Đường dẫn admin:</strong> <em>Permissions → AWS resources → Select S3 buckets → “S3 Buckets You Can Access Across AWS”</em>.</li>
+<li>Có tuỳ chọn <strong>“Restrict bucket access to knowledge base creator”</strong> → bật nếu muốn mỗi KB chỉ người tạo ra nó thấy được.</li>
+</ol>
+<p>Ảnh các bước bucket policy: <code>044</code>→<code>049</code>.</p>
+<hr/>
+</section><section class="sec"><h2 id="6-8-ket-noi-mcp-quy-tac-ky-thuat-bat-buoc-phai-hieu-truoc-khi-tu-viet">6.8 Kết nối MCP — quy tắc kỹ thuật bắt buộc phải hiểu trước khi tự viết server</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Quy tắc</th>
+<th>Chi tiết</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Quy tắc">Chỉ <strong>remote</strong></td>
+<td data-label="Chi tiết"><em>“Local stdio connections are not supported.”</em> → MCP server phải có URL HTTPS công khai/qua VPC</td>
+</tr>
+<tr>
+<td data-label="Quy tắc">Transport</td>
+<td data-label="Chi tiết"><strong>HTTP streaming được ưu tiên</strong> hơn SSE</td>
+</tr>
+<tr>
+<td data-label="Quy tắc">Timeout</td>
+<td data-label="Chi tiết"><strong>5 phút</strong> → quá sẽ nhận <strong>HTTP 424</strong> (Failed Dependency)</td>
+</tr>
+<tr>
+<td data-label="Quy tắc">Số tool</td>
+<td data-label="Chi tiết"><strong>≤ 100 tool mỗi connection</strong></td>
+</tr>
+<tr>
+<td data-label="Quy tắc">Header tuỳ biến</td>
+<td data-label="Chi tiết"><strong>Không hỗ trợ</strong> custom header</td>
+</tr>
+<tr>
+<td data-label="Quy tắc">Step-up authorization</td>
+<td data-label="Chi tiết"><strong>Không hỗ trợ</strong> (không yêu cầu thêm lớp xác thực giữa phiên)</td>
+</tr>
+<tr>
+<td data-label="Quy tắc">Chuẩn OAuth</td>
+<td data-label="Chi tiết"><strong>Dynamic Client Registration</strong> + <strong>RFC 9728</strong> (protected resource metadata) + <strong>RFC 8707</strong> (resource indicator) + <strong>PKCE S256</strong></td>
+</tr>
+<tr>
+<td data-label="Quy tắc">VPC</td>
+<td data-label="Chi tiết">Cần <strong>hai VPC connection độc lập</strong>: một cho <strong>resource server</strong>, một cho <strong>auth server</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hệ quả khi tự viết MCP server cho nội bộ:</strong> phải expose discovery metadata chuẩn, token phải mang <code>aud</code>, và mọi tool phải trả lời trong 5 phút — nếu tool của bạn chờ duyệt của người, hãy tách thành “start job” + “poll status” thay vì giữ kết nối.</p>
+<hr/>
+</section><section class="sec"><h2 id="6-9-bang-endpoint-tra-nhanh">6.9 Bảng endpoint tra nhanh</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Hệ thống</th>
+<th>Base URL</th>
+<th>Authorization</th>
+<th>Token</th>
+<th>Redirect URI (Quick)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Hệ thống">Microsoft Graph</td>
+<td data-label="Base URL"><code>https://graph.microsoft.com/v1.0</code></td>
+<td data-label="Authorization"><code>…/common/oauth2/v2.0/authorize</code></td>
+<td data-label="Token"><code>…/common/oauth2/v2.0/token</code></td>
+<td data-label="Redirect URI (Quick)"><code>https://{region}.quicksight.aws.amazon.com/sn/oauthcallback</code></td>
+</tr>
+<tr>
+<td data-label="Hệ thống">Slack</td>
+<td data-label="Base URL"><code>https://slack.com/api</code></td>
+<td data-label="Authorization"><code>https://slack.com/oauth/v2/authorize</code></td>
+<td data-label="Token"><code>https://slack.com/api/oauth.v2.access</code></td>
+<td data-label="Redirect URI (Quick)">như trên</td>
+</tr>
+<tr>
+<td data-label="Hệ thống">Atlassian / Jira</td>
+<td data-label="Base URL"><code>https://api.atlassian.com/ex/jira/{instanceId}</code></td>
+<td data-label="Authorization"><code>https://auth.atlassian.com/authorize</code></td>
+<td data-label="Token"><code>https://auth.atlassian.com/oauth/token</code></td>
+<td data-label="Redirect URI (Quick)">như trên</td>
+</tr>
+<tr>
+<td data-label="Hệ thống">Entra (desktop OIDC, Ch.7)</td>
+<td data-label="Base URL">—</td>
+<td data-label="Authorization"><code>https://login.microsoftonline.com/{TENANT_ID}/oauth2/v2.0/authorize</code></td>
+<td data-label="Token"><code>…/token</code></td>
+<td data-label="Redirect URI (Quick)"><code>http://localhost:18080</code></td>
+</tr>
+<tr>
+<td data-label="Hệ thống">Google Drive (MCP bên thứ 3)</td>
+<td data-label="Base URL"><code>https://googledrive.run.tools</code></td>
+<td data-label="Authorization">theo server đó</td>
+<td data-label="Token">theo server đó</td>
+<td data-label="Redirect URI (Quick)">theo MCP flow</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+</section><section class="sec"><h2 id="6-10-checklist-an-toan-truoc-khi-bat-actions-cho-to-chuc">6.10 Checklist an toàn trước khi bật Actions cho tổ chức</h2>
+<ol type="1">
+<li><strong>Least privilege</strong> trong scope: chỉ xin quyền nghiệp vụ cần, tách integration “chỉ đọc” và “ghi”.</li>
+<li><strong>Client secret</strong>: lưu ở nơi có kiểm soát (không dán vào wiki/Google Docs); đặt lịch xoay vòng; thu hồi khi nhân sự quản lý thay đổi.</li>
+<li><strong>User authentication vs service account</strong>: Quick dùng quyền <em>của người chạy</em> → một action “gửi mail” sẽ gửi bằng mail của chính họ; nói rõ trong tài liệu nội bộ để tránh hiểu lầm “bot tự gửi”.</li>
+<li><strong>Bật ghi log</strong>: CloudTrail data events + CloudWatch (<code>TOOL_CALL_LOGS</code> từ 30-11-2026) — xem Chương 7.</li>
+<li><strong>Yêu cầu duyệt người</strong> cho action ghi dữ liệu quan trọng (approval workflow chỉ có ở Enterprise).</li>
+<li><strong>Thẩm định bên thứ ba</strong> với mọi MCP endpoint không do tổ chức vận hành (như Mục 6.6).</li>
+<li><strong>Kiểm tra region instance</strong> trước khi tạo app registration (Mục 6.2).</li>
+<li><strong>Dữ liệu cá nhân (PII)</strong>: trước khi index SharePoint/Drive/S3, rà xem nguồn có chứa họ tên, SĐT, CCCD/học bạ, ảnh định danh (đặc biệt người dưới 16 tuổi) hay không. Nguyên tắc của tổ chức: <strong>đưa vào AI bằng mã thay thế</strong> (<code>HS01</code>, <code>CB01</code>…), giữ bảng ánh xạ ở hệ thống nội bộ không nối Quick; yêu cầu <strong>DPA</strong> và làm rõ vị trí lưu dữ liệu khi ký với AWS/nhà cung cấp. Nghĩa vụ pháp lý thuộc về tổ chức, không thuộc về công cụ.</li>
+</ol>
+</section></article></div></div></section>
+<nav class="pager wrap" aria-label="Sang trang khác"><a href="chuong-5.html"><small>← Trang trước · Chương 5</small>Chương 5 — Quick Sight, Apps, Clients</a><a class="next" href="chuong-7.html"><small>Chương 7 · Trang tiếp →</small>Chương 7 — Quản trị danh tính &amp; giám sát</a></nav></main>
+<footer class="site-foot"><div class="wrap">
+ <p><strong>Sổ tay Amazon Quick</strong> — hướng dẫn thực hành làm việc với AI agent, dành cho giáo viên và giảng viên, đọc được trên điện thoại và máy tính.</p>
+ <p class="foot-note">Amazon Quick, Amazon Q, Quick Sight, Bedrock và tên các dịch vụ AWS là nhãn hiệu của Amazon; trong sổ tay chúng chỉ được nhắc tới nhằm nhận diện tính năng. Đây là tài liệu độc lập, không phải ấn bản chính thức của AWS. <a href="index.html#nguon">Nguồn tài liệu &amp; ghi nhận</a> · <a href="https://ktzung.github.io/so-tay-amazon-kiro/">Sổ tay Amazon Kiro</a></p>
+</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

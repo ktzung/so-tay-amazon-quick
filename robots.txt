@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ktzung.github.io/so-tay-amazon-quick/sitemap.xml

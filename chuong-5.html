@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QUICK SIGHT (BI) · APPS · TÀI LIỆU SINH tự ĐỘNG · CLIENT &amp; EXTENSION · Chương 5 · Sổ tay Amazon Quick</title>
+<meta name="description" content="Đối chiếu: quick-bi.html , user-types.html , apps-limitations.html , getting-started-desktop.html , mobile-not-available.html , extension-access.html …">
+<meta name="theme-color" content="#1c2a3a">
+<link rel="canonical" href="https://ktzung.github.io/so-tay-amazon-quick/chuong-5.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head><body>
+<a class="skip" href="#main">Bỏ qua để vào nội dung</a>
+<header class="topbar">
+ <div class="bar wrap">
+  <a class="brand" href="index.html"><span class="mark">QU</span>
+   <span>Sổ tay Amazon Quick<b>cho nhà giáo Việt Nam</b></span></a>
+  <div class="tools">
+   <button class="btn-search" id="open-search" aria-label="Tìm trong tài liệu">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Tìm</span><kbd>Ctrl K</kbd></button>
+   <button class="btn-theme" id="toggle-theme" aria-label="Đổi nền sáng tối">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+   <button class="btn-menu" id="toggle-nav" aria-expanded="false">Mục lục</button>
+  </div>
+ </div>
+ <nav class="mainnav" id="mainnav"><a href="index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="chuong-1.html">Chương 1</a><a href="chuong-2.html">Chương 2</a><a href="chuong-3.html">Chương 3</a><a href="chuong-4.html">Chương 4</a><a href="chuong-5.html" aria-current="page">Chương 5</a><a href="chuong-6.html">Chương 6</a><a href="chuong-7.html">Chương 7</a><a href="chuong-8.html">Chương 8</a><a href="chuong-9.html">Chương 9</a><a href="chuong-10.html">Chương 10</a><a href="tra-cuu.html">Tra cứu</a><a href="mau-cau-lenh.html">Mẫu &amp; câu lệnh</a></nav>
+</header>
+<div class="search-modal" id="search-modal" hidden>
+ <div class="search-box wrap">
+  <input id="search-input" type="search" placeholder="Tìm cụm từ, ví dụ: subscription, agent hour, SPICE, MCP…" autocomplete="off">
+  <div class="search-results" id="search-results"></div>
+  <p class="search-hint">Esc để đóng · Enter để mở kết quả đầu tiên</p>
+ </div>
+</div>
+<main id="main">
+<section class="ch-banner"><div class="wrap"><span class="ch-ghost">05</span><p class="ch-eyebrow">Chương 5 · Quick Sight, Apps, Clients</p><h1>QUICK SIGHT (BI) · APPS · TÀI LIỆU SINH tự ĐỘNG · CLIENT &amp; EXTENSION</h1><p class="ch-lead">Đối chiếu: quick-bi.html , user-types.html , apps-limitations.html , getting-started-desktop.html , mobile-not-available.html , extension-access.html …</p><ul class="ch-meta"><li><b>9</b>mục</li><li><b>9</b>bảng</li><li><b>4</b>hộp lưu ý</li></ul></div></section><section class="doc"><div class="wrap"><div class="doc-grid"><nav class="toc" id="toc" aria-label="Mục lục trang này"><p class="toc-title">Mục lục trang này</p><ul><li><a href="#5-1-quick-sight-nam-trong-quick-nhu-the-nao" class="lvl2">5.1 Quick Sight nằm trong Quick như thế nào</a><ul><li><a href="#6-loai-user-3-nhom-vai-tro">6 loại user, 3 nhóm vai trò</a></li><li><a href="#dong-du-lieu">Dòng dữ liệu</a></li><li><a href="#mapping-tu-quicksight-cu-sang-quick-quan-trong-khi-di-tru">Mapping từ QuickSight cũ sang Quick (quan trọng khi di trú)</a></li></ul></li><li><a href="#5-2-apps-in-aws-quick-bien-y-tuong-thanh-web-app-chay-duoc" class="lvl2">5.2 Apps in AWS Quick — “biến ý tưởng thành web app chạy được”</a><ul></ul></li><li><a href="#5-3-tai-lieu-infographic-sinh-tu-dong" class="lvl2">5.3 Tài liệu &amp; infographic sinh tự động</a><ul></ul></li><li><a href="#5-4-cac-khu-vuc-it-duoc-nhac-nhung-huu-ich" class="lvl2">5.4 Các khu vực ít được nhắc nhưng hữu ích</a><ul></ul></li><li><a href="#5-5-client-chon-noi-lam-viec-cho-dung-viec" class="lvl2">5.5 Client — chọn nơi làm việc cho đúng việc</a><ul><li><a href="#web">Web</a></li><li><a href="#desktop-app">Desktop app</a></li><li><a href="#mobile-app">Mobile app</a></li><li><a href="#browser-extension-chrome-edge-firefox">Browser extension (Chrome / Edge / Firefox)</a></li><li><a href="#extension-microsoft-365-slack-bat-buoc-admin-bat-extension-access">Extension Microsoft 365 &amp; Slack — bắt buộc admin bật…</a></li></ul></li><li><a href="#5-6-bang-tra-nhanh-tinh-nang-client" class="lvl2">5.6 Bảng tra nhanh: tính năng × client</a><ul></ul></li><li><a href="#5-7-huong-dan-teams-giu-nguyen-cac-buoc-da-kiem-chung-trong-to-chuc" class="lvl2">5.7 Hướng dẫn Teams — giữ nguyên các bước đã kiểm chứng trong tổ chức</a><ul></ul></li><li><a href="#5-8-huong-dan-outlook-web-desktop-m365" class="lvl2">5.8 Hướng dẫn Outlook (web/desktop M365)</a><ul></ul></li><li><a href="#5-9-huong-dan-quick-bot-tren-slack-cac-buoc-da-kiem-chung" class="lvl2">5.9 Hướng dẫn Quick bot trên Slack (các bước đã kiểm chứng)</a><ul></ul></li></ul></nav><article class="prose"><section class="sec sec-intro">
+<p><em>Đối chiếu: <code>quick-bi.html</code>, <code>user-types.html</code>, <code>apps-limitations.html</code>, <code>getting-started-desktop.html</code>, <code>mobile-not-available.html</code>, <code>extension-access.html</code>, <code>aws.amazon.com/quick/quicksight/pricing/</code> — truy cập 07-12-2026.</em></p>
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Thuật ngữ xuất hiện trong chương</strong> — chi tiết ở <a href="chuong-9.html">Chương 9</a>/<a href="chuong-10.html">Chương 10</a>: <strong>BI</strong> = gom dữ liệu → phân tích → trình bày để ra quyết định → <a class="term-ref" href="chuong-10.html#phan-e-thuat-ngu-bi-aws-quick-sight" title="Mở mục giải thích: 10-E">10-E</a> · <strong>dataset</strong> = dữ liệu đã nối nguồn &amp; chuẩn bị · <strong>dashboard</strong> = màn hình tương tác để xem · <strong>Topic</strong> = lớp từ điển cho phép hỏi bằng ngôn ngữ thường ngày (≤12 dataset) · <strong>report / pixel-perfect</strong> = báo cáo in đúng từng điểm ảnh, tính phí theo unit ≤100 trang/100 MB · <strong>Direct Query</strong> = hỏi thẳng nguồn mỗi lần xem (mới nhưng chậm/đắt hơn) <strong>vs SPICE</strong> = bản sao dữ liệu nạp vào bộ nhớ (nhanh, tốn GB) → <a class="term-ref" href="chuong-10.html#phan-e-thuat-ngu-bi-aws-quick-sight" title="Mở mục giải thích: 10-E">10-E</a> và cặp nhầm số 1 ở 10-I · <strong>capacity / session / questions capacity</strong> = mô hình trả theo đơn vị dùng thật: 1 session = 30 phút xem · <strong>Author / Author Pro / Reader / Reader Pro / Admin</strong> = 4 bậc người dùng BI (dựng vs xem) → <a class="term-ref" href="chuong-10.html#phan-e-thuat-ngu-bi-aws-quick-sight" title="Mở mục giải thích: 10-E">10-E</a> · <strong>license mapping</strong> = bảng ánh xạ người dùng BI sang gói Quick (BI Author → Enterprise, BI Reader → Essentials) · <strong>embedding (nghĩa BI)</strong> = nhúng dashboard vào web/app nội bộ — <strong>không</strong> phải embedding vector trong AI → 10-I số 16 · <strong>Apps in AWS Quick</strong> = web app AI do Quick sinh, ≤8 visual, ≤350 KB/mục, 4 region · <strong>brand assets</strong> = logo/màu/phông chuẩn công ty đưa vào đầu ra · <strong>Library / Discover / Proactive feed</strong> = kho dùng chung / khu khám phá / bảng tin AI chủ động đề xuất → <a class="term-ref" href="chuong-10.html#phan-d-thuat-ngu-san-pham-amazon-quick" title="Mở mục giải thích: 10-D">10-D</a> · <strong>Skill / Plugin</strong> = kỹ năng tái sử dụng / gói năng lực → <a class="term-ref" href="chuong-10.html#phan-d-thuat-ngu-san-pham-amazon-quick" title="Mở mục giải thích: 10-D">10-D</a> · <strong>Mission Control</strong> = màn admin xem toàn cảnh mức dùng → <a class="term-ref" href="chuong-10.html#phan-d-thuat-ngu-san-pham-amazon-quick" title="Mở mục giải thích: 10-D">10-D</a> · <strong>BYO index</strong> = tự mang chỉ mục có sẵn vào · <strong>OIDC</strong> = chuẩn xác thực để desktop đăng nhập qua IdP → <a class="term-ref" href="chuong-9.html#a-8-oidc-openid-connect" title="Mở mục giải thích: 9-A.8">9-A.8</a> · <strong>IdP</strong> = hệ định danh gốc (Entra/Google/Okta) → <a class="term-ref" href="chuong-9.html#a-6-idp-identity-provider-he-thong-dinh-danh-federation" title="Mở mục giải thích: 9-A.6">9-A.6</a> · <strong>UPN vs <code>mail</code></strong> = tên đăng nhập khác địa chỉ email — Quick cần cả hai → <a class="term-ref" href="chuong-9.html#a-13-tenant-single-tenant-vs-multi-tenant-upn-vs-email" title="Mở mục giải thích: 9-A.13">9-A.13</a> · <strong>tenant / Tenant ID / Workspace ID</strong> = “nhà” của tổ chức trong IdP; Tenant ID chuẩn 36 ký tự, Workspace ID Slack bắt đầu bằng <code>T</code> → <a class="term-ref" href="chuong-9.html#a-13-tenant-single-tenant-vs-multi-tenant-upn-vs-email" title="Mở mục giải thích: 9-A.13">9-A.13</a>, 10-J · <strong>Global Admin</strong> = quyền cao nhất trong M365, cần cho bước đăng ký app Entra · <strong><code>AppCatalog.ReadWrite.All</code></strong> = scope Graph cho phép quản lý app catalog · <strong>extension access</strong> = công tắc admin cho phép user tự bật extension · <strong>KMS</strong> = dịch vụ AWS giữ khóa mã hoá (cấu hình ở Console, không có trong menu Quick) → <a class="term-ref" href="chuong-9.html#a-4-iam-identity-and-access-management" title="Mở mục giải thích: 9-A.4">9-A.4</a>, 10-G · <strong>VPC</strong> = mạng riêng AWS → <a class="term-ref" href="chuong-10.html#phan-g-thuat-ngu-ket-noi-du-lieu-tich-hop-giao-thuc" title="Mở mục giải thích: 10-G">10-G</a>.</p>
+</div></aside>
+<hr/>
+</section><section class="sec"><h2 id="5-1-quick-sight-nam-trong-quick-nhu-the-nao">5.1 Quick Sight nằm trong Quick như thế nào</h2>
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><em>“AWS Quick Sight is available only for AWS Quick accounts provisioned through the AWS Management Console. It is not available for Free or Plus accounts.”</em></p>
+</div></aside>
+<p>Nghĩa là: pilot bằng gói cá nhân <strong>không cho bạn thấy phần BI</strong>. Muốn duyệt dashboard nội bộ, phải provision qua AWS Console.</p>
+<h3 id="6-loai-user-3-nhom-vai-tro">6 loại user, 3 nhóm vai trò</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Vai trò</th>
+<th>Gói Quick tương ứng</th>
+<th>Năng lực</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Vai trò"><strong>Reader</strong></td>
+<td data-label="Gói Quick tương ứng">Essentials</td>
+<td data-label="Năng lực">Xem dashboard, nhận report, tải dữ liệu, hỏi Q&amp;A trong phạm vi được phép</td>
+</tr>
+<tr>
+<td data-label="Vai trò"><strong>Reader Pro</strong></td>
+<td data-label="Gói Quick tương ứng">Professional</td>
+<td data-label="Năng lực">Như Reader + tóm tắt AI trên dashboard, generative data stories, scenarios (“what-if”)</td>
+</tr>
+<tr>
+<td data-label="Vai trò"><strong>Author</strong></td>
+<td data-label="Gói Quick tương ứng">Enterprise</td>
+<td data-label="Năng lực">Nối dữ liệu, tạo &amp; chia sẻ dashboard/report, tạo dataset</td>
+</tr>
+<tr>
+<td data-label="Vai trò"><strong>Author Pro</strong></td>
+<td data-label="Gói Quick tương ứng">Enterprise</td>
+<td data-label="Năng lực">Như Author + soạn dashboard bằng ngôn ngữ tự nhiên, tạo Amazon Q Topics, data stories, scenarios</td>
+</tr>
+<tr>
+<td data-label="Vai trò"><strong>Admin / Admin Pro</strong></td>
+<td data-label="Gói Quick tương ứng">Cùng giá Author/Author Pro</td>
+<td data-label="Năng lực">Thêm quyền quản trị Quick Sight</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Quyền quản trị chia thành hai nơi — điểm gây tắc nghẽn phổ biến:</strong></p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Việc</th>
+<th>Phải làm ở</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Việc">Manage assets, Security, VPC, KMS</td>
+<td data-label="Phải làm ở"><strong>IAM permissions</strong> trong AWS account</td>
+</tr>
+<tr>
+<td data-label="Việc">Account customization, Your subscriptions, Mobile, SPICE</td>
+<td data-label="Phải làm ở"><strong>Quick admin role</strong> trong giao diện Quick</td>
+</tr>
+</tbody>
+</table></div>
+<p>→ Một người là Admin Quick <strong>chưa chắc</strong> sửa được VPC/KMS, và ngược lại. Khi viết quy trình nội bộ phải ghi rõ ai giữ IAM policy, ai giữ Quick admin.</p>
+<h3 id="dong-du-lieu">Dòng dữ liệu</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Đường</th>
+<th>Nguồn hỗ trợ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Đường"><strong>SPICE</strong> (in-memory)</td>
+<td data-label="Nguồn hỗ trợ">File/upload, connector; hạn mức <strong>2 TB / 2 tỷ dòng</strong>; mỗi dataset Enterprise tối đa 1 tỷ dòng / 1 TB</td>
+</tr>
+<tr>
+<td data-label="Đường"><strong>Direct Query</strong></td>
+<td data-label="Nguồn hỗ trợ">Redshift, Athena, Aurora PostgreSQL, S3 Tables, Databricks, Snowflake</td>
+</tr>
+<tr>
+<td data-label="Đường"><strong>Topics</strong> (hỏi đáp trên dữ liệu có cấu trúc)</td>
+<td data-label="Nguồn hỗ trợ"><strong>≤ 12 dataset mỗi Topic</strong>, join lúc chạy. <strong>Legacy Topic chỉ query 1 dataset</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>SPICE được cấp theo <strong>region</strong>, dùng chung theo <strong>account</strong>, mua/release lúc nào cũng được → xem giá ở <a href="chuong-2.html">Chương 2, Mục 2.5</a>.</p>
+<h3 id="mapping-tu-quicksight-cu-sang-quick-quan-trong-khi-di-tru">Mapping từ QuickSight cũ sang Quick (quan trọng khi di trú)</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th>License QuickSight cũ</th>
+<th>Thành</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="License QuickSight cũ"><strong>BI Author</strong></td>
+<td data-label="Thành">Nâng lên <strong>Enterprise license tới 31-03-2027</strong> (đơn giá áp dụng như Enterprise)</td>
+</tr>
+<tr>
+<td data-label="License QuickSight cũ"><strong>BI Reader</strong></td>
+<td data-label="Thành">Nâng lên <strong>Essentials</strong> (capacity pricing cho Reader <strong>không</strong> nằm trong mapping)</td>
+</tr>
+<tr>
+<td data-label="License QuickSight cũ">API/SDK <code>quicksight</code></td>
+<td data-label="Thành"><strong>Giữ nguyên</strong> — code/tự động hoá hiện hữu không đổi tên</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p>Từ <strong>30-10-2026</strong>, user <strong>Essentials cũng được dùng các tính năng AI của AWS Quick</strong> — tức là gói $3 không còn là “chỉ xem dashboard”.</p>
+</div></aside>
+<hr/>
+</section><section class="sec"><h2 id="5-2-apps-in-aws-quick-bien-y-tuong-thanh-web-app-chay-duoc">5.2 Apps in AWS Quick — “biến ý tưởng thành web app chạy được”</h2>
+<p>Bảng giá mô tả: <em>“Turn ideas into real apps — production-ready web apps.”</em> Tên đúng trong tài liệu là <strong>“Apps in AWS Quick”</strong> (không phải “Quick Applications”, và <strong>không có</strong> sản phẩm nào tên “Quick Books”).</p>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Ràng buộc</th>
+<th>Giá trị</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Ràng buộc">Region có Apps</td>
+<td data-label="Giá trị"><code>us-east-1</code>, <code>us-west-2</code>, <code>eu-west-1</code>, <code>ap-southeast-2</code></td>
+</tr>
+<tr>
+<td data-label="Ràng buộc">Visual mỗi app</td>
+<td data-label="Giá trị"><strong>≤ 8</strong></td>
+</tr>
+<tr>
+<td data-label="Ràng buộc">Kích thước mỗi visual</td>
+<td data-label="Giá trị">tối thiểu <strong>100 × 100 px</strong></td>
+</tr>
+<tr>
+<td data-label="Ràng buộc">Dung lượng mỗi item</td>
+<td data-label="Giá trị"><strong>350 KB</strong></td>
+</tr>
+<tr>
+<td data-label="Ràng buộc">Độ dài key</td>
+<td data-label="Giá trị"><strong>≤ 255 ký tự</strong></td>
+</tr>
+<tr>
+<td data-label="Ràng buộc">Nguồn dữ liệu</td>
+<td data-label="Giá trị">chỉ <strong>một dataset phẳng (single flat dataset)</strong></td>
+</tr>
+<tr>
+<td data-label="Ràng buộc">Chia sẻ</td>
+<td data-label="Giá trị"><em>“Sharing an app does not share its data.”</em> → người nhận app phải có quyền trên dataset, nếu không app hiện rỗng</td>
+</tr>
+</tbody>
+</table></div>
+<p>Dùng Apps khi cần <strong>một màn hình tác nghiệp nhỏ</strong> (form nhập liệu, bảng theo dõi có lọc) chứ không phải thay hệ thống web nội bộ.</p>
+<hr/>
+</section><section class="sec"><h2 id="5-3-tai-lieu-infographic-sinh-tu-dong">5.3 Tài liệu &amp; infographic sinh tự động</h2>
+<ul>
+<li>Định dạng xuất: <strong><code>.docx</code>, <code>.xlsx</code>, <code>.pptx</code>, PDF, infographic</strong>.</li>
+<li><strong>PDF không sửa tại chỗ</strong> — muốn sửa phải yêu cầu Quick chỉnh rồi xuất lại, hoặc xuất sang Word.</li>
+<li><em>“Saving generated documents to a Space is not currently supported.”</em> → muốn đưa vào Space phải <strong>tải về rồi upload lại</strong> (Space có giới hạn dung lượng, xem Mục 4.1).</li>
+<li>Mỗi lần sinh tài liệu đều <strong>đốt agent hours</strong> (artifact generation nằm trong định nghĩa agent hour) — cân nhắc trước khi cho phép “xuất PowerPoint cho mỗi cuộc họp”.</li>
+</ul>
+<hr/>
+</section><section class="sec"><h2 id="5-4-cac-khu-vuc-it-duoc-nhac-nhung-huu-ich">5.4 Các khu vực ít được nhắc nhưng hữu ích</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Dùng để</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Thành phần"><strong>Library</strong></td>
+<td data-label="Dùng để">Kho tập trung tài sản (file, dashboard, report, doc) do bạn tạo hoặc được chia sẻ</td>
+</tr>
+<tr>
+<td data-label="Thành phần"><strong>Discover</strong></td>
+<td data-label="Dùng để">Khám phá tài sản/chuyên đề của tổ chức — nơi tìm dashboard người khác đã làm thay vì dựng lại</td>
+</tr>
+<tr>
+<td data-label="Thành phần"><strong>Proactive feed</strong></td>
+<td data-label="Dùng để">Bảng tin Quick chủ động đề xuất (việc nên làm, thay đổi đáng chú ý) — nguồn “bất ngờ tiêu giờ” nếu không đọc kỹ</td>
+</tr>
+<tr>
+<td data-label="Thành phần"><strong>Skills</strong></td>
+<td data-label="Dùng để">Kỹ năng tái sử dụng gắn cho agent (≤ 1.000 skill, 6 MB/skill)</td>
+</tr>
+<tr>
+<td data-label="Thành phần"><strong>Plugins</strong></td>
+<td data-label="Dùng để">Gói năng lực (bundle flow + connector) cho một ngành/nghiệp vụ</td>
+</tr>
+<tr>
+<td data-label="Thành phần"><strong>Mission Control</strong></td>
+<td data-label="Dùng để">Trang cá nhân xem hoạt động &amp; mức dùng agent hours/index — công cụ kiểm soát chi phí số 1 của user thường</td>
+</tr>
+<tr>
+<td data-label="Thành phần"><strong>Knowledge (KB + index capacity)</strong></td>
+<td data-label="Dùng để">Quản trị knowledge base, BYO index</td>
+</tr>
+<tr>
+<td data-label="Thành phần"><strong>BYO Amazon Q Business index / BYO Bedrock KB</strong></td>
+<td data-label="Dùng để">Tổ chức đã đầu tư Q Business/Bedrock từ trước → tái sử dụng làm nguồn cho Quick, khỏi index lại từ đầu (tiết kiệm index storage)</td>
+</tr>
+<tr>
+<td data-label="Thành phần"><strong>Brand assets</strong></td>
+<td data-label="Dùng để">Ngôn ngữ thiết kế/logo cho app &amp; tài liệu xuất ra</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+</section><section class="sec"><h2 id="5-5-client-chon-noi-lam-viec-cho-dung-viec">5.5 Client — chọn nơi làm việc cho đúng việc</h2>
+<h3 id="web">Web</h3>
+<p>Nơi <strong>duy nhất</strong> có đủ mọi tính năng. Luôn là mặc định khi đào tạo người dùng.</p>
+<h3 id="desktop-app">Desktop app</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Hạng mục</th>
+<th>Yêu cầu đã kiểm chứng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Hạng mục">macOS</td>
+<td data-label="Yêu cầu đã kiểm chứng"><strong>macOS 12 (Monterey) trở lên</strong>, <strong>Apple Silicon (M1+) / 8 GB RAM</strong>, <strong>2 GB đĩa</strong> (khuyến nghị ≥ 10 GB)</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Windows</td>
+<td data-label="Yêu cầu đã kiểm chứng"><strong>Windows 10 64-bit x86_64</strong>, 8 GB RAM</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Tệp cài</td>
+<td data-label="Yêu cầu đã kiểm chứng"><code>Amazon-Quick.dmg</code> / <code>Amazon-Quick.exe</code></td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Điều kiện phía quản trị</td>
+<td data-label="Yêu cầu đã kiểm chứng">Admin Enterprise phải bật <strong>“Turn on desktop access”</strong> — nếu user không thấy app, đây là nguyên nhân đầu tiên</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Phiên đăng nhập</td>
+<td data-label="Yêu cầu đã kiểm chứng">Tối đa <strong>30 ngày</strong>, phải gia hạn</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Tính năng</td>
+<td data-label="Yêu cầu đã kiểm chứng">Web + desktop đều <strong>tạo và chạy Flow</strong>. Tài liệu hiện hành <strong>không còn đánh dấu desktop là preview</strong> (chỉ còn Voice mode, Data catalog integration, Quick for industries là Preview)</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Giá</td>
+<td data-label="Yêu cầu đã kiểm chứng">Không khác web — <em>“There is no difference in terms of pricing or how usage is counted.”</em></td>
+</tr>
+</tbody>
+</table></div>
+<aside class="cal cal-note"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 3.2 17.4 16H2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7"></path><path d="M10 7.6v3.8M10 13.8v.1" stroke="currentColor" stroke-linecap="round" stroke-width="1.9"></path></svg></span><span>Phụ thuộc phiên bản hoặc chưa kiểm chứng</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p>Hai chỗ tài liệu gốc cần sửa: (1) <em>“macOS … Apple Silicon (M1+) <strong>hoặc Intel 64-bit</strong>”</em> — tài liệu hiện hành ghi yêu cầu <strong>Apple Silicon M1+</strong>, máy Intel nên coi là không được hỗ trợ chính thức; (2) ghi chú <em>“Quick Desktop đang preview, không gồm Flow, Research”</em> — <strong>đã lỗi thời</strong>, desktop app chạy được Flow; việc desktop truy cập file/email cục bộ chính là lý do nó cần OIDC riêng (Chương 7).</p>
+</div></aside>
+<h3 id="mobile-app">Mobile app</h3>
+<p>Có mặt trong danh sách entitlement từ Essentials. <strong>Không có</strong> trên mobile: Apps, quản trị bộ nhớ (memory management), knowledge graph, chế độ ẩn danh (incognito), quản lý connector, quản lý skill. Mobile chỉ <strong>khởi chạy và theo dõi</strong> flow/automation, không xây dựng.</p>
+<h3 id="browser-extension-chrome-edge-firefox">Browser extension (Chrome / Edge / Firefox)</h3>
+<ul>
+<li><strong>Không cần cấu hình gì từ admin để user được dùng</strong> — <em>“requires no administrative setup for user access”</em>. (Khác với tài liệu gốc vốn gộp chung với extension M365.)</li>
+<li>Doanh nghiệp muốn <strong>triển khai hàng loạt</strong> thì phân phối qua chính sách <code>ExtensionSettings</code>.</li>
+</ul>
+<h3 id="extension-microsoft-365-slack-bat-buoc-admin-bat-extension-access">Extension Microsoft 365 &amp; Slack — <strong>bắt buộc admin bật Extension access</strong></h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Extension</th>
+<th>Điều kiện phía nguồn</th>
+<th>Trường định danh</th>
+<th>Ánh xạ danh tính</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Extension"><strong>Slack</strong></td>
+<td data-label="Điều kiện phía nguồn">Workspace Slack <strong>trả phí</strong>; lấy ID bằng <code>/sdt whoami</code></td>
+<td data-label="Trường định danh"><strong>Workspace ID phải bắt đầu bằng chữ “T”</strong></td>
+<td data-label="Ánh xạ danh tính">Email Quick ↔︎ <strong>User Profile Email</strong> của Slack</td>
+</tr>
+<tr>
+<td data-label="Extension"><strong>Teams, Outlook, Word, Excel, PowerPoint</strong></td>
+<td data-label="Điều kiện phía nguồn"><strong>Microsoft 365 Business</strong> subscription + quyền <strong>Global Admin</strong> hoặc <code>AppCatalog.ReadWrite.All</code></td>
+<td data-label="Trường định danh"><strong>M365 Tenant ID đúng 36 ký tự</strong></td>
+<td data-label="Ánh xạ danh tính">Email Quick ↔︎ <strong>UPN</strong>; <em>“Users need to use the User Principal Name (UPN) to sign in”</em></td>
+</tr>
+</tbody>
+</table></div>
+<p>Quy tắc quyền: <em>“Readers can use all enabled extensions but cannot create or modify them.”</em> → <strong>Extension access</strong> là việc của Admin; <strong>tạo/cài extension cụ thể</strong> cần Author trở lên.</p>
+<p><strong>Chi phí:</strong> chạy Quick từ extension <em>“metered per second and counts toward agent hours”</em> — người dùng Slack cả ngày không để ý sẽ hết trần giờ nhanh hơn trên web.</p>
+<hr/>
+</section><section class="sec"><h2 id="5-6-bang-tra-nhanh-tinh-nang-client">5.6 Bảng tra nhanh: tính năng × client</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 9%"/>
+<col style="width: 12%"/>
+<col style="width: 12%"/>
+<col style="width: 12%"/>
+<col style="width: 12%"/>
+<col style="width: 12%"/>
+<col style="width: 12%"/>
+<col style="width: 12%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Tính năng</th>
+<th style="text-align: center;">Web</th>
+<th style="text-align: center;">Desktop</th>
+<th style="text-align: center;">Mobile</th>
+<th style="text-align: center;">Browser ext</th>
+<th style="text-align: center;">Slack</th>
+<th style="text-align: center;">M365 (Outlook/Word/Excel/PPT)</th>
+<th style="text-align: center;">Teams</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Tính năng">Chat / Agents</td>
+<td data-label="Web" style="text-align: center;">✔</td>
+<td data-label="Desktop" style="text-align: center;">✔</td>
+<td data-label="Mobile" style="text-align: center;">✔</td>
+<td data-label="Browser ext" style="text-align: center;">✔</td>
+<td data-label="Slack" style="text-align: center;">✔</td>
+<td data-label="M365 (Outlook/Word/Excel/PPT)" style="text-align: center;">✔</td>
+<td data-label="Teams" style="text-align: center;">✔</td>
+</tr>
+<tr>
+<td data-label="Tính năng">Spaces</td>
+<td data-label="Web" style="text-align: center;">✔</td>
+<td data-label="Desktop" style="text-align: center;">✔</td>
+<td data-label="Mobile" style="text-align: center;">✔</td>
+<td data-label="Browser ext" style="text-align: center;">✔</td>
+<td data-label="Slack" style="text-align: center;">✔ (chọn space)</td>
+<td data-label="M365 (Outlook/Word/Excel/PPT)" style="text-align: center;">✔</td>
+<td data-label="Teams" style="text-align: center;">✔ (chọn space)</td>
+</tr>
+<tr>
+<td data-label="Tính năng">Research</td>
+<td data-label="Web" style="text-align: center;">✔</td>
+<td data-label="Desktop" style="text-align: center;">✔</td>
+<td data-label="Mobile" style="text-align: center;">✔</td>
+<td data-label="Browser ext" style="text-align: center;">✔</td>
+<td data-label="Slack" style="text-align: center;">✔</td>
+<td data-label="M365 (Outlook/Word/Excel/PPT)" style="text-align: center;">✔</td>
+<td data-label="Teams" style="text-align: center;">✔</td>
+</tr>
+<tr>
+<td data-label="Tính năng">Tạo/sửa Flow</td>
+<td data-label="Web" style="text-align: center;">✔</td>
+<td data-label="Desktop" style="text-align: center;">✔</td>
+<td data-label="Mobile" style="text-align: center;">✘ (chạy &amp; theo dõi)</td>
+<td data-label="Browser ext" style="text-align: center;">✘</td>
+<td data-label="Slack" style="text-align: center;">✘</td>
+<td data-label="M365 (Outlook/Word/Excel/PPT)" style="text-align: center;">✘</td>
+<td data-label="Teams" style="text-align: center;">✘</td>
+</tr>
+<tr>
+<td data-label="Tính năng">Chạy Flow</td>
+<td data-label="Web" style="text-align: center;">✔</td>
+<td data-label="Desktop" style="text-align: center;">✔</td>
+<td data-label="Mobile" style="text-align: center;">✔</td>
+<td data-label="Browser ext" style="text-align: center;">✔</td>
+<td data-label="Slack" style="text-align: center;">✔</td>
+<td data-label="M365 (Outlook/Word/Excel/PPT)" style="text-align: center;">✔</td>
+<td data-label="Teams" style="text-align: center;">✔</td>
+</tr>
+<tr>
+<td data-label="Tính năng">Apps</td>
+<td data-label="Web" style="text-align: center;">✔</td>
+<td data-label="Desktop" style="text-align: center;">✔</td>
+<td data-label="Mobile" style="text-align: center;">✘</td>
+<td data-label="Browser ext" style="text-align: center;">✘</td>
+<td data-label="Slack" style="text-align: center;">✘</td>
+<td data-label="M365 (Outlook/Word/Excel/PPT)" style="text-align: center;">✘</td>
+<td data-label="Teams" style="text-align: center;">✘</td>
+</tr>
+<tr>
+<td data-label="Tính năng">Quick Sight (BI)</td>
+<td data-label="Web" style="text-align: center;">✔</td>
+<td data-label="Desktop" style="text-align: center;">✔</td>
+<td data-label="Mobile" style="text-align: center;">✔ (xem)</td>
+<td data-label="Browser ext" style="text-align: center;">✘</td>
+<td data-label="Slack" style="text-align: center;">✘</td>
+<td data-label="M365 (Outlook/Word/Excel/PPT)" style="text-align: center;">✘</td>
+<td data-label="Teams" style="text-align: center;">✘</td>
+</tr>
+<tr>
+<td data-label="Tính năng">Quản lý connector / skill</td>
+<td data-label="Web" style="text-align: center;">✔</td>
+<td data-label="Desktop" style="text-align: center;">✔</td>
+<td data-label="Mobile" style="text-align: center;">✘</td>
+<td data-label="Browser ext" style="text-align: center;">✘</td>
+<td data-label="Slack" style="text-align: center;">✘</td>
+<td data-label="M365 (Outlook/Word/Excel/PPT)" style="text-align: center;">✘</td>
+<td data-label="Teams" style="text-align: center;">✘</td>
+</tr>
+<tr>
+<td data-label="Tính năng">Cần admin bật trước</td>
+<td data-label="Web" style="text-align: center;">—</td>
+<td data-label="Desktop" style="text-align: center;">Desktop access</td>
+<td data-label="Mobile" style="text-align: center;">—</td>
+<td data-label="Browser ext" style="text-align: center;">Không</td>
+<td data-label="Slack" style="text-align: center;"><strong>Extension access</strong></td>
+<td data-label="M365 (Outlook/Word/Excel/PPT)" style="text-align: center;"><strong>Extension access</strong></td>
+<td data-label="Teams" style="text-align: center;"><strong>Extension access</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>(Bảng suy từ tài liệu “không hỗ trợ trên mobile” + điều kiện Extension access; khi triển khai chính thức, chạy thử từng client với một tác vụ chuẩn và lưu ảnh làm bằng chứng.)</em></p>
+<hr/>
+</section><section class="sec"><h2 id="5-7-huong-dan-teams-giu-nguyen-cac-buoc-da-kiem-chung-trong-to-chuc">5.7 Hướng dẫn Teams — giữ nguyên các bước đã kiểm chứng trong tổ chức</h2>
+<ol type="1">
+<li><strong>Yêu cầu:</strong> M365 Business; Global Admin hoặc <code>AppCatalog.ReadWrite.All</code>; instance Quick đã hoạt động; <strong>Tenant ID lấy trong Entra</strong>.</li>
+<li><strong>Extension access (Admin):</strong> avatar góc phải → <strong>Manage account</strong> → <strong>Permissions → Extension Access</strong> → <strong>Add extension access → Microsoft Teams</strong> → điền Name, Description, <code>M365 tenant ID</code> → <strong>Add</strong>.</li>
+<li><strong>Deploy extension (Author):</strong> menu trái <strong>CONNECTIONS → Extensions → Create extension → Microsoft Teams</strong> → Name, Description, Installation type (OAuth mặc định) → <strong>Add</strong>.</li>
+<li><strong>Cài:</strong> <em>Extension summary → Actions → Install</em> → dialog <em>“Complete installation for Teams assistant”</em> → <strong>Install</strong> → mở link, đăng nhập <strong>Global Admin</strong> → <strong>Accept</strong> OAuth consent → xác nhận <em>“Successfully published to your Microsoft teams app catalog”</em>.</li>
+<li><strong>Người dùng:</strong> Teams → <strong>Apps</strong> → tìm <strong>“Amazon Quick Suite”</strong> trong <em>Built for your org</em> → <strong>Add</strong> → icon xuất hiện → mở DM gửi tin nhắn test → chọn agent và space.</li>
+<li><strong>Thêm user:</strong> email trong Quick <strong>phải trùng UPN</strong> trên M365. <em>Manage Quick → Manage Users → Invite users</em> (Username, Email <code>user@domain.onmicrosoft.com</code>, Role Reader Pro/Author Pro/Admin Pro) → user accept trong email.</li>
+</ol>
+<p>Ảnh các bước: <code>102</code>→<code>121</code> trong <code>anh/DANH_MUC.md</code>.</p>
+</section><section class="sec"><h2 id="5-8-huong-dan-outlook-web-desktop-m365">5.8 Hướng dẫn Outlook (web/desktop M365)</h2>
+<ol type="1">
+<li>Outlook → <strong>Add app</strong> ở sidebar trái.</li>
+<li><em>“Search apps and more”</em> → gõ <strong>Quick</strong> → chọn <strong>Amazon Quick for Outlook</strong>.</li>
+<li>Quay lại email, tìm icon Quick trên thanh công cụ → chọn <strong>Amazon Quick for Outlook</strong> → đăng nhập Quick.</li>
+<li>Điều kiện nền: admin đã bật <strong>Extension access cho Outlook</strong> và email Quick trùng UPN.</li>
+</ol>
+<p>Ảnh: <code>122</code>→<code>126</code>.</p>
+</section><section class="sec"><h2 id="5-9-huong-dan-quick-bot-tren-slack-cac-buoc-da-kiem-chung">5.9 Hướng dẫn Quick bot trên Slack (các bước đã kiểm chứng)</h2>
+<ol type="1">
+<li><strong>Tiên quyết:</strong> tài khoản Quick có quyền <strong>Admin</strong> (để tạo Extension access); <strong>Slack Workspace ID</strong> (thường bắt đầu bằng <code>T</code>, xem trên URL hoặc <code>/sdt whoami</code>).</li>
+<li><strong>Extension access:</strong> đăng nhập Quick quyền Admin → <strong>Manage account</strong> → <strong>Permission → Extension Access</strong> → <strong>Add extension access → Slack</strong> → điền Name, Description, <strong>Workspace ID</strong> → <strong>Add</strong>.</li>
+<li><strong>Tạo extension</strong> (bằng tài khoản <strong>Admin/Author</strong>): menu trái → Extensions → Create → chọn Slack (dùng Extension access vừa tạo) → Name, Description → <strong>Add</strong>.</li>
+<li><strong>Install</strong> extension vừa tạo → <strong>Allow</strong>.</li>
+<li>Về Slack: thấy <strong>Amazon Quick Suite</strong> xuất hiện và chat được = thành công; chọn <strong>agent và space</strong> ở tab Home.</li>
+</ol>
+<p>Ảnh: <code>090</code>→<code>101</code>.</p>
+</section></article></div></div></section>
+<nav class="pager wrap" aria-label="Sang trang khác"><a href="chuong-4.html"><small>← Trang trước · Chương 4</small>Chương 4 — Spaces · Research · Flows</a><a class="next" href="chuong-6.html"><small>Chương 6 · Trang tiếp →</small>Chương 6 — Kết nối dữ liệu, Actions, MCP</a></nav></main>
+<footer class="site-foot"><div class="wrap">
+ <p><strong>Sổ tay Amazon Quick</strong> — hướng dẫn thực hành làm việc với AI agent, dành cho giáo viên và giảng viên, đọc được trên điện thoại và máy tính.</p>
+ <p class="foot-note">Amazon Quick, Amazon Q, Quick Sight, Bedrock và tên các dịch vụ AWS là nhãn hiệu của Amazon; trong sổ tay chúng chỉ được nhắc tới nhằm nhận diện tính năng. Đây là tài liệu độc lập, không phải ấn bản chính thức của AWS. <a href="index.html#nguon">Nguồn tài liệu &amp; ghi nhận</a> · <a href="https://ktzung.github.io/so-tay-amazon-kiro/">Sổ tay Amazon Kiro</a></p>
+</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

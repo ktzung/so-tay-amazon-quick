@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GIỚI HẠN KỸ THUẬT · XỬ LÝ SỰ CỐ · ĐỐI CHIẾU SAI LỆCH · NGUỒN · Chương 8 · Sổ tay Amazon Quick</title>
+<meta name="description" content="Nguồn chính thức — đã đối chiếu trực tiếp ngày 07-12-2026 - AWS Quick User Guide: docs.aws.amazon.com/quick/latest/userguide/ — what-is.html …">
+<meta name="theme-color" content="#1c2a3a">
+<link rel="canonical" href="https://ktzung.github.io/so-tay-amazon-quick/chuong-8.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head><body>
+<a class="skip" href="#main">Bỏ qua để vào nội dung</a>
+<header class="topbar">
+ <div class="bar wrap">
+  <a class="brand" href="index.html"><span class="mark">QU</span>
+   <span>Sổ tay Amazon Quick<b>cho nhà giáo Việt Nam</b></span></a>
+  <div class="tools">
+   <button class="btn-search" id="open-search" aria-label="Tìm trong tài liệu">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Tìm</span><kbd>Ctrl K</kbd></button>
+   <button class="btn-theme" id="toggle-theme" aria-label="Đổi nền sáng tối">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+   <button class="btn-menu" id="toggle-nav" aria-expanded="false">Mục lục</button>
+  </div>
+ </div>
+ <nav class="mainnav" id="mainnav"><a href="index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="chuong-1.html">Chương 1</a><a href="chuong-2.html">Chương 2</a><a href="chuong-3.html">Chương 3</a><a href="chuong-4.html">Chương 4</a><a href="chuong-5.html">Chương 5</a><a href="chuong-6.html">Chương 6</a><a href="chuong-7.html">Chương 7</a><a href="chuong-8.html" aria-current="page">Chương 8</a><a href="chuong-9.html">Chương 9</a><a href="chuong-10.html">Chương 10</a><a href="tra-cuu.html">Tra cứu</a><a href="mau-cau-lenh.html">Mẫu &amp; câu lệnh</a></nav>
+</header>
+<div class="search-modal" id="search-modal" hidden>
+ <div class="search-box wrap">
+  <input id="search-input" type="search" placeholder="Tìm cụm từ, ví dụ: subscription, agent hour, SPICE, MCP…" autocomplete="off">
+  <div class="search-results" id="search-results"></div>
+  <p class="search-hint">Esc để đóng · Enter để mở kết quả đầu tiên</p>
+ </div>
+</div>
+<main id="main">
+<section class="ch-banner"><div class="wrap"><span class="ch-ghost">08</span><p class="ch-eyebrow">Chương 8 · Giới hạn, sự cố, nguồn</p><h1>GIỚI HẠN KỸ THUẬT · XỬ LÝ SỰ CỐ · ĐỐI CHIẾU SAI LỆCH · NGUỒN</h1><p class="ch-lead">Nguồn chính thức — đã đối chiếu trực tiếp ngày 07-12-2026 - AWS Quick User Guide: docs.aws.amazon.com/quick/latest/userguide/ — what-is.html …</p><ul class="ch-meta"><li><b>5</b>mục</li><li><b>8</b>bảng</li><li><b>1</b>hộp lưu ý</li></ul></div></section><section class="doc"><div class="wrap"><div class="doc-grid"><nav class="toc" id="toc" aria-label="Mục lục trang này"><p class="toc-title">Mục lục trang này</p><ul><li><a href="#8-1-bang-gioi-han-hop-nhat-tra-nhanh" class="lvl2">8.1 Bảng giới hạn hợp nhất (tra nhanh)</a><ul><li><a href="#con-nguoi-tai-khoan">Con người &amp; tài khoản</a></li><li><a href="#agents-hoi-thoai">Agents &amp; hội thoại</a></li><li><a href="#spaces-research-flows-automate-bi-apps">Spaces · Research · Flows · Automate · BI · Apps</a></li></ul></li><li><a href="#8-2-xu-ly-su-co-bang-tra-theo-trieu-chung" class="lvl2">8.2 Xử lý sự cố — bảng tra theo triệu chứng</a><ul><li><a href="#dang-nhap-dinh-danh">Đăng nhập &amp; định danh</a></li><li><a href="#du-lieu-action-ket-noi">Dữ liệu, Action, kết nối</a></li><li><a href="#chay-tu-dong-chi-phi">Chạy tự động &amp; chi phí</a></li></ul></li><li><a href="#8-3-doi-chieu-toan-bo-sai-lech-giua-tai-lieu-goc-22-05-2026-va-nguon-c" class="lvl2">8.3 Đối chiếu toàn bộ sai lệch giữa tài liệu gốc (22/05/2026) và…</a><ul></ul></li><li><a href="#8-4-diem-con-mo-can-xac-nhan-noi-bo-hoac-hoi-aws" class="lvl2">8.4 Điểm còn mở — cần xác nhận nội bộ hoặc hỏi AWS</a><ul></ul></li><li><a href="#8-5-nguon-da-dung-va-ngay-truy-cap" class="lvl2">8.5 Nguồn đã dùng và ngày truy cập</a><ul></ul></li></ul></nav><article class="prose"><section class="sec sec-intro">
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Thuật ngữ xuất hiện trong chương</strong> — bản chất từng khái niệm ở <a href="chuong-9.html">Chương 9</a>/<a href="chuong-10.html">Chương 10</a>; bảng tra ngược “gặp chữ này trong lỗi → mở mục nào” ở <strong>Mục J Chương 10</strong>. <strong>quota / trần kỹ thuật</strong> = giới hạn cứng của hệ thống (khác <strong>entitlement</strong> = hạn mức theo gói, và khác <strong>Limit Profile</strong> = van chặn chi do bạn đặt) → <a class="term-ref" href="chuong-10.html#phan-f-thuat-ngu-chi-phi-han-muc-quan-tri" title="Mở mục giải thích: 10-F">10-F</a> · <strong>agent hour / index storage / SPICE</strong> → <a class="term-ref" href="chuong-2.html#2-3-agent-hours-dong-tien-tieu-dung-ai" title="Mở mục giải thích: 2.3">2.3</a>, 2.4, 10-E · <strong>SSO / IAM Identity Center / access portal</strong> → <a class="term-ref" href="chuong-9.html#a-5-iam-identity-center-truoc-day-aws-sso" title="Mở mục giải thích: 9-A.5">9-A.5</a>, 9-A.7 · <strong>OIDC / issuer / discovery endpoint / JWKS</strong> → <a class="term-ref" href="chuong-9.html#a-8-oidc-openid-connect" title="Mở mục giải thích: 9-A.8">9-A.8</a> · <strong>OAuth / PKCE / redirect URI / client secret</strong> → <a class="term-ref" href="chuong-9.html#a-9-oauth-2-0-access-token-refresh-token-scopes-consent" title="Mở mục giải thích: 9-A.9">9-A.9</a>–A.12 · <strong>DCR (Dynamic Client Registration)</strong> = server OAuth tự đăng ký client cho Quick → <a class="term-ref" href="chuong-10.html#phan-g-thuat-ngu-ket-noi-du-lieu-tich-hop-giao-thuc" title="Mở mục giải thích: 10-G">10-G</a> · <strong>RFC 9728</strong> = chuẩn công bố “tài nguyên này cần OAuth ở đâu” · <strong>RFC 8707</strong> = chuẩn nói rõ token dành cho hệ thống nào (sinh claim <code>aud</code>) → <a class="term-ref" href="chuong-10.html#phan-g-thuat-ngu-ket-noi-du-lieu-tich-hop-giao-thuc" title="Mở mục giải thích: 10-G">10-G</a> · <strong>stdio / SSE / HTTP streaming</strong> = cách vận chuyển message MCP; Quick chỉ nhận server <strong>remote HTTP</strong> → <a class="term-ref" href="chuong-10.html#phan-g-thuat-ngu-ket-noi-du-lieu-tich-hop-giao-thuc" title="Mở mục giải thích: 10-G">10-G</a> · <strong>step-up authorization</strong> = yêu cầu xác thực tăng cường <strong>ngay tại một hành động nhạy cảm</strong> (khác MFA toàn phiên) → <a class="term-ref" href="chuong-10.html#phan-g-thuat-ngu-ket-noi-du-lieu-tich-hop-giao-thuc" title="Mở mục giải thích: 10-G">10-G</a> · <strong>HTTP 424 (Failed Dependency)</strong> = bước fail vì phụ thuộc của nó fail → <a class="term-ref" href="chuong-10.html#phan-g-thuat-ngu-ket-noi-du-lieu-tich-hop-giao-thuc" title="Mở mục giải thích: 10-G">10-G</a> · <strong>TOTP</strong> = mã 6 số đổi mỗi 30 giây → <a class="term-ref" href="chuong-9.html#a-14-mfa-totp" title="Mở mục giải thích: 9-A.14">9-A.14</a> · <strong>UPN vs <code>mail</code></strong> → <a class="term-ref" href="chuong-9.html#a-13-tenant-single-tenant-vs-multi-tenant-upn-vs-email" title="Mở mục giải thích: 9-A.13">9-A.13</a> · <strong>tenant / Workspace ID</strong> → <a class="term-ref" href="chuong-9.html#a-13-tenant-single-tenant-vs-multi-tenant-upn-vs-email" title="Mở mục giải thích: 9-A.13">9-A.13</a> · <strong>DLP / Purview / approval workflow / guardrail / Extension access</strong> → <a class="term-ref" href="chuong-10.html#phan-f-thuat-ngu-chi-phi-han-muc-quan-tri" title="Mở mục giải thích: 10-F">10-F</a> · <strong>CloudTrail / data events / CloudWatch / <code>TOOL_CALL_LOGS</code> / Cost Explorer / Mission Control / Index Dashboard</strong> → 10-J · <strong>namespace <code>quicksight</code></strong> = họ API dùng khi gọi AWS CLI/SDK → 10-J · <strong>inbound email alias</strong> → <a class="term-ref" href="chuong-10.html#phan-g-thuat-ngu-ket-noi-du-lieu-tich-hop-giao-thuc" title="Mở mục giải thích: 10-G">10-G</a>.</p>
+</div></aside>
+<hr/>
+</section><section class="sec"><h2 id="8-1-bang-gioi-han-hop-nhat-tra-nhanh">8.1 Bảng giới hạn hợp nhất (tra nhanh)</h2>
+<h3 id="con-nguoi-tai-khoan">Con người &amp; tài khoản</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Hạng mục</th>
+<th>Trần</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Hạng mục">User tối đa</td>
+<td data-label="Trần">Free <strong>1</strong> · Plus/Max <strong>300</strong> · Essentials/Professional/Enterprise <strong>không giới hạn</strong></td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Agent hours / người / tháng</td>
+<td data-label="Trần">Essentials <strong>1</strong> (khuyến mại 3 tới 31-01-2027) · Professional <strong>8</strong> · Enterprise <strong>18</strong></td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Giá vượt agent hour</td>
+<td data-label="Trần"><strong>$3/giờ, đo từng giây</strong></td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Index storage pooled / người</td>
+<td data-label="Trần">Free 1 · Plus 10 · Max 50 · Essentials 1 · Professional 25 · Enterprise 50 (GB)</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Giá vượt index storage</td>
+<td data-label="Trần"><strong>$5/GB/tháng</strong> (mọi gói)</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Phí hạ tầng</td>
+<td data-label="Trần"><strong>$250/account/tháng</strong> — chỉ Essentials/Professional/Enterprise, miễn trong trial</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Trial</td>
+<td data-label="Trần"><strong>30 ngày, ≤ 25 user, miễn cả 2 phí, tự chuyển Enterprise</strong></td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Phiên đăng nhập desktop</td>
+<td data-label="Trần"><strong>30 ngày</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="agents-hoi-thoai">Agents &amp; hội thoại</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Hạng mục</th>
+<th>Trần</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Hạng mục">Phiên chat đồng thời</td>
+<td data-label="Trần">3 / user</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Agent run</td>
+<td data-label="Trần">30 / user</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Tool call mỗi run</td>
+<td data-label="Trần">20</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Hết hạn phê duyệt hành động</td>
+<td data-label="Trần">12 giờ</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Custom agent</td>
+<td data-label="Trần">100 / account · phối hợp 20 agent/lần · agent nhận việc không transfer tiếp</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Instructions</td>
+<td data-label="Trần">≤ 50.000 ký tự</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Reference documents</td>
+<td data-label="Trần">≤ 10 file · ≤ 50 MB tổng · ≤ 100.000 ký tự text</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">File đính kèm/chat</td>
+<td data-label="Trần">20 file · ảnh &amp; spreadsheet ≤ 10 MB · khác ≤ 50 MB · tổng text &lt; 665.000 ký tự · không audio/video</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Lưu hội thoại</td>
+<td data-label="Trần">xoá sau 365 ngày không hoạt động</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Skill</td>
+<td data-label="Trần">1.000 (6 MB/skill) · Connector 100 · File 1 GB/agent</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="spaces-research-flows-automate-bi-apps">Spaces · Research · Flows · Automate · BI · Apps</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 50%"/>
+<col style="width: 50%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Hạng mục</th>
+<th>Trần</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Hạng mục">Space</td>
+<td data-label="Trần">≤ 10.000 file và &lt; 10 GB · PDF/Word/PPT ≤ 500 MB/file · loại khác ≤ 50 MB · ≤ 20 resource mỗi loại · <strong>không upload ảnh</strong></td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Research input</td>
+<td data-label="Trần">≤ 20 file, 25 MB/file (<code>.pdf .txt .doc .xls .csv</code>) · preferred/avoided domains mỗi ô ≤ 3.500 ký tự · Space ≤ 2, Dashboard ≤ 2, Topic ≤ 2</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Research output</td>
+<td data-label="Trần">comment ≤ 400 ký tự · tóm tắt custom ≤ 5.000 ký tự · Executive summary 2 trang (không citation) · General share-out 6 trang</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Research thời lượng</td>
+<td data-label="Trần">Fast 4–7 phút · Deep 20–30 phút (docs chung: 20–40 phút)</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Flow</td>
+<td data-label="Trần">50 input · 50 output · 100 flow/user sở hữu · 10.000 flow/account · Max retries mặc định 1</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Routine</td>
+<td data-label="Trần">bước lịch tối thiểu <strong>15 phút</strong> · không chọn ngày dương lịch cụ thể trong tháng</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Automate trigger</td>
+<td data-label="Trần">≤ 10 chạy song song/trigger · ≤ 50 trigger/account · thực thi trong 15 phút từ giờ bắt đầu</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">MCP</td>
+<td data-label="Trần">timeout 5 phút → HTTP 424 · ≤ 100 tool/connection · không custom header · không step-up auth (không đòi xác thực tăng cường giữa chừng cho một thao tác nhạy cảm) · remote-only (không chạy server tiến trình cục bộ <code>stdio</code>)</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Quick Sight Topics</td>
+<td data-label="Trần">≤ 12 dataset/Topic (legacy: 1) · SPICE 2 TB / 2 tỷ dòng · dataset Enterprise ≤ 1 tỷ dòng / 1 TB</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Apps</td>
+<td data-label="Trần">4 region · ≤ 8 visual/app · min 100×100 px · 350 KB/item · key ≤ 255 ký tự · 1 dataset phẳng</td>
+</tr>
+<tr>
+<td data-label="Hạng mục">Kết nối</td>
+<td data-label="Trần"><strong>79</strong> integration; chỉ S3, Confluence Cloud, Google Drive, OneDrive, SharePoint Online có <strong>cả</strong> Actions + Knowledge</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+</section><section class="sec"><h2 id="8-2-xu-ly-su-co-bang-tra-theo-trieu-chung">8.2 Xử lý sự cố — bảng tra theo triệu chứng</h2>
+<h3 id="dang-nhap-dinh-danh">Đăng nhập &amp; định danh</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Nguyên nhân gốc</th>
+<th>Xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Triệu chứng">Nhận email <strong>reset password</strong> thay vì invitation</td>
+<td data-label="Nguyên nhân gốc">Tài khoản đã được tạo trước đó</td>
+<td data-label="Xử lý">Dùng đường dẫn reset, rồi đăng nhập theo Mục 3.3 (account name + username), không quay lại portal</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">Quét QR xong, mã 6 số bị từ chối</td>
+<td data-label="Nguyên nhân gốc">Đồng hồ điện thoại lệch quá 30 giây (TOTP)</td>
+<td data-label="Xử lý">Bật đồng bộ thời gian trên điện thoại; thử lại mã đang chạy</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">“Invalid issuer” khi cấu hình OIDC</td>
+<td data-label="Nguyên nhân gốc">Issuer Entra thiếu <code>/v2.0</code>, hoặc dán cả phần <code>.well-known/openid-configuration</code></td>
+<td data-label="Xử lý">Issuer = <code>https://login.microsoftonline.com/&lt;TENANT_ID&gt;/v2.0</code>; <strong>cắt tới trước</strong> <code>.well-known…</code></td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">Trusted Token Issuer không lưu được</td>
+<td data-label="Nguyên nhân gốc">IdP không reachable trên <strong>cổng 80/443</strong>, hoặc thiếu <strong><code>aud</code> claim</strong>, hoặc attribute mapping trùng</td>
+<td data-label="Xử lý">Mở cổng 443; kiểm tra token có <code>aud</code>; chọn mapping unique (email/user name/external ID)</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">Okta báo <strong>400</strong>, System log: <code>OAuth2 authorization request FAILURE: no_matching_policy</code></td>
+<td data-label="Nguyên nhân gốc">Authorization Server <code>default</code> <strong>chưa có policy/rule</strong></td>
+<td data-label="Xử lý">Làm lại Mục 7.4-C.5: Add Policy → Assign to “The following clients” → chọn app → Add rule “Allow all” → Create Rule</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">Đăng nhập desktop được nhưng Quick báo user không tồn tại</td>
+<td data-label="Nguyên nhân gốc">Email IdP ≠ email Quick; hoặc Entra chỉ có UPN, <strong>thuộc tính <code>mail</code> trống</strong></td>
+<td data-label="Xử lý">Điền <code>mail</code> trong Entra; bảo đảm email khớp tuyệt đối; đợi đồng bộ directory</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">User M365 không thấy Quick trong Teams</td>
+<td data-label="Nguyên nhân gốc">Email Quick ≠ UPN; hoặc app chưa publish</td>
+<td data-label="Xử lý">Invited email = UPN; kiểm tra thông báo <em>“Successfully published to your Microsoft Teams app catalog”</em></td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">Entra báo lỗi khi tạo extension</td>
+<td data-label="Nguyên nhân gốc"><strong>Tenant ID không đủ 36 ký tự</strong> hoặc lấy nhầm Object ID</td>
+<td data-label="Xử lý">Lấy <strong>Tenant ID</strong> trong Entra Overview</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">Slack không cho thêm workspace</td>
+<td data-label="Nguyên nhân gốc"><strong>Workspace ID không bắt đầu bằng “T”</strong>, hoặc workspace miễn phí</td>
+<td data-label="Xử lý">Lấy ID bằng <code>/sdt whoami</code>; workspace phải là bản trả phí</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">Không thấy Quick Desktop / đăng nhập SSO lỗi</td>
+<td data-label="Nguyên nhân gốc">Admin chưa bật <strong>“Turn on desktop access”</strong>; hoặc app trên macOS Intel</td>
+<td data-label="Xử lý">Admin Enterprise bật desktop access; dùng máy <strong>Apple Silicon M1+</strong></td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">Trang Sign in không phản hồi</td>
+<td data-label="Nguyên nhân gốc">Proxy/firewall chặn domain</td>
+<td data-label="Xử lý">Cho phép <code>signin.aws</code>, <code>awsapps.com</code>, <code>quicksight.aws.amazon.com</code>; loại TLS-inspection</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="du-lieu-action-ket-noi">Dữ liệu, Action, kết nối</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Nguyên nhân gốc</th>
+<th>Xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Triệu chứng">OAuth trả <code>redirect_uri_mismatch</code></td>
+<td data-label="Nguyên nhân gốc">Redirect URI ghi cứng <code>us-east-1</code> nhưng instance ở region khác</td>
+<td data-label="Xử lý">Dùng <code>https://{region}.quicksight.aws.amazon.com/sn/oauthcallback</code> với <strong>region của instance</strong>; thêm URI mới trong app</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">Action đăng nhập được nhưng thao tác báo 403</td>
+<td data-label="Nguyên nhân gốc">App registration thiếu <strong>delegated permission</strong> / chưa Grant admin consent</td>
+<td data-label="Xử lý">Thêm scope Graph tối thiểu → <strong>Grant admin consent</strong> → reconnect integration</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">AI trả lời “không tìm thấy” dù tài liệu có trong công ty</td>
+<td data-label="Nguyên nhân gốc">Chưa index vào <strong>Space/KB mà user đó có quyền</strong></td>
+<td data-label="Xử lý">Kiểm tra quyền theo thứ tự: nguồn → KB → Space → user; Quick <strong>báo thiếu</strong> thay vì bịa — đó là hành vi đúng</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">Nội dung Jira không trả lời được câu hỏi</td>
+<td data-label="Nguyên nhân gốc"><strong>Jira Cloud chỉ có Actions</strong>, không có Knowledge</td>
+<td data-label="Xử lý">Đưa nội dung cần tra cứu sang Confluence/Drive/Space</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">Upload ảnh vào Space thất bại</td>
+<td data-label="Nguyên nhân gốc">Space <strong>không hỗ trợ <code>.png</code>/<code>.jpg</code></strong></td>
+<td data-label="Xử lý">Gửi ảnh qua file đính kèm trong chat; hoặc nhúng ảnh vào PDF/Word</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">S3 cross-account không liệt kê bucket</td>
+<td data-label="Nguyên nhân gốc">Bucket ở <strong>khác region</strong>, hoặc bucket policy thiếu Sid/role</td>
+<td data-label="Xử lý">Chỉ hỗ trợ <strong>cùng region</strong>; dán policy có <code>"Sid": "AllowQuickSuiteS3Access"</code> và principal <code>aws-quicksight-service-role-v0</code></td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">MCP server không kết nối</td>
+<td data-label="Nguyên nhân gốc">Dùng stdio local, HTTP streaming chưa chuẩn, thiếu discovery metadata</td>
+<td data-label="Xử lý">Bắt buộc <strong>remote</strong>; ưu tiên HTTP streaming; triển khai DCR + RFC 9728 + RFC 8707 + PKCE S256</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">MCP báo HTTP 424</td>
+<td data-label="Nguyên nhân gốc">Tool chạy quá <strong>5 phút</strong></td>
+<td data-label="Xử lý">Tách thành start-job + poll-status, không giữ kết nối chờ</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="chay-tu-dong-chi-phi">Chạy tự động &amp; chi phí</h3>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Nguyên nhân gốc</th>
+<th>Xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Triệu chứng">Routine sáng thiếu số liệu</td>
+<td data-label="Nguyên nhân gốc">Chạy trên cloud, bước cần desktop/local nhưng <strong>desktop app không kết nối</strong> → bước bị <strong>skip</strong></td>
+<td data-label="Xử lý">Redesign sang nguồn cloud, hoặc giữ desktop app online; kiểm tra log run</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">Flow sửa xong mất bản cũ</td>
+<td data-label="Nguyên nhân gốc"><em>“Publishing clears your draft… You can’t restore an earlier published version.”</em></td>
+<td data-label="Xử lý">Lưu cấu hình/mô tả flow ra file <strong>trước</strong> mỗi lần publish</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">Người dùng “cháy” agent hours giữa tháng</td>
+<td data-label="Nguyên nhân gốc">Smart mode + Deep Research + routine nặng; <strong>thời gian chờ tool ngoài vẫn tính giờ</strong></td>
+<td data-label="Xử lý">Hạ mode mặc định sang Fast/Balanced; tắt routine chưa cần; đặt Limit Profile; xem Index Dashboard theo user</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">Hoá đơn bất ngờ +$250</td>
+<td data-label="Nguyên nhân gốc">Đây là <strong>phí hạ tầng theo account</strong>, không phải lỗi</td>
+<td data-label="Xử lý">Giải thích theo Mục 2.2; gộp nhiều môi trường về ít account nếu có thể</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">Vượt index storage quá lớn</td>
+<td data-label="Nguyên nhân gốc">Index cả thư viện Drive/SharePoint; chỉ số tính theo <strong>raw GB tại nguồn</strong></td>
+<td data-label="Xử lý">Thu hẹp phạm vi knowledge base theo thư mục; đo lại trên Index Dashboard</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">Không vượt mức được dù cần</td>
+<td data-label="Nguyên nhân gốc">Essentials/Professional <strong>yêu cầu admin đặt Limit Profile trước</strong></td>
+<td data-label="Xử lý">Admin tạo Limit Profile (agent hours + index storage) cho user/role</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">Người nhận app/dashboard nói “không có dữ liệu”</td>
+<td data-label="Nguyên nhân gốc"><em>“Sharing an app does not share its data.”</em> / chia Space không kèm quyền tài sản</td>
+<td data-label="Xử lý">Cấp quyền trên dataset/dashboard/topic cho người nhận</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">Không lưu được tài liệu AI sinh vào Space</td>
+<td data-label="Nguyên nhân gốc"><strong>Không được hỗ trợ</strong></td>
+<td data-label="Xử lý">Tải <code>.docx/.xlsx/.pptx</code> về rồi upload vào Space (chú ý giới hạn dung lượng)</td>
+</tr>
+<tr>
+<td data-label="Triệu chứng">Cần sửa PDF do Quick xuất</td>
+<td data-label="Nguyên nhân gốc">PDF <strong>không sửa tại chỗ</strong></td>
+<td data-label="Xử lý">Yêu cầu Quick chỉnh rồi xuất lại, hoặc xuất <code>.docx</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+</section><section class="sec"><h2 id="8-3-doi-chieu-toan-bo-sai-lech-giua-tai-lieu-goc-22-05-2026-va-nguon-c">8.3 Đối chiếu toàn bộ sai lệch giữa tài liệu gốc (22/05/2026) và nguồn chính thức (07/12/2026)</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th>#</th>
+<th>Tài liệu gốc</th>
+<th>Thực tế chính thức</th>
+<th>Mức độ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="#">1</td>
+<td data-label="Tài liệu gốc">Phí hạ tầng “$250 cố định cho <strong>mọi</strong> account”</td>
+<td data-label="Thực tế chính thức">Chỉ <strong>Essentials/Professional/Enterprise</strong>; Free/Plus/Max: <em>Not applicable</em>; <strong>miễn trong trial</strong></td>
+<td data-label="Mức độ">❌ Sai</td>
+</tr>
+<tr>
+<td data-label="#">2</td>
+<td data-label="Tài liệu gốc">Agent hours chia theo tính năng (Flows+Automate 2h/4h; Research 2h/4h)</td>
+<td data-label="Thực tế chính thức"><strong>Một pool chung</strong>: Pro 8h, Ent 18h/người/tháng; Essentials 1h (promo 3h tới 31-01-2027)</td>
+<td data-label="Mức độ">❌ Sai</td>
+</tr>
+<tr>
+<td data-label="#">3</td>
+<td data-label="Tài liệu gốc">Vượt mức “Quick Research <strong>$6</strong>/agent hour”</td>
+<td data-label="Thực tế chính thức"><strong>Một mức $3/agent hour</strong>, đo từng giây</td>
+<td data-label="Mức độ">❌ Sai</td>
+</tr>
+<tr>
+<td data-label="#">4</td>
+<td data-label="Tài liệu gốc">“Phí vượt mức (chỉ Enterprise)”</td>
+<td data-label="Thực tế chính thức"><strong>Mọi gói</strong> đều vượt được; Essentials/Professional cần <strong>Limit Profile</strong> do admin đặt</td>
+<td data-label="Mức độ">❌ Sai</td>
+</tr>
+<tr>
+<td data-label="#">5</td>
+<td data-label="Tài liệu gốc">Hai mục “HƯỚNG DẪN ACTIVE VÀ LOG IN” trùng lặp</td>
+<td data-label="Thực tế chính thức">Gộp thành Mục 3.2 (Identity Center) + 3.3 (account name) — hai luồng khác nhau, không phải bản sao</td>
+<td data-label="Mức độ">⚠️ Trùng</td>
+</tr>
+<tr>
+<td data-label="#">6</td>
+<td data-label="Tài liệu gốc">“Chat Agents”, “Agent Persona”, “Communication Style presets”</td>
+<td data-label="Thực tế chính thức">Docs dùng <strong>Agents</strong>; persona nằm ở trang admin (<strong>Chat agent persona</strong>); <strong>không có</strong> Communication Style presets</td>
+<td data-label="Mức độ">❌ Không tồn tại</td>
+</tr>
+<tr>
+<td data-label="#">7</td>
+<td data-label="Tài liệu gốc">“AI Model – dropdown chọn model”</td>
+<td data-label="Thực tế chính thức"><strong>Không có model selector</strong>; có <strong>Response mode</strong> Fast/Balanced/Smart + <strong>Thinking effort</strong> Off/Low/Medium/High</td>
+<td data-label="Mức độ">❌ Không tồn tại</td>
+</tr>
+<tr>
+<td data-label="#">8</td>
+<td data-label="Tài liệu gốc">“Attachments … mỗi file &lt; 50MB”</td>
+<td data-label="Thực tế chính thức">20 file; <strong>10 MB</strong> ảnh/spreadsheet; 50 MB loại khác; <strong>tổng text &lt; 665.000 ký tự</strong>; không audio/video</td>
+<td data-label="Mức độ">⚠️ Thiếu</td>
+</tr>
+<tr>
+<td data-label="#">9</td>
+<td data-label="Tài liệu gốc">“Space: tối đa 100 files”</td>
+<td data-label="Thực tế chính thức"><strong>≤ 10.000 file và &lt; 10 GB</strong>; PDF/Office ≤ 500 MB/file</td>
+<td data-label="Mức độ">❌ Sai</td>
+</tr>
+<tr>
+<td data-label="#">10</td>
+<td data-label="Tài liệu gốc">“Quick Research ~7-10 phút”</td>
+<td data-label="Thực tế chính thức"><strong>Fast 4–7’</strong>, <strong>Deep 20–30’</strong>; tài liệu tổng: 20–40’</td>
+<td data-label="Mức độ">❌ Sai</td>
+</tr>
+<tr>
+<td data-label="#">11</td>
+<td data-label="Tài liệu gốc">“Tạo Flow bằng Visual Editor / Build manually”</td>
+<td data-label="Thực tế chính thức">Chỉ <strong>2 đường</strong>: từ chat, hoặc mô tả ngôn ngữ tự nhiên; <strong>không có</strong> editor kéo thả từ đầu</td>
+<td data-label="Mức độ">❌ Không tồn tại</td>
+</tr>
+<tr>
+<td data-label="#">12</td>
+<td data-label="Tài liệu gốc">“Trên trang Flows có sẵn template (pre-built flows)”</td>
+<td data-label="Thực tế chính thức"><strong>Không có</strong> thư viện template cho Flows; có <strong>Quick for industries (Preview)</strong> và <strong>Plugins</strong></td>
+<td data-label="Mức độ">❌ Sai</td>
+</tr>
+<tr>
+<td data-label="#">13</td>
+<td data-label="Tài liệu gốc">“Lên lịch chạy Flow” nằm trong Flows; “lịch riêng tư, không chia sẻ được”</td>
+<td data-label="Thực tế chính thức">Lịch nằm ở <strong>Routines</strong> (schedule/inbound email/Quick event, min 15’, không chọn ngày dương lịch); <strong>tính riêng tư của schedule không được nêu</strong> trong docs</td>
+<td data-label="Mức độ">⚠️ Sai chỗ + chưa rõ</td>
+</tr>
+<tr>
+<td data-label="#">14</td>
+<td data-label="Tài liệu gốc">“Quick Desktop đang preview, <strong>không</strong> gồm Flow, Research”</td>
+<td data-label="Thực tế chính thức">Docs không còn ghi preview; <strong>desktop tạo và chạy được Flow</strong> (mobile chỉ khởi chạy/theo dõi)</td>
+<td data-label="Mức độ">❌ Lỗi thời</td>
+</tr>
+<tr>
+<td data-label="#">15</td>
+<td data-label="Tài liệu gốc">“macOS: Apple Silicon (M1+) <strong>hoặc Intel 64-bit</strong>”</td>
+<td data-label="Thực tế chính thức">Yêu cầu <strong>Apple Silicon M1+</strong>; không nêu Intel</td>
+<td data-label="Mức độ">⚠️ Cần xác nhận</td>
+</tr>
+<tr>
+<td data-label="#">16</td>
+<td data-label="Tài liệu gốc">Browser extension cần admin cấu hình như extension M365</td>
+<td data-label="Thực tế chính thức">Browser extension <strong>không cần</strong> Extension access; <strong>chỉ</strong> Outlook/Excel/Word/PPT/Slack/Teams cần</td>
+<td data-label="Mức độ">❌ Sai</td>
+</tr>
+<tr>
+<td data-label="#">17</td>
+<td data-label="Tài liệu gốc">“Quick Applications”, “Quick Books”</td>
+<td data-label="Thực tế chính thức">Tên đúng: <strong>Apps in AWS Quick</strong>; <strong>không tồn tại</strong> “Quick Books”</td>
+<td data-label="Mức độ">❌ Sai tên</td>
+</tr>
+<tr>
+<td data-label="#">18</td>
+<td data-label="Tài liệu gốc">OAuth redirect hardcode <code>us-east-1</code></td>
+<td data-label="Thực tế chính thức">Mẫu <code>https://{region}.quicksight.aws.amazon.com/sn/oauthcallback</code> — <strong>{region} là region instance Quick</strong></td>
+<td data-label="Mức độ">⚠️ Điều kiện</td>
+</tr>
+<tr>
+<td data-label="#">19</td>
+<td data-label="Tài liệu gốc">Bảng giá thiếu gói Free/Plus/Max, thiếu điều kiện phí hạ tầng Quick Sight-only, thiếu trial, thiếu Capacity/Pixel-perfect/Alerts/Standard</td>
+<td data-label="Thực tế chính thức">Bổ sung toàn bộ ở <a href="chuong-2.html">Chương 2</a></td>
+<td data-label="Mức độ">➕ Mới</td>
+</tr>
+<tr>
+<td data-label="#">20</td>
+<td data-label="Tài liệu gốc">Không có: Limit Profiles, Mission Control, Index Dashboard, Approval workflows, DLP, CloudTrail/CloudWatch (<code>TOOL_CALL_LOGS</code>), MCP rules, Trusted Token Issuer</td>
+<td data-label="Thực tế chính thức">Bổ sung ở Chương 6–7</td>
+<td data-label="Mức độ">➕ Mới</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+</section><section class="sec"><h2 id="8-4-diem-con-mo-can-xac-nhan-noi-bo-hoac-hoi-aws">8.4 Điểm còn mở — cần xác nhận nội bộ hoặc hỏi AWS</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Câu hỏi</th>
+<th>Hiện trạng tài liệu</th>
+<th>Cách giải quyết</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Câu hỏi">Research có phân quyền <strong>view vs edit</strong> khi chia sẻ?</td>
+<td data-label="Hiện trạng tài liệu">Docs chỉ nói <em>“Configure sharing permissions”</em></td>
+<td data-label="Cách giải quyết">Test trong trial; nếu bắt buộc đồng biên tập → hỏi AWS</td>
+</tr>
+<tr>
+<td data-label="Câu hỏi">Lịch chạy (Routine) có riêng tư với owner không?</td>
+<td data-label="Hiện trạng tài liệu">Không nêu</td>
+<td data-label="Cách giải quyết">Test + ghi kết quả vào tài liệu nội bộ</td>
+</tr>
+<tr>
+<td data-label="Câu hỏi"><strong>Free/Plus/Max</strong> được bao nhiêu agent hours?</td>
+<td data-label="Hiện trạng tài liệu">AWS mô tả bằng hệ số (“5x more usage”), không công bố số giờ</td>
+<td data-label="Cách giải quyết">Hỏi account manager; đo trong thực tế</td>
+</tr>
+<tr>
+<td data-label="Câu hỏi">Trần tiêu dùng của gói cá nhân khi vượt</td>
+<td data-label="Hiện trạng tài liệu"><em>“enabling overage in the account and billing settings page”</em></td>
+<td data-label="Cách giải quyết">Kiểm tra trang billing của tài khoản pilot</td>
+</tr>
+<tr>
+<td data-label="Câu hỏi">Danh sách region hỗ trợ <strong>tính năng agentic</strong></td>
+<td data-label="Hiện trạng tài liệu">Trang region thay đổi theo quý</td>
+<td data-label="Cách giải quyết">Chụp trang region, ghi ngày, đưa vào hồ sơ</td>
+</tr>
+<tr>
+<td data-label="Câu hỏi">Số hiệu văn bản AWS (SLA, DPA) cho thị trường Việt Nam</td>
+<td data-label="Hiện trạng tài liệu">Không có trong nguồn đã kiểm chứng</td>
+<td data-label="Cách giải quyết">Yêu cầu AWS/đối tác cung cấp bản chính thức</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+</section><section class="sec"><h2 id="8-5-nguon-da-dung-va-ngay-truy-cap">8.5 Nguồn đã dùng và ngày truy cập</h2>
+<p><strong>Nguồn chính thức — đã đối chiếu trực tiếp ngày 07-12-2026</strong> - AWS Quick User Guide: <code>docs.aws.amazon.com/quick/latest/userguide/</code> — <code>what-is.html</code>, <code>custom-agents.html</code>, <code>manage-agent.html</code>, <code>using-quick-chat.html</code>, <code>working-with-spaces.html</code>, <code>enter-research-objective.html</code>, <code>view-research-report.html</code>, <code>working-with-flows.html</code>, <code>using-amazon-quick-automate.html</code>, <code>deploying-automations.html</code>, <code>quick-bi.html</code>, <code>user-types.html</code>, <code>apps-limitations.html</code>, <code>getting-started-desktop.html</code>, <code>mobile-not-available.html</code>, <code>extension-access.html</code>, <code>supported-integrations.html</code>, <code>s3-admin-setup.html</code>, <code>mcp-integration.html</code>, <code>admin-controls.html</code>, <code>usage-limits.html</code>, <code>non-admin-sign-up.html</code>, <code>doc-history.html</code>, <code>incident-response-logging-and-monitoring-quick-suite.html</code> - AWS IAM Identity Center: <code>docs.aws.amazon.com/singlesignon/latest/userguide/howtoactivateaccount.html</code>, <code>trusted-token-issuer-configuration-settings.html</code> - Trang giá: <code>aws.amazon.com/quick/pricing/</code> (6 gói, agent hours, index storage, phí hạ tầng, trial, FAQ) · <code>aws.amazon.com/quick/quicksight/pricing/</code> (Author/Reader, Capacity, SPICE, Pixel-perfect, Alerts, Standard) - Thông báo ra mắt 09-10-2025: <code>aws.amazon.com/about-aws/whats-new/2025/10/amazon-quick-suite-agentic-ai-powered-workspace/</code> và blog <code>reimagine-the-way-you-work-with-ai-agents-in-amazon-quick-suite/</code></p>
+<p><strong>Nguồn thứ hai — nội dung do đồng nghiệp tổng hợp (Google Docs gốc, cập nhật 22-05-2026)</strong>: các bước thao tác kèm 154 ảnh chụp màn hình, đã trích vào <code>anh/</code> và được <strong>đối chiếu lại</strong> từng mục; sai lệch liệt kê ở Mục 8.3.</p>
+<p><strong>Quy tắc trích dẫn của sổ tay này:</strong> mọi con số giá và giới hạn đều lấy từ trang chính thức đang chạy, kèm ngày truy cập; những chỗ tài liệu AWS <strong>mâu thuẫn nhau</strong> hoặc <strong>im lặng</strong> đều được đánh dấu ⚠️ thay vì suy đoán.AWS đổi trang giá thường xuyên — <strong>trước khi trình lãnh đạo, mở lại <code>aws.amazon.com/quick/pricing/</code> và cập nhật Mục 2</strong>.</p>
+</section></article></div></div></section>
+<nav class="pager wrap" aria-label="Sang trang khác"><a href="chuong-7.html"><small>← Trang trước · Chương 7</small>Chương 7 — Quản trị danh tính &amp; giám sát</a><a class="next" href="chuong-9.html"><small>Chương 9 · Trang tiếp →</small>Chương 9 — Từ điển khái niệm nền tảng</a></nav></main>
+<footer class="site-foot"><div class="wrap">
+ <p><strong>Sổ tay Amazon Quick</strong> — hướng dẫn thực hành làm việc với AI agent, dành cho giáo viên và giảng viên, đọc được trên điện thoại và máy tính.</p>
+ <p class="foot-note">Amazon Quick, Amazon Q, Quick Sight, Bedrock và tên các dịch vụ AWS là nhãn hiệu của Amazon; trong sổ tay chúng chỉ được nhắc tới nhằm nhận diện tính năng. Đây là tài liệu độc lập, không phải ấn bản chính thức của AWS. <a href="index.html#nguon">Nguồn tài liệu &amp; ghi nhận</a> · <a href="https://ktzung.github.io/so-tay-amazon-kiro/">Sổ tay Amazon Kiro</a></p>
+</div></footer>
+<script src="assets/app.js"></script>
+</body></html>

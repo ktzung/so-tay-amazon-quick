@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TỪ ĐIỂN THUẬT NGỮ QUICK, BI, CHI PHÍ, KẾT NỐI + VIẾT TẮT · Chương 10 · Sổ tay Amazon Quick</title>
+<meta name="description" content="Đọc cùng Chương 9 (khái niệm nền tảng cloud/AI). Mỗi mục ghi rõ liên kết chương để quay lại ngữ cảnh dùng.">
+<meta name="theme-color" content="#1c2a3a">
+<link rel="canonical" href="https://ktzung.github.io/so-tay-amazon-quick/chuong-10.html">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head><body>
+<a class="skip" href="#main">Bỏ qua để vào nội dung</a>
+<header class="topbar">
+ <div class="bar wrap">
+  <a class="brand" href="index.html"><span class="mark">QU</span>
+   <span>Sổ tay Amazon Quick<b>cho nhà giáo Việt Nam</b></span></a>
+  <div class="tools">
+   <button class="btn-search" id="open-search" aria-label="Tìm trong tài liệu">
+    <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>Tìm</span><kbd>Ctrl K</kbd></button>
+   <button class="btn-theme" id="toggle-theme" aria-label="Đổi nền sáng tối">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+   <button class="btn-menu" id="toggle-nav" aria-expanded="false">Mục lục</button>
+  </div>
+ </div>
+ <nav class="mainnav" id="mainnav"><a href="index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="chuong-1.html">Chương 1</a><a href="chuong-2.html">Chương 2</a><a href="chuong-3.html">Chương 3</a><a href="chuong-4.html">Chương 4</a><a href="chuong-5.html">Chương 5</a><a href="chuong-6.html">Chương 6</a><a href="chuong-7.html">Chương 7</a><a href="chuong-8.html">Chương 8</a><a href="chuong-9.html">Chương 9</a><a href="chuong-10.html" aria-current="page">Chương 10</a><a href="tra-cuu.html">Tra cứu</a><a href="mau-cau-lenh.html">Mẫu &amp; câu lệnh</a></nav>
+</header>
+<div class="search-modal" id="search-modal" hidden>
+ <div class="search-box wrap">
+  <input id="search-input" type="search" placeholder="Tìm cụm từ, ví dụ: subscription, agent hour, SPICE, MCP…" autocomplete="off">
+  <div class="search-results" id="search-results"></div>
+  <p class="search-hint">Esc để đóng · Enter để mở kết quả đầu tiên</p>
+ </div>
+</div>
+<main id="main">
+<section class="ch-banner"><div class="wrap"><span class="ch-ghost">10</span><p class="ch-eyebrow">Chương 10 · Từ điển thuật ngữ &amp; viết tắt</p><h1>TỪ ĐIỂN THUẬT NGỮ QUICK, BI, CHI PHÍ, KẾT NỐI + VIẾT TẮT</h1><p class="ch-lead">Đọc cùng Chương 9 (khái niệm nền tảng cloud/AI). Mỗi mục ghi rõ liên kết chương để quay lại ngữ cảnh dùng.</p><ul class="ch-meta"><li><b>9</b>mục</li><li><b>2</b>bảng</li><li><b>1</b>hộp lưu ý</li></ul></div></section><section class="doc"><div class="wrap"><div class="doc-grid"><nav class="toc" id="toc" aria-label="Mục lục trang này"><p class="toc-title">Mục lục trang này</p><ul><li><a href="#phan-d-thuat-ngu-san-pham-amazon-quick" class="lvl2">PHẦN D — Thuật ngữ sản phẩm Amazon Quick</a><ul></ul></li><li><a href="#phan-e-thuat-ngu-bi-aws-quick-sight" class="lvl2">PHẦN E — Thuật ngữ BI &amp; AWS Quick Sight</a><ul></ul></li><li><a href="#phan-f-thuat-ngu-chi-phi-han-muc-quan-tri" class="lvl2">PHẦN F — Thuật ngữ chi phí, hạn mức, quản trị</a><ul></ul></li><li><a href="#phan-g-thuat-ngu-ket-noi-du-lieu-tich-hop-giao-thuc" class="lvl2">PHẦN G — Thuật ngữ kết nối dữ liệu, tích hợp, giao thức</a><ul></ul></li><li><a href="#phan-h-viet-tat-tra-nhanh" class="lvl2">PHẦN H — Viết tắt tra nhanh</a><ul></ul></li><li><a href="#phan-i-16-cap-de-nham-doc-khi-co-tranh-cai-trong-cuoc-hop" class="lvl2">PHẦN I — 16 cặp dễ nhầm (đọc khi có tranh cãi trong cuộc họp)</a><ul></ul></li><li><a href="#phan-j-tra-nguoc-gap-chu-nay-trong-ui-loi-thi-mo-muc-nao" class="lvl2">PHẦN J — Tra ngược: gặp chữ này trong UI/lỗi thì mở mục nào</a><ul></ul></li><li><a href="#phan-k-viet-tat-tieng-viet-thuat-ngu-phan-cung-nguon-noi-dung-ben-thu" class="lvl2">PHẦN K — Viết tắt tiếng Việt, thuật ngữ phần cứng &amp; nguồn nội dung…</a><ul><li><a href="#k-1-viet-tat-tieng-viet-dung-trong-vi-du-cua-so-tay">K.1 Viết tắt tiếng Việt dùng trong ví dụ của sổ tay</a></li><li><a href="#k-2-yeu-cau-may-moc-chuong-5">K.2 Yêu cầu máy móc (Chương 5)</a></li><li><a href="#k-3-nguon-noi-dung-ben-thu-ba-ma-research-co-the-trich">K.3 Nguồn nội dung bên thứ ba mà Research có thể trích</a></li></ul></li><li><a href="#phan-l-thuat-ngu-van-hanh-ten-dich-vu-tu-giao-dien-dinh-dang-tep" class="lvl2">PHẦN L — Thuật ngữ vận hành, tên dịch vụ, từ giao diện &amp; định dạng tệp</a><ul><li><a href="#l-1-thuat-ngu-van-hanh-ky-thuat">L.1 Thuật ngữ vận hành kỹ thuật</a></li><li><a href="#l-2-ten-dich-vu-nen-tang-duoc-nhac-trong-so-tay">L.2 Tên dịch vụ / nền tảng được nhắc trong sổ tay</a></li><li><a href="#l-3-tinh-nang-bi-co-ten-rieng-gap-trong-bang-gia">L.3 Tính năng BI có tên riêng (gặp trong bảng giá)</a></li><li><a href="#l-4-tu-chi-thanh-phan-giao-dien-doc-anh-trong-anh-va-huong-dan-noi-bo">L.4 Từ chỉ thành phần giao diện (đọc ảnh trong anh/ và hướng…</a></li><li><a href="#l-5-dinh-dang-tep-gap-trong-so-tay">L.5 Định dạng tệp gặp trong sổ tay</a></li></ul></li></ul></nav><article class="prose"><section class="sec sec-intro">
+<p><em>Đọc cùng <a href="chuong-9.html">Chương 9</a> (khái niệm nền tảng cloud/AI). Mỗi mục ghi rõ <strong>liên kết chương</strong> để quay lại ngữ cảnh dùng.</em></p>
+<hr/>
+</section><section class="sec"><h2 id="phan-d-thuat-ngu-san-pham-amazon-quick">PHẦN D — Thuật ngữ sản phẩm Amazon Quick</h2>
+<p><strong>Amazon Quick / AWS Quick / Amazon Quick Suite</strong> — cùng một sản phẩm qua các lần đổi tên. Tên đăng ký vẫn là <code>AmazonQuickSuite</code>; đây là lý do trong UI và URL bạn thấy cả ba kiểu. → Ch.1.</p>
+<p><strong>Agent (trong Quick)</strong> — thực thể hội thoại có chỉ dẫn + tài liệu + khả năng. Bạn chọn agent trước khi hỏi. → Ch.3.</p>
+<p><strong>My Assistant</strong> — agent <strong>hệ thống</strong> mặc định, đi kèm mọi gói, không xoá được, dùng làm điểm khởi đầu. → Ch.3.</p>
+<p><strong>Custom agent</strong> — agent bạn tự tạo, đặt tên, viết Instructions và gắn khả năng. ≤20/account (Free 1). Tạo bằng <strong>From chat</strong> (mô tả rồi AI dựng giúp) hoặc <strong>From file</strong> (đính kèm JSON/YAML định nghĩa). → Ch.3.</p>
+<p><strong>Instructions</strong> — phần “Điều bạn muốn agent làm”: vai trò, phạm vi, giọng điệu, ràng buộc. ≤50.000 ký tự. Đây là “bản mô tả công việc” của agent — <strong>không phải</strong> nơi dán tài liệu. → Ch.3.</p>
+<p><strong>Capabilities (tab Khả năng)</strong> — danh sách bật/tắt những gì agent được dùng: web search, Skills, Spaces, Connectors, Reference documents. Lưu ý <strong>web search chỉ hiện cho người dùng khi admin đã bật</strong> (<em>“available to users only if it has been enabled by admin”</em>) — không phải nút user tự mở. → Ch.3, Ch.7.</p>
+<p><strong>Reference documents</strong> — tài liệu nhỏ gắn thẳng vào agent (≤10 tệp, ≤50 MB/tệp, ≤100.000 ký tự) để agent luôn “thuộc lòng”. Khác <strong>knowledge base</strong> ở chỗ: reference = nhúng trực tiếp, giới hạn chặt; KB = chỉ mục hoá, khối lớn. → Ch.3.</p>
+<p><strong>Persona</strong> — cách UI mô tả “vai trò” của custom agent (ví dụ <em>Travel Concierge</em>). Thực chất là Instructions + Capabilities đóng gói lại. → Ch.3.</p>
+<p><strong>Skill</strong> — kỹ năng tái sử dụng gắn cho agent (≤1.000 skill/account, ≤6 MB/skill). Khác <strong>Plugin</strong> ở phạm vi: skill thường là một thủ tục nhỏ; plugin là gói năng lực lớn hơn cho một hệ thống/ngành. → Ch.5.</p>
+<p><strong>Plugin</strong> — gói tích hợp/bổ sung năng lực; muốn user tự bật plugin thì admin cấp <strong>Extension access</strong>. → Ch.5, Ch.7.</p>
+<p><strong>Library</strong> — kho dùng chung của tổ chức: tài nguyên (asset) do người khác tạo, bạn tìm và dùng lại. Là nơi “tri thức tích luỹ” của toàn công ty. → Ch.5.</p>
+<p><strong>Discover</strong> — khu vực khám phá nội dung được đề xuất/chia sẻ rộng trong tổ chức. → Ch.5.</p>
+<p><strong>Proactive feed (dòng chủ động đề xuất)</strong> — bảng tin Quick <strong>tự đưa</strong> việc có thể làm dựa trên hoạt động của bạn (việc trễ, báo cáo nên xem). Khác notification ở tính “AI chủ động khởi xướng”. → Ch.5.</p>
+<p><strong>Mission Control</strong> — màn hình <strong>admin</strong> xem toàn cảnh: ai dùng gì, tiêu hao bao nhiêu, hạn mức nào chạm trần. Đây là công cụ số 1 để trả lời câu hỏi “tiền đi đâu”. → Ch.2, Ch.7.</p>
+<p><strong>Space (Khoảng làm việc)</strong> — vùng chứa tệp + tri thức chia sẻ cho nhóm; context mặc định của chat. ≤10.000 tệp/space, &lt;10 GB tổng; ≤500 MB/tệp PDF-Office, ≤50 MB/tệp loại khác; ≤20 resource liên kết mỗi loại; <strong>không tải ảnh lên được</strong>. Trần <strong>số space mỗi user</strong> theo gói — trang giá không nêu con số chung, kiểm tra ở gói cụ thể. → Ch.4.</p>
+<p><strong>Knowledge base</strong> — kho tài liệu đã được chỉ mục hoá cho AI tra cứu. Chỉ tích hợp hỗ trợ <strong>Knowledge</strong> mới đưa dữ liệu vào đây được. → Ch.6.</p>
+<p><strong>Connector / Integration</strong> — cầu nối tới hệ thống ngoài (Salesforce, Slack, S3…). <strong>79 tích hợp</strong>, nhưng chỉ <strong>4</strong> hỗ trợ cả Hành động + Tri thức (S3, Confluence Cloud, Google Drive, OneDrive/SharePoint). Hai khái niệm cần tách: <strong>Knowledge</strong> = cho AI đọc; <strong>Actions</strong> = cho AI ghi/làm. → Ch.6.</p>
+<p><strong>Action connector</strong> — kết nối viết được: tạo issue Jira, gửi tin Slack… chạy bằng OAuth của <strong>người dùng đang đăng nhập</strong>. → Ch.6.</p>
+<p><strong>Research</strong> — chế độ AI tự lập kế hoạch → thu thập → viết báo cáo dài có trích dẫn. <strong>Fast 4–7 phút</strong>, <strong>Deep 20–30 phút</strong>, có bước <strong>plan review</strong> để bạn duyệt/sửa kế hoạch trước khi tốn nhiều giờ AI. → Ch.4.</p>
+<p><strong>Flows</strong> — quy trình nhiều bước dựng bằng AI. <strong>Chỉ 2 cách tạo: chat / import JSON</strong> — không có trình kéo-thả thủ công. <strong>Publish một lần, không đảo ngược, draft bị xoá khi publish.</strong> Chạy theo danh tính người bấm chạy. → Ch.4.</p>
+<p><strong>Step types trong Flow</strong> — <code>Condition</code> (nếu–thì), <code>Match</code> (rẽ nhiều nhánh theo giá trị), <code>Loop</code> (lặp hữu hạn), <code>While</code> (lặp điều kiện), <code>Parallel</code> (chạy song song). Đây là các khối logic dựng nên quy trình. → Ch.4.</p>
+<p><strong>Routine</strong> — <strong>nơi thật sự đặt lịch</strong>: chạy định kỳ (≥15 phút/lần), phản hồi email gửi vào địa chỉ alias <code>...@&lt;region&gt;.mail.quick.aws.com</code>, hoặc bắt đầu từ một <strong>Quick event</strong>. Không chọn được “ngày thứ 5 của tháng” cụ thể. → Ch.4.</p>
+<p><strong>Automate (AWS Console)</strong> — hệ thống tự động hoá doanh nghiệp, chạy ở tầng tổ chức. Chỉ cấu hình từ AWS Console. Mô hình phân cấp: <strong>Automation group → Project → Automation → Actions/Agents</strong>. → Ch.5, Ch.6.</p>
+<p><strong>Automation group / Project / Automation</strong> — nhóm quản lý chung → dự án nghiệp vụ → một quy trình cụ thể. Nhóm là đơn vị <strong>gán quyền</strong>; project/automation là đơn vị <strong>nội dung</strong>. → Ch.5.</p>
+<p><strong>Deployed automation</strong> — trạng thái automation đã <strong>triển khai</strong> để chạy thật (khác “đã lưu/đã commit”). Vì vậy với Automate phải phân biệt <strong>commit</strong> (lưu phiên bản) và <strong>deploy</strong> (đưa vào vận hành). → Ch.5.</p>
+<p><strong>Template (Quick Automate)</strong> — bộ mẫu dựng sẵn cho một quy trình nghiệp vụ, khác “pre-built templates của Flows” (Flows <strong>không có</strong> mẫu dựng sẵn). → Ch.5.</p>
+<p><strong>Apps in AWS Quick</strong> — ứng dụng/web app AI do Quick sinh ra, publish nội bộ, ≤8 visual/app, ≤350 KB/mục dữ liệu, chỉ ở <strong>4 region</strong>. Không phải “Quick Applications” — tên đúng là <strong>Apps in AWS Quick</strong>. → Ch.5.</p>
+<p><strong>Brand assets</strong> — bộ nhận diện thương hiệu (logo, màu, phông) đưa vào đầu ra (báo cáo, app) để sản phẩm đúng chuẩn công ty. → Ch.5.</p>
+<p><strong>“Turn on desktop access”</strong> — công tắc admin bật quyền dùng app desktop; thiếu nó thì dù cài app vẫn không vào. → Ch.5, Ch.7.</p>
+<p><strong>BYO index (bring-your-own)</strong> — thay vì để Quick tự chỉ mục hoá, bạn <strong>mang theo chỉ mục đã có</strong> cho AI dùng — hướng tiết kiệm chi phí index cho tổ chức lớn đã có hạ tầng tri thức. → Ch.5, Ch.2.</p>
+<p><strong>“A client, not a server”</strong> — cách Quick mô hình hoá desktop/mobile: chạy trên máy bạn, không phải dịch vụ web tập trung → giải thích vì sao cần redirect <code>localhost</code>, phiên 30 ngày, và quyền máy cục bộ. → Ch.5.</p>
+<p><strong>Console vs Quick app</strong> — <strong>AWS Console</strong> = trang quản trị chung của AWS (nơi quản lý Automate, Identity Center, Cost Explorer, IAM, VPC, KMS). <strong>Quick app</strong> = <code>https://quicksight.aws.amazon.com/</code> — nơi làm việc hằng ngày. Nhiều người chờ mãi tính năng trong Quick app vì nó nằm ở Console. → Ch.5, Ch.6, Ch.7.</p>
+<hr/>
+</section><section class="sec"><h2 id="phan-e-thuat-ngu-bi-aws-quick-sight">PHẦN E — Thuật ngữ BI &amp; AWS Quick Sight</h2>
+<p><strong>AWS Quick Sight</strong> — dịch vụ trực quan hoá dữ liệu, nay thuộc họ Quick; QuickSight trước đây được đổi nhãn thành “AWS Quick Sight”. Vẫn là nơi làm BI chuyên nghiệp. → Ch.1, Ch.5.</p>
+<p><strong>BI (Business Intelligence)</strong> — hoạt động gom dữ liệu → phân tích → trình bày thành dashboard/báo cáo để ra quyết định. → Ch.5.</p>
+<p><strong>Dataset (bộ dữ liệu)</strong> — tập dữ liệu đã nối nguồn và chuẩn bị, đơn vị cơ bản để dựng phân tích. → Ch.5.</p>
+<p><strong>Topic (chủ đề)</strong> — lớp “từ điển” cho phép hỏi bằng ngôn ngữ tự nhiên (“doanh thu quý trước”) thay vì viết câu truy vấn; ≤12 dataset/topic. → Ch.5.</p>
+<p><strong>Dashboard</strong> — màn hình trực quan hoá tương tác (lọc, hover, refresh), dựng trong Quick Sight <strong>Console</strong>. → Ch.5.</p>
+<p><strong>Report / Pixel-perfect report</strong> — báo cáo <strong>in đúng từng điểm ảnh</strong> (fixed layout), tính phí theo <strong>unit ≤100 trang/100 MB</strong>. Dashboard để xem, pixel-perfect để in/xuất PDF. → Ch.5, Ch.2.</p>
+<p><strong>Direct Query</strong> — chế độ <strong>hỏi thẳng nguồn dữ liệu mỗi lần xem</strong> (dữ liệu luôn mới, tốn chi phí/trễ hơn). Đối lập <strong>SPICE</strong>. → Ch.5.</p>
+<p><strong>SPICE (Super-powered Pixel-per… — tên đầy đủ ít dùng, hiểu là “kho dữ liệu nhanh”)</strong> — bản sao dữ liệu <strong>nạp sẵn trong bộ nhớ Quick Sight</strong> để dashboard phản hồi tức thì. Chi phí <strong>$0,38/GB/tháng</strong>, <strong>10 GB miễn phí/Author</strong>, trần <strong>2 TB / 2 tỷ dòng</strong>, dataset ≤1 tỷ dòng/1 TB (Enterprise). <strong>Khác index storage</strong> — xem Mục I. → Ch.2, Ch.5.</p>
+<p><strong>Reader / Reader Pro</strong> — người chỉ <strong>xem</strong> dashboard. Reader thường $3, Reader Pro $20 (có tương tác + AI). Tổ chức chọn theo tỷ lệ người xem/người dựng. → Ch.2, Ch.5.</p>
+<p><strong>Author / Author Pro</strong> — người <strong>dựng</strong> dashboard. Author $24, Author Pro $40 (Quick Sight thuần). Trong hệ Quick, licence BI tương ứng <strong>Enterprise</strong> (BI Author) và <strong>Essentials</strong> (BI Reader) đến <strong>31-03-2027</strong>. → Ch.2, Ch.5.</p>
+<p><strong>Admin (Quick Sight)</strong> — vai trò quản trị dịch vụ, gán licence, cấu hình hạ tầng. → Ch.7.</p>
+<p><strong>Capacity pricing</strong> — mô hình trả theo <strong>số đơn vị dùng</strong> (ví dụ reader session) thay vì theo seat cố định — phù hợp người dùng thưa. → Ch.2.</p>
+<p><strong>Session (= 30 phút đọc)</strong> — đơn vị tính phí dung lượng cho Reader: mỗi 30 phút sử dụng = 1 session. Người mở 10 phút rồi quay lại sau 1 giờ = cộng session mới. → Ch.2.</p>
+<p><strong>Questions capacity (Amazon Q in Quick Sight)</strong> — gói số câu hỏi AI cho người dùng BI; mua thêm theo block, khác mua licence mới. → Ch.2.</p>
+<p><strong>Embedded analytics / embedding (nghĩa BI)</strong> — nhúng dashboard Quick Sight vào website/app của công ty. <strong>Không</strong> lẫn với “embedding” trong AI (vector biểu diễn văn bản — Ch.9 B.6). → Ch.5.</p>
+<p><strong>Standard Edition vs Enterprise Edition (Quick Sight)</strong> — hai bậc của dịch vụ BI; Standard giá seat thấp hơn ($9/$12 kiểu giá cũ), Enterprise mở SPICE/dữ liệu lớn/pixel-perfect. → Ch.2.</p>
+<p><strong>License mapping (BI → Quick plan)</strong> — ánh xạ người dùng BI hiện hữu sang gói Quick: <strong>BI Author → Enterprise</strong>, <strong>BI Reader → Essentials</strong>; <strong>AI trên Essentials mở từ 30-10-2026</strong>. Đây là bảng quan trọng khi chuyển đổi, tránh mua trùng. → Ch.5.</p>
+<hr/>
+</section><section class="sec"><h2 id="phan-f-thuat-ngu-chi-phi-han-muc-quan-tri">PHẦN F — Thuật ngữ chi phí, hạn mức, quản trị</h2>
+<p><strong>Subscription (gói thuê bao)</strong> — khoản cố định theo người/tháng: Free $0, Plus $20 ($25 nếu trả theo tháng), Max $100 ($125), và nhóm tổ chức Essentials $3 / Professional $20 / Enterprise $40. → Ch.2.</p>
+<p><strong>Infrastructure fee (phí hạ tầng)</strong> — <strong>$250/account/tháng</strong> cho tổ chức, <em>không phụ thuộc số người</em>, <strong>không áp dụng Free/Plus/Max</strong>, được <strong>miễn trong trial</strong>. Giải thích đầy đủ ở Mục 2.2. → Ch.2.</p>
+<p><strong>Agent hour (giờ agent)</strong> — đơn vị đo <strong>mọi</strong> hoạt động AI, tính <strong>theo giây</strong> thời gian AI làm việc (gồm cả chờ tool). Không phải “số câu hỏi”. → Ch.2.</p>
+<p><strong>Entitlement (lượng được hưởng)</strong> — hạn mức agent hours kèm gói <strong>tổ chức</strong>: Essentials <strong>1</strong> giờ (khuyến mại <strong>3 tới 31-01-2027</strong>), Professional <strong>8</strong>, Enterprise <strong>18</strong> /user/tháng; <strong>một pool chung cho mọi tính năng AI</strong>, không có trần riêng cho Research hay Flows. Nhóm cá nhân <strong>Free/Plus/Max</strong>: AWS chỉ công bố theo hệ số mức dùng (“5x more usage”…), <strong>không công bố số giờ</strong> → ghi “chưa xác định” trong tờ trình ngân sách. → Ch.2 Mục 2.3.</p>
+<p><strong>Allowance / pooled</strong> — phần hạn mức gộp dùng chung toàn hệ; ví dụ index storage gộp theo user. → Ch.2.</p>
+<p><strong>Overage (vượt mức)</strong> — phí phát sinh: <strong>$3/agent hour</strong>, <strong>$5/GB/tháng</strong> cho index storage, $0,38/GB SPICE. → Ch.2.</p>
+<p><strong>Limit Profile</strong> — hồ sơ hạn mức để <strong>chặn vượt chi</strong>: ai chạm trần thì dừng/không cho vượt, áp cho Essentials/Professional. Không cấu hình Limit Profile = không kiểm soát được hoá đơn. → Ch.2, Ch.7.</p>
+<p><strong>Metering (đo đếm)</strong> — cách hệ thống ghi nhận mức dùng để tính tiền; đây là lý do số liệu Cost Explorer <strong>trễ tới 8 giờ</strong>. → Ch.2, Ch.7.</p>
+<p><strong>Trial / conversion</strong> — bản dùng thử (có phí hạ tầng được miễn) và thời điểm chuyển sang gói tính tiền. Điều khoản: tự chuyển đổi nếu không hủy — luôn đặt lịch nhắc. → Ch.2.</p>
+<p><strong>Consolidated billing / payer account</strong> — gom hoá đơn nhiều AWS account về một nơi để theo dõi. → Ch.2, Ch.9 A.2.</p>
+<p><strong>Seat / licence (ghế)</strong> — đơn vị tính phí theo người dùng được cấp quyền dùng tính năng ở bậc cao hơn. → Ch.2, Ch.5.</p>
+<p><strong>Effective cost vs unit price</strong> — bài học từ Kịch bản 3: <strong>giá đơn vị thấp hơn ≠ tổng chi thấp hơn</strong>, vì hạ gói làm <strong>pool agent hours co lại</strong>. Phải đo theo từng user trên Mission Control/Index Dashboard trước khi trộn gói. → Ch.2 Mục 2.7.</p>
+<p><strong>RBAC (Role-Based Access Control)</strong> — phân quyền theo vai trò thay vì theo từng người — cơ chế của Owner/Viewer/Contributor và của automation group. → Ch.3, Ch.5, Ch.7.</p>
+<p><strong>Role trong Quick:</strong> <strong>Owner</strong> (toàn quyền tài nguyên, chịu chi phí liên quan), <strong>Viewer</strong> (xem/dùng, không sửa), <strong>Contributor</strong> (đóng góp nội dung, không quản lý — xuất hiện trong Automate). <strong>Co-owner</strong>: đồng chủ sở hữu một space. → Ch.3, Ch.4, Ch.5.</p>
+<p><strong>Guardrail (ranh giới an toàn)</strong> — chốt chặn do admin đặt: <strong>prompt guardrail</strong> (nội dung bị cấm) và <strong>data-source guardrail</strong> (nguồn dữ liệu bị loại khỏi AI). Có từ gói Professional trở lên. → Ch.7.</p>
+<p><strong>Approval workflow</strong> — quy trình bắt buộc có người duyệt trước khi một tài nguyên (knowledge base, space, custom agent) được <strong>certify</strong> (xác thực) hoặc <strong>publish</strong> (công bố) cho tổ chức — chỉ Enterprise. → Ch.7.</p>
+<p><strong>Certify / Publish</strong> — “certify” = dán nhãn tin cậy do admin; “publish” = đưa ra dùng chung. Cả hai nằm sau approval workflow. → Ch.7.</p>
+<p><strong>DLP (Data Loss/Leakage Prevention)</strong> — chống rò rỉ dữ liệu; Quick tích hợp <strong>Microsoft Purview</strong> với 3 mức <strong>Block / Warn / Allow</strong> cho hành động AI chạm dữ liệu nhạy cảm — Enterprise. → Ch.7.</p>
+<p><strong>Data sovereignty / residency</strong> — quyền &amp; vị trí lưu dữ liệu: dữ liệu ở region nào, chịu luật nước đó. Việt Nam chưa có region AWS → phải khai trong hồ sơ. → Ch.1, Ch.7.</p>
+<p><strong>Extension access</strong> — công tắc admin cho phép user tự bật mở rộng (M365, Slack) — trong khi <strong>browser extension thì không cần admin</strong>. → Ch.5, Ch.7.</p>
+<hr/>
+</section><section class="sec"><h2 id="phan-g-thuat-ngu-ket-noi-du-lieu-tich-hop-giao-thuc">PHẦN G — Thuật ngữ kết nối dữ liệu, tích hợp, giao thức</h2>
+<p><strong>MCP (Model Context Protocol)</strong> — chuẩn mở để AI “cắm” vào hệ thống bên ngoài qua một <strong>MCP server</strong> cung cấp <strong>tools</strong>. Quick chỉ nhận <strong>remote server (HTTP)</strong> — <strong>không hỗ trợ <code>stdio</code></strong> (server chạy tiến trình cục bộ). → Ch.6.</p>
+<p><strong>Transport: HTTP streaming vs SSE</strong> — hai cách vận chuyển message MCP; Quick <strong>ưu tiên HTTP streaming hơn SSE</strong>. → Ch.6.</p>
+<p><strong>Timeout 5 phút → HTTP 424</strong> — server MCP trả chậm quá 5 phút bị cắt; <strong>424 Failed Dependency</strong> = “bước này thất bại vì phụ thuộc của nó thất bại”. Gặp mã này = nghi server MCP chậm. → Ch.6.</p>
+<p><strong>≤100 tools</strong> — trần số công cụ mà một MCP server được Quick chấp nhận; vượt thì phải chia thành nhiều server. → Ch.6. <strong>DCR (Dynamic Client Registration)</strong> — cơ chế server OAuth <strong>tự đăng ký client</strong> cho Quick mà không cần nhập Client ID/secret thủ công. Bắt buộc với MCP server. → Ch.6, Ch.7.</p>
+<p><strong>RFC 9728 (OAuth Protected Resource Metadata)</strong> — chuẩn công bố “tài nguyên này cần OAuth ở đâu”, để client tự phát hiện cấu hình. → Ch.6, Ch.7.</p>
+<p><strong>RFC 8707 (Resource Indicators)</strong> — chuẩn cho phép client nói rõ token xin <strong>dùng cho hệ thống nào</strong> → sinh ra claim <strong><code>aud</code></strong> mà Identity Center bắt buộc. → Ch.7.</p>
+<p><strong>Step-up authorization</strong> — yêu cầu xác thực <strong>tăng cường ngay tại thời điểm</strong> làm việc nhạy cảm (không phải đăng nhập lại toàn bộ). Khác MFA ở phạm vi: một hành động. → Ch.6.</p>
+<p><strong>VPC connection (kết nối riêng)</strong> — đường nối private vào mạng riêng AWS để Quick truy cập dữ liệu nội bộ; <strong>cấu hình ở AWS Console, không có trong menu Quick</strong>; MCP cần <strong>2 kết nối VPC</strong> cho kiến trúc riêng. → Ch.6, Ch.7, Ch.9 A.4.</p>
+<p><strong>S3 bucket / object / prefix</strong> — “thùng” chứa tệp trên AWS và đường dẫn bên trong; nguồn dữ liệu lớn quen thuộc. → Ch.6.</p>
+<p><strong>S3 cross-account</strong> — Quick đọc bucket ở <strong>AWS account khác</strong>, chỉ được khi <strong>cùng region</strong>; cần policy với Sid <code>AllowQuickSuiteS3Access</code> và principal <code>arn:aws:iam::&lt;quick_account_id&gt;:role/service-role/aws-quicksight-service-role-v0</code>. → Ch.6.</p>
+<p><strong>Service role / IAM policy / Sid</strong> — role AWS mà dịch vụ mượn để hành động; policy = JSON quy định quyền; <strong>Sid</strong> = nhãn một statement trong policy. → Ch.6, Ch.9 A.4.</p>
+<p><strong>KMS (Key Management Service)</strong> — dịch vụ AWS giữ khóa mã hoá; dùng khi bạn muốn tự kiểm soát mã hoá dữ liệu Quick chạm tới. → Ch.7.</p>
+<p><strong>OAuth scope</strong> — danh sách quyền cụ thể xin với hệ ngoài. Jira <strong>classic</strong>: <code>read:jira-work</code>, <code>write:jira-work</code>, <code>read:jira-user</code>, <code>manage:jira-project</code>, <code>manage:jira-configuration</code>, <code>manage:jira-webhook</code>; Jira <strong>granular</strong>: <code>read:board-scope:jira-software</code>, <code>read:sprint:jira-software</code>, <code>read:project:jira</code>… Microsoft Graph (<strong>Delegated</strong> — quyền nhân danh người dùng đang đăng nhập): <code>Mail.Read</code>, <code>Sites.Read.All</code>. <strong>Chỉ xin đủ dùng</strong> — scope rộng = rủi ro; thiếu scope thì đăng nhập vẫn thành công nhưng action trả <strong>403</strong>. → Ch.6.</p>
+<p><strong>Microsoft Graph API</strong> — API hợp nhất của M365 (<code>https://graph.microsoft.com/v1.0</code>) — endpoint cho SharePoint/OneDrive/Teams/Outlook connector. → Ch.6.</p>
+<p><strong>Jira site ID (<code>yourInstanceId</code>)</strong> — định danh cloud site xuất hiện trong <code>https://api.atlassian.com/ex/jira/{yourInstanceId}/…</code>; lấy từ URL khi bạn truy cập Jira. → Ch.6.</p>
+<p><strong>OAuth callback URL</strong> — <code>https://{region}.quicksight.aws.amazon.com/sn/oauthcallback</code>; <code>{region}</code> là <strong>region của instance Quick</strong> — sửa đúng region thật của tổ chức ở <strong>mọi</strong> nơi trong sổ tay, đừng để nguyên <code>us-east-1</code> nếu không phải. → Ch.6.</p>
+<p><strong>Web Crawler connector</strong> — tích hợp chỉ làm <strong>knowledge</strong> (đọc web vào kho), <strong>không</strong> có Actions; Jira Cloud thì ngược lại (Actions-only). Đây là ví dụ điển hình của “79 tích hợp nhưng không đồng đều năng lực”. → Ch.6.</p>
+<p><strong>Third-party MCP endpoint</strong> (vd <code>https://googledrive.run.tools</code>) — server MCP do bên thứ ba vận hành: <strong>phải rà soát bảo mật, pháp lý, DPA trước khi dùng</strong>; đừng để mặc định là an toàn. → Ch.6.</p>
+<p><strong>Alias email inbound</strong> — hộp thư ảo <code>...@&lt;region&gt;.mail.quick.aws.com</code> để <strong>gửi email kích hoạt Routine</strong>. → Ch.4.</p>
+<hr/>
+</section><section class="sec"><h2 id="phan-h-viet-tat-tra-nhanh">PHẦN H — Viết tắt tra nhanh</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+<col style="width: 25%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Viết tắt</th>
+<th>Đầy đủ</th>
+<th>Nghĩa trong sổ tay</th>
+<th>Xem thêm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Viết tắt">AI</td>
+<td data-label="Đầy đủ">Artificial Intelligence</td>
+<td data-label="Nghĩa trong sổ tay">Trí tuệ nhân tạo</td>
+<td data-label="Xem thêm">—</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">AWS</td>
+<td data-label="Đầy đủ">Amazon Web Services</td>
+<td data-label="Nghĩa trong sổ tay">Nền tảng đám mây chủ quản</td>
+<td data-label="Xem thêm">Ch.1</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">BI</td>
+<td data-label="Đầy đủ">Business Intelligence</td>
+<td data-label="Nghĩa trong sổ tay">Trực quan hoá/phân tích dữ liệu</td>
+<td data-label="Xem thêm">Ch.5</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">BYO</td>
+<td data-label="Đầy đủ">Bring Your Own</td>
+<td data-label="Nghĩa trong sổ tay">Tự mang chỉ mục/hạ tầng vào</td>
+<td data-label="Xem thêm">Ch.5</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">CLI</td>
+<td data-label="Đầy đủ">Command Line Interface</td>
+<td data-label="Nghĩa trong sổ tay">Công cụ dòng lệnh (AWS CLI)</td>
+<td data-label="Xem thêm">Ch.6</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">DCR</td>
+<td data-label="Đầy đủ">Dynamic Client Registration</td>
+<td data-label="Nghĩa trong sổ tay">Server OAuth tự đăng ký client</td>
+<td data-label="Xem thêm">Ch.6</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">DLP</td>
+<td data-label="Đầy đủ">Data Loss Prevention</td>
+<td data-label="Nghĩa trong sổ tay">Chống rò rỉ dữ liệu</td>
+<td data-label="Xem thêm">Ch.7</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">DNS</td>
+<td data-label="Đầy đủ">Domain Name System</td>
+<td data-label="Nghĩa trong sổ tay">Phân giải tên miền (liên quan allowlist firewall)</td>
+<td data-label="Xem thêm">Ch.3</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">FAQ</td>
+<td data-label="Đầy đủ">Frequently Asked Questions</td>
+<td data-label="Nghĩa trong sổ tay">Hỏi đáp</td>
+<td data-label="Xem thêm">Ch.2</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">HITL</td>
+<td data-label="Đầy đủ">Human-in-the-Loop</td>
+<td data-label="Nghĩa trong sổ tay">Có người duyệt giữa quy trình</td>
+<td data-label="Xem thêm">Ch.4, Ch.9 B.11</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">HTTP</td>
+<td data-label="Đầy đủ">HyperText Transfer Protocol</td>
+<td data-label="Nghĩa trong sổ tay">Giao thức web (lỗi 424, timeout)</td>
+<td data-label="Xem thêm">Ch.6</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">IAM</td>
+<td data-label="Đầy đủ">Identity and Access Management</td>
+<td data-label="Nghĩa trong sổ tay">Quản trị danh tính &amp; quyền AWS</td>
+<td data-label="Xem thêm">Ch.9 A.4</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">IdP</td>
+<td data-label="Đầy đủ">Identity Provider</td>
+<td data-label="Nghĩa trong sổ tay">Hệ định danh gốc (Entra/Google/Okta)</td>
+<td data-label="Xem thêm">Ch.7, Ch.9 A.6</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">JWT</td>
+<td data-label="Đầy đủ">JSON Web Token</td>
+<td data-label="Nghĩa trong sổ tay">Định dạng token có claim <code>aud</code></td>
+<td data-label="Xem thêm">Ch.7</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">KB</td>
+<td data-label="Đầy đủ">Knowledge Base</td>
+<td data-label="Nghĩa trong sổ tay">Kho tri thức chỉ mục hoá</td>
+<td data-label="Xem thêm">Ch.6</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">KMS</td>
+<td data-label="Đầy đủ">Key Management Service</td>
+<td data-label="Nghĩa trong sổ tay">AWS quản lý khóa mã hoá (cấu hình ở Console)</td>
+<td data-label="Xem thêm">Ch.5</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">LLM</td>
+<td data-label="Đầy đủ">Large Language Model</td>
+<td data-label="Nghĩa trong sổ tay">Mô hình ngôn ngữ nền</td>
+<td data-label="Xem thêm">Ch.9 B.3</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">M365</td>
+<td data-label="Đầy đủ">Microsoft 365</td>
+<td data-label="Nghĩa trong sổ tay">Bối cảnh tenant/Teams/Outlook/Purview</td>
+<td data-label="Xem thêm">Ch.5, Ch.7</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">MCP</td>
+<td data-label="Đầy đủ">Model Context Protocol</td>
+<td data-label="Nghĩa trong sổ tay">Chuẩn cắm công cụ ngoài cho AI</td>
+<td data-label="Xem thêm">Ch.6</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">MFA</td>
+<td data-label="Đầy đủ">Multi-Factor Authentication</td>
+<td data-label="Nghĩa trong sổ tay">Xác thực 2 yếu tố</td>
+<td data-label="Xem thêm">Ch.3, Ch.9 A.14</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">OIDC</td>
+<td data-label="Đầy đủ">OpenID Connect</td>
+<td data-label="Nghĩa trong sổ tay">Chuẩn xác thực/federation</td>
+<td data-label="Xem thêm">Ch.7, Ch.9 A.8</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">PII</td>
+<td data-label="Đầy đủ">Personally Identifiable Information</td>
+<td data-label="Nghĩa trong sổ tay">Dữ liệu cá nhân nhận diện được — ẩn danh bằng mã trước khi index</td>
+<td data-label="Xem thêm">Ch.6</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">PKCE</td>
+<td data-label="Đầy đủ">Proof Key for Code Exchange</td>
+<td data-label="Nghĩa trong sổ tay">Chống chặn mã OAuth (public client)</td>
+<td data-label="Xem thêm">Ch.7, Ch.9 A.12</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">QR</td>
+<td data-label="Đầy đủ">Quick Response</td>
+<td data-label="Nghĩa trong sổ tay">Mã QR gắn Authenticator</td>
+<td data-label="Xem thêm">Ch.3</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">RBAC</td>
+<td data-label="Đầy đủ">Role-Based Access Control</td>
+<td data-label="Nghĩa trong sổ tay">Phân quyền theo vai trò</td>
+<td data-label="Xem thêm">Ch.7</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">RAG</td>
+<td data-label="Đầy đủ">Retrieval-Augmented Generation</td>
+<td data-label="Nghĩa trong sổ tay">Tra cứu rồi mới sinh câu trả lời</td>
+<td data-label="Xem thêm">Ch.9 B.7</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">ROI</td>
+<td data-label="Đầy đủ">Return on Investment</td>
+<td data-label="Nghĩa trong sổ tay">Hiệu quả đầu tư — khái niệm tài chính chung, không phải thuật ngữ AWS</td>
+<td data-label="Xem thêm">10-F</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">S3</td>
+<td data-label="Đầy đủ">Amazon Simple Storage Service</td>
+<td data-label="Nghĩa trong sổ tay">Kho đối tượng AWS</td>
+<td data-label="Xem thêm">Ch.6</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">SaaS</td>
+<td data-label="Đầy đủ">Software as a Service</td>
+<td data-label="Nghĩa trong sổ tay">Mô hình phần mềm thuê bao dùng qua trình duyệt — khái niệm chung</td>
+<td data-label="Xem thêm">1.2</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">SDK</td>
+<td data-label="Đầy đủ">Software Development Kit</td>
+<td data-label="Nghĩa trong sổ tay">Bộ thư viện lập trình gọi API AWS (<code>StartAutomationJob</code>…)</td>
+<td data-label="Xem thêm">Ch.7</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">DPA</td>
+<td data-label="Đầy đủ">Data Processing Agreement</td>
+<td data-label="Nghĩa trong sổ tay">Thoả thuận xử lý dữ liệu với AWS/nhà cung cấp — bắt buộc rà khi dùng endpoint bên thứ ba</td>
+<td data-label="Xem thêm">Ch.6, Ch.8</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">SSE</td>
+<td data-label="Đầy đủ">Server-Sent Events</td>
+<td data-label="Nghĩa trong sổ tay">Transport MCP (ít ưu tiên hơn streaming)</td>
+<td data-label="Xem thêm">Ch.6</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">SSO</td>
+<td data-label="Đầy đủ">Single Sign-On</td>
+<td data-label="Nghĩa trong sổ tay">Đăng nhập một lần</td>
+<td data-label="Xem thêm">Ch.3, Ch.9 A.7</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">TCO</td>
+<td data-label="Đầy đủ">Total Cost of Ownership</td>
+<td data-label="Nghĩa trong sổ tay">Tổng chi phí sở hữu (gói + hạ tầng + vượt mức + vận hành) — khái niệm chung</td>
+<td data-label="Xem thêm">2.7, 10-F</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">SLA</td>
+<td data-label="Đầy đủ">Service Level Agreement</td>
+<td data-label="Nghĩa trong sổ tay">Cam kết chất lượng dịch vụ</td>
+<td data-label="Xem thêm">Ch.8</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">TLS</td>
+<td data-label="Đầy đủ">Transport Layer Security</td>
+<td data-label="Nghĩa trong sổ tay">Mã hoá kênh (proxy/TLS inspection gây lỗi kết nối)</td>
+<td data-label="Xem thêm">Ch.3</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">TOTP</td>
+<td data-label="Đầy đủ">Time-based One-Time Password</td>
+<td data-label="Nghĩa trong sổ tay">Mã 6 số đổi 30 giây</td>
+<td data-label="Xem thêm">Ch.3, Ch.9 A.14</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">UI</td>
+<td data-label="Đầy đủ">User Interface</td>
+<td data-label="Nghĩa trong sổ tay">Giao diện</td>
+<td data-label="Xem thêm">Ch.4</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">UPN</td>
+<td data-label="Đầy đủ">User Principal Name</td>
+<td data-label="Nghĩa trong sổ tay">Tên đăng nhập M365 ≠ <code>mail</code></td>
+<td data-label="Xem thêm">Ch.5, Ch.9 A.13</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">URL</td>
+<td data-label="Đầy đủ">Uniform Resource Locator</td>
+<td data-label="Nghĩa trong sổ tay">Địa chỉ web</td>
+<td data-label="Xem thêm">—</td>
+</tr>
+<tr>
+<td data-label="Viết tắt">VPC</td>
+<td data-label="Đầy đủ">Virtual Private Cloud</td>
+<td data-label="Nghĩa trong sổ tay">Mạng riêng AWS — cấu hình ở AWS Console</td>
+<td data-label="Xem thêm">Ch.5, Ch.6</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+</section><section class="sec"><h2 id="phan-i-16-cap-de-nham-doc-khi-co-tranh-cai-trong-cuoc-hop">PHẦN I — 16 cặp dễ nhầm (đọc khi có tranh cãi trong cuộc họp)</h2>
+<ol type="1">
+<li><strong>Index storage vs SPICE</strong> — Index storage = <strong>GB nguyên bản tài liệu</strong> đưa vào cho AI tra cứu ($5/GB vượt mức). SPICE = <strong>dữ liệu BI nạp vào bộ nhớ</strong> cho dashboard ($0,38/GB). <em>Cùng một tệp có thể bị tính ở cả hai</em> nếu bạn vừa cho AI đọc vừa dựng dashboard từ nó. → Ch.2.</li>
+<li><strong>Free/Plus/Max vs Essentials/Professional/Enterprise</strong> — ba gói đầu: <strong>cá nhân</strong>, mua bằng thẻ, không phí hạ tầng. Ba gói sau: <strong>tổ chức</strong>, quản lý qua AWS, có $250 phí hạ tầng.</li>
+<li><strong>Agent hours vs số câu hỏi</strong> — tính theo <strong>giây AI làm việc</strong>, một câu hỏi phức tạp có thể tốn nhiều giờ. Đừng ước lượng chi phí bằng số lượt chat.</li>
+<li><strong>Entitlement vs Limit Profile</strong> — entitlement = <strong>lượng được cấp</strong>; Limit Profile = <strong>van chặn vượt chi</strong>. Có entitlement mà không có limit profile = vẫn có thể phát sinh tiền.</li>
+<li><strong>Flow vs Automate vs Routine</strong> — Flow = quy trình cá nhân/nhóm dựng bằng chat, chạy theo danh tính người bấm. <strong>Automate</strong> = tự động hoá doanh nghiệp ở tầng Console, có phân quyền nhóm &amp; deploy. <strong>Routine</strong> = bộ kích hoạt (lịch/email/sự kiện). Ba thứ khác nhau về <strong>quản trị</strong>, không chỉ về tính năng.</li>
+<li><strong>Space vs Knowledge base vs Reference documents</strong> — Space = vùng làm việc nhiều tệp; KB = kho chỉ mục hoá lớn, phân quyền; reference docs = ≤10 tệp nhúng thẳng vào agent.</li>
+<li><strong>Skills vs Plugins vs Actions</strong> — Skill = kỹ năng tái sử dụng; Plugin = gói năng lực; Action = một thao tác cụ thể trên hệ ngoài (tạo issue, gửi tin).</li>
+<li><strong>Knowledge vs Actions của cùng một tích hợp</strong> — bật Knowledge không tự bật Actions. Kiểm tra <strong>2 ô riêng biệt</strong> cho mỗi connector.</li>
+<li><strong>Sharing vs Permission</strong> — <em>“Việc chia sẻ space không tự động cấp quyền truy cập dữ liệu bên trong.”</em> Share = mở cửa phòng; permission = quyền với từng tài nguyên.</li>
+<li><strong>Publish vs Commit vs Deploy (Automate)</strong> — commit = lưu phiên bản; deploy = đưa vào chạy; publish = công bố cho tổ chức. Quy trình sản xuất cần cả ba bước.</li>
+<li><strong>Session (desktop) vs Session (Reader capacity)</strong> — desktop: phiên đăng nhập ≤30 ngày; Reader: <strong>30 phút đọc = 1 đơn vị tính phí</strong>.</li>
+<li><strong>Reader vs Reader Pro / Author vs Author Pro</strong> — Reader xem; Reader Pro xem + tương tác + AI ($20). Author dựng; Author Pro thêm năng lực cao cấp ($40).</li>
+<li><strong>Trusted Token Issuer vs federated Identity Center</strong> — Trust issuer = Quick <strong>tự tin</strong> token của IdP (Quick đứng giữa). Identity Center = AWS đứng giữa. Chọn <strong>một</strong>, không đổi sau khi tạo.</li>
+<li><strong>UPN vs email (<code>mail</code>)</strong> — UPN để đăng nhập, <code>mail</code> để định danh trùng khớp. Quick desktop <strong>cần <code>mail</code> trong ID token</strong> dù UPN đã đúng.</li>
+<li><strong>Browser extension vs Extension access</strong> — browser extension người dùng tự cài không cần admin; M365/Slack extension cần admin bật <strong>Extension access</strong>.</li>
+<li><strong>Embedding (AI) vs embedding (BI)</strong> — vector biểu diễn văn bản (để tìm ngữ nghĩa) ≠ nhúng dashboard vào ứng dụng.</li>
+</ol>
+<hr/>
+</section><section class="sec"><h2 id="phan-j-tra-nguoc-gap-chu-nay-trong-ui-loi-thi-mo-muc-nao">PHẦN J — Tra ngược: gặp chữ này trong UI/lỗi thì mở mục nào</h2>
+<div class="table-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr>
+<th>Chữ xuất hiện</th>
+<th>Bản chất</th>
+<th>Mở ngay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Chữ xuất hiện">“AWS SSO” trong app Authenticator</td>
+<td data-label="Bản chất">Nhãn của IAM Identity Center</td>
+<td data-label="Mở ngay">Ch.3, Ch.9 A.5</td>
+</tr>
+<tr>
+<td data-label="Chữ xuất hiện"><code>redirect_uri_mismatch</code></td>
+<td data-label="Bản chất">Redirect URI không khớp từng ký tự</td>
+<td data-label="Mở ngay">Ch.9 A.11, Ch.6</td>
+</tr>
+<tr>
+<td data-label="Chữ xuất hiện"><code>AADSTS90002</code></td>
+<td data-label="Bản chất">Tenant ID sai/không tồn tại</td>
+<td data-label="Mở ngay">Ch.9 A.13, Ch.6</td>
+</tr>
+<tr>
+<td data-label="Chữ xuất hiện"><code>no_matching_policy</code></td>
+<td data-label="Bản chất">IAM policy chưa cho phép</td>
+<td data-label="Mở ngay">Ch.6, Ch.9 A.4</td>
+</tr>
+<tr>
+<td data-label="Chữ xuất hiện">HTTP 424 từ MCP</td>
+<td data-label="Bản chất">Server MCP phản hồi vượt 5 phút bị cắt</td>
+<td data-label="Mở ngay">Ch.6 (Mục G)</td>
+</tr>
+<tr>
+<td data-label="Chữ xuất hiện"><code>.well-known/openid-configuration</code></td>
+<td data-label="Bản chất">Trang metadata OIDC — <strong>lấy issuer = bỏ phần này</strong></td>
+<td data-label="Mở ngay">Ch.7, Ch.9 A.8</td>
+</tr>
+<tr>
+<td data-label="Chữ xuất hiện"><code>quicksight</code> (namespace)</td>
+<td data-label="Bản chất">Không gian API của dịch vụ BI, dùng khi gọi AWS CLI/SDK</td>
+<td data-label="Mở ngay">Ch.6, Ch.7</td>
+</tr>
+<tr>
+<td data-label="Chữ xuất hiện"><code>TOOL_CALL_LOGS</code></td>
+<td data-label="Bản chất">Log group ghi nhật ký lệnh công cụ AI gọi</td>
+<td data-label="Mở ngay">Ch.7</td>
+</tr>
+<tr>
+<td data-label="Chữ xuất hiện">“Deployed automation”</td>
+<td data-label="Bản chất">Trạng thái đã triển khai chạy thật</td>
+<td data-label="Mở ngay">Ch.5, Ch.10 D</td>
+</tr>
+<tr>
+<td data-label="Chữ xuất hiện">“Turn on desktop access”</td>
+<td data-label="Bản chất">Bật quyền desktop cho tổ chức</td>
+<td data-label="Mở ngay">Ch.5, Ch.7</td>
+</tr>
+<tr>
+<td data-label="Chữ xuất hiện"><code>amzn.awsapps.com/start</code></td>
+<td data-label="Bản chất">Access portal của Identity Center</td>
+<td data-label="Mở ngay">Ch.3</td>
+</tr>
+<tr>
+<td data-label="Chữ xuất hiện"><code>mgztest</code> / ô “Account name”</td>
+<td data-label="Bản chất">Tên account Quick khi đăng nhập trực tiếp</td>
+<td data-label="Mở ngay">Ch.3</td>
+</tr>
+<tr>
+<td data-label="Chữ xuất hiện"><code>.../sn/oauthcallback</code></td>
+<td data-label="Bản chất">Callback OAuth của Quick</td>
+<td data-label="Mở ngay">Ch.6</td>
+</tr>
+<tr>
+<td data-label="Chữ xuất hiện">“Plan review”</td>
+<td data-label="Bản chất">Bước duyệt kế hoạch trước khi Research chạy sâu</td>
+<td data-label="Mở ngay">Ch.4</td>
+</tr>
+<tr>
+<td data-label="Chữ xuất hiện">“Thinking effort”</td>
+<td data-label="Bản chất">Chiều sâu suy luận → ảnh hưởng chi phí</td>
+<td data-label="Mở ngay">Ch.3, Ch.9 B.4</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sec"><h2 id="phan-k-viet-tat-tieng-viet-thuat-ngu-phan-cung-nguon-noi-dung-ben-thu">PHẦN K — Viết tắt tiếng Việt, thuật ngữ phần cứng &amp; nguồn nội dung bên thứ ba</h2>
+<h3 id="k-1-viet-tat-tieng-viet-dung-trong-vi-du-cua-so-tay">K.1 Viết tắt tiếng Việt dùng trong ví dụ của sổ tay</h3>
+<p><strong>GD&amp;ĐT (Sở GD&amp;ĐT)</strong> — cơ quan quản lý giáo dục cấp tỉnh. Vì mô hình chính quyền <strong>bỏ cấp huyện</strong>, đầu đề văn bản của trường THCS chỉ còn 2 dòng: <code>SỞ GIÁO DỤC VÀ ĐÀO TẠO &lt;TỈNH&gt;</code> → <code>TRƯỜNG &lt;TÊN TRƯỜNG&gt;</code>; <strong>không</strong> thêm dòng “PHÒNG GD&amp;ĐT…”. → Ch.3, Ch.4. <strong>THCS / THPT</strong> — trung học cơ sở (lớp 6–9) / trung học phổ thông (lớp 10–12). <strong>Tổ chuyên môn</strong> — nhóm giáo viên cùng môn trong trường; là đơn vị tự nhiên để chia <strong>Space</strong> và <strong>Library</strong> trong Quick. <strong>HS01, HS02…</strong> — <strong>mã ẩn danh học sinh</strong>, quy tắc bắt buộc khi đưa dữ liệu lớp vào AI (không dán họ tên/SĐT/ảnh, nhất là với học sinh dưới 16 tuổi). → nguyên tắc trong <code>AGENTS.md</code>. <strong>Q&amp;A</strong> — hỏi đáp. <strong>SKKN</strong> — sáng kiến kinh nghiệm (cuối năm giáo viên dùng kho tri thức ở Ch.5–6 của sổ tay để viết).</p>
+<h3 id="k-2-yeu-cau-may-moc-chuong-5">K.2 Yêu cầu máy móc (Chương 5)</h3>
+<p><strong>Apple Silicon / M1+</strong> — dòng chip ARM do Apple tự thiết kế (M1, M2, M3, M4…). App desktop Quick <strong>chạy trên chip này</strong>, không chạy trên Mac đời cũ dùng Intel. <strong>x86_64</strong> — kiến trúc chip 64-bit của Intel/AMD, tức <strong>PC Windows thông thường</strong>. <strong>64-bit</strong> — độ rộng xử lý của hệ điều hành/CPU; phần mềm 64-bit <strong>không</strong> cài được trên Windows 32-bit. <strong>macOS 12 “Monterey”</strong> — tên phiên bản hệ điều hành máy Mac phát hành 2021 → yêu cầu tối thiểu, không phải bản khuyến nghị. <strong>RAM 8 GB</strong> — bộ nhớ làm việc của máy (khác <strong>SPICE</strong> — “RAM” theo nghĩa <em>dịch vụ đám mây</em>, và khác <strong>disk 2 GB</strong> — dung lượng ổ đĩa cần để cài app). <strong>Data center / vùng</strong> — nơi đặt máy chủ; Việt Nam chưa có region AWS → dữ liệu nằm ở nước láng giềng (Singapore/Sydney/Nhật Bản…), liên quan trực tiếp mục data sovereignty.</p>
+<h3 id="k-3-nguon-noi-dung-ben-thu-ba-ma-research-co-the-trich">K.3 Nguồn nội dung bên thứ ba mà Research có thể trích</h3>
+<p>Các tên này xuất hiện trong danh sách nhà cung cấp dữ liệu của Quick Research — <strong>không phải</strong> dữ liệu của tổ chức bạn: <strong>FactSet</strong> (dữ liệu tài chính-chứng khoán) · <strong>IDC</strong> (nghiên cứu thị trường công nghệ) · <strong>S&amp;P Global Market Intelligence</strong> (dữ liệu doanh nghiệp/thị trường) · <strong>US Patents</strong> (toàn văn bằng sáng chế Hoa Kỳ) · <strong>PubMed</strong> (kho trích dẫn/y sinh học công khai). <strong>Ba điều cần nhớ:</strong> (1) chúng chỉ được <em>trích</em> trong báo cáo khi bạn bật/bối cảnh phù hợp; (2) chi phí truy cập các nguồn trả phí này <strong>không</strong> mặc định nằm trong gói Quick — hỏi rõ AWS/trang giá trước khi cam kết; (3) khi đưa báo cáo có trích nguồn bên thứ ra ngoài tổ chức, phải kiểm tra <strong>giấy phép sử dụng lại</strong> theo chuẩn TASL (Title–Author–Source–License).</p>
+<hr/>
+</section><section class="sec"><h2 id="phan-l-thuat-ngu-van-hanh-ten-dich-vu-tu-giao-dien-dinh-dang-tep">PHẦN L — Thuật ngữ vận hành, tên dịch vụ, từ giao diện &amp; định dạng tệp</h2>
+<h3 id="l-1-thuat-ngu-van-hanh-ky-thuat">L.1 Thuật ngữ vận hành kỹ thuật</h3>
+<p><strong>region pinning</strong> — cơ chế <strong>“ghim vùng”</strong>: dữ liệu và phần suy luận chỉ chạy trong region đã chọn, không tràn sang vùng khác. Đây là bằng chứng kỹ thuật để trả lời câu hỏi <em>“dữ liệu của chúng tôi nằm ở đâu”</em> trong hồ sơ triển khai. → Ch.2 Mục 2.2. <strong>wall-clock time</strong> — <strong>thời gian thực tế trôi trên đồng hồ</strong>, khác với cảm giác “tôi chỉ hỏi 1 câu”. Agent hours đo theo khoảng thời gian tác vụ chạy, nên một yêu cầu chia <strong>nhiều bước song song / nhiều tool nối tiếp</strong> có thể ngốn hàng chục phút AI-time dù bạn chỉ ngồi nhìn 2 phút. → Ch.2 Mục 2.3. <strong>polling / start-job + poll-status</strong> — thay vì <strong>giữ kết nối chờ</strong> câu trả lời (bị cắt sau 5 phút → HTTP 424), client gửi lệnh rồi <strong>hỏi trạng thái định kỳ</strong>. Đây là kiểu thiết kế bắt buộc khi gọi công cụ chạy lâu. → Ch.8 Mục 8.2. <strong>pipeline</strong> — “đường ống”: chuỗi bước tự động nối nhau (nguồn → chỉ mục hoá → mô hình → đầu ra). Ví dụ: pipeline Research = objective → plan → thu thập → báo cáo; pipeline index = đọc file từ S3/SharePoint → cắt khối → tạo vector. → Ch.2, Ch.4. <strong>data catalog</strong> — danh mục tập trung mô tả <strong>dữ liệu nằm đâu, ai sở hữu, cấu trúc thế nào</strong>; tổ chức có catalog sẵn thì việc chọn phạm vi index nhanh và ít sai hơn. → Ch.6. <strong>credentials / secret / API key / token</strong> — các loại “giấy tờ” chứng minh quyền: <strong>client secret</strong> (mật khẩu app), <strong>API key</strong> (chuỗi định danh người gọi), <strong>access token</strong> (vé tạm thời). <strong>Nguyên tắc chung:</strong> không dán secret vào tài liệu chung/kênh chat, không commit vào repo; để trong hệ quản lý secret của tổ chức, <strong>người quản trị tự điền</strong> — sổ tay không ghi giá trị thật. → Ch.6, Ch.7. <strong>runtime configuration</strong> — bộ tham số gắn vào automation <strong>lúc chạy</strong>: credentials, người duyệt (HITL resolvers), trigger. → Ch.4 Mục 4.5. <strong>designer</strong> — màn hình soạn automation; bản đang sửa trong designer <strong>chưa chạy thật</strong> cho tới khi deploy. → Ch.4. <strong>expose</strong> — “phơi ra cho hệ khác thấy”: server MCP phải <em>expose</em> discovery metadata; endpoint <em>expose</em> danh sách tool. → Ch.6.</p>
+<h3 id="l-2-ten-dich-vu-nen-tang-duoc-nhac-trong-so-tay">L.2 Tên dịch vụ / nền tảng được nhắc trong sổ tay</h3>
+<p><strong>Của AWS</strong> (là <em>nguồn dữ liệu</em> hoặc <em>dịch vụ lân cận</em>, không phải tính năng Quick): <strong>Redshift</strong> — kho dữ liệu lớn (data warehouse); <strong>Athena</strong> — chạy SQL trực tiếp trên tệp trong S3; <strong>Aurora PostgreSQL</strong> — hệ quản trị CSDL quan hệ do AWS vận hành; <strong>S3 Tables</strong> — định dạng bảng dữ liệu quản ngay trong S3; <strong>Organizations / IAM / KMS / VPC / CloudTrail / CloudWatch / Cost Explorer / Bedrock</strong> — xem Chương 9 Phần A và Mục G. <strong>Bên thứ ba</strong>: <strong>Databricks</strong> và <strong>Snowflake</strong> — nền tảng data warehouse/lakehouse thương mại phổ biến; <strong>PostgreSQL</strong> — CSDL mã nguồn mở; <strong>SharePoint / OneDrive</strong> (kho tệp M365), <strong>Confluence / Jira</strong> (Atlassian), <strong>Salesforce</strong> (CRM), <strong>Google Drive / Gmail</strong>. Tất cả chỉ là <strong>nguồn để Quick đọc hoặc ghi</strong> — dữ liệu vẫn nằm ở hệ gốc, quyền truy cập do hệ gốc quyết định. <strong>neo so sánh</strong> hay dùng khi giải thích sản phẩm: <strong>ChatGPT</strong> (OpenAI — hội thoại thiên về <em>sinh nội dung</em>), <strong>Copilot</strong> (Microsoft — AI gắn trong Office/GitHub). Quick khác ở chỗ là <strong>workspace agent</strong> có index + phân quyền + tự động hoá doanh nghiệp → Ch.1 Mục 1.2.</p>
+<h3 id="l-3-tinh-nang-bi-co-ten-rieng-gap-trong-bang-gia">L.3 Tính năng BI có tên riêng (gặp trong bảng giá)</h3>
+<p><strong>Generative data stories</strong> — Quick Sight <strong>tự viết đoạn văn</strong> mô tả diễn biến/điểm bất thường trong dữ liệu của dashboard. <strong>Scenarios (“what-if”)</strong> — bảng tham số ảo để thử <em>“nếu giá tăng 10% thì biểu đồ thế nào”</em> mà <strong>không sửa dữ liệu thật</strong>. <strong>Executive summary / tóm tắt AI trên dashboard</strong> — phần AI viết ngắn giúp người đọc nắm kết luận mà không phải mở từng biểu đồ. <strong>Alerts</strong> — cảnh báo khi một chỉ số vượt ngưỡng; phí tính theo <strong>mỗi 1.000 metric được đánh giá</strong> → Ch.2 Mục 2.5. <strong>Memory management</strong> — màn hình quản trị dung lượng SPICE (chỉ có trên web/desktop, <strong>không có trên mobile</strong>).</p>
+<h3 id="l-4-tu-chi-thanh-phan-giao-dien-doc-anh-trong-anh-va-huong-dan-noi-bo">L.4 Từ chỉ thành phần giao diện (đọc ảnh trong <code>anh/</code> và hướng dẫn nội bộ)</h3>
+<p><strong>dropdown</strong> — hộp chọn thả xuống. <strong>tab</strong> — thẻ chuyển ngang (Instructions | Capabilities). <strong>sidebar</strong> — cột dọc bên trái (danh sách agent/space). <strong>pane</strong> — khung nội dung tách riêng bên phải. <strong>avatar</strong> — ô ảnh/chữ đại diện người dùng. <strong>dialog / modal</strong> — hộp thoại nổi phải bấm OK/Cancel. <strong>checkbox / ô tích</strong> — chọn nhiều; <strong>radio / ô tròn</strong> — chọn một. <strong>toggle / công tắc</strong> — bật-tắt ngay trên danh sách. <strong>breadcrumb / đường dẫn</strong> — chuỗi phân cấp trang. <strong>placeholder / chữ mờ trong ô</strong> — gợi ý, <strong>không phải</strong> giá trị đã nhập (bẫy phổ biến khi chụp ảnh hướng dẫn).</p>
+<h3 id="l-5-dinh-dang-tep-gap-trong-so-tay">L.5 Định dạng tệp gặp trong sổ tay</h3>
+<p><strong>JSON</strong> — văn bản cấu trúc <code>{ "key": "value" }</code>; Quick dùng để <strong>định nghĩa custom agent</strong> và <strong>import Flow</strong>. <strong>YAML</strong> — cùng vai trò nhưng viết gọn hơn theo thụt lề. <strong>CSV</strong> — bảng dữ liệu phân tách bằng dấu phẩy (dùng cho <strong>bảng điểm ẩn danh HS01…HS40</strong>). <strong>PDF / DOCX / XLSX / PPTX</strong> — tệp Office/Acrobat tải về từ Quick. <strong>Markdown (.md)</strong> — văn bản có ký hiệu <code>#</code>, <code>**</code> — định dạng của chính sổ tay này. <strong>HTML (.html)</strong> — trang web tự chạy; đây là định dạng <strong>game học tập &amp; mô phỏng</strong> trong <code>04_Hoc_Lieu_So_Va_Sang_Tao/</code> (mở bằng trình duyệt, không cần cài gì).</p>
+<hr/>
+<aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
+<p><strong>Quy tắc biên tập:</strong> nếu bạn gặp trong sổ tay một thuật ngữ <strong>không có</strong> ở Chương 9–10, đó là thiếu sót cần bổ sung — hãy báo lại để tôi viết thêm mục.</p>
+</div></aside>
+</section></article></div></div></section>
+<nav class="pager wrap" aria-label="Sang trang khác"><a href="chuong-9.html"><small>← Trang trước · Chương 9</small>Chương 9 — Từ điển khái niệm nền tảng</a><a class="next" href="tra-cuu.html"><small>Tra cứu · Trang tiếp →</small>Tra cứu · Thuật ngữ</a></nav></main>
+<footer class="site-foot"><div class="wrap">
+ <p><strong>Sổ tay Amazon Quick</strong> — hướng dẫn thực hành làm việc với AI agent, dành cho giáo viên và giảng viên, đọc được trên điện thoại và máy tính.</p>
+ <p class="foot-note">Amazon Quick, Amazon Q, Quick Sight, Bedrock và tên các dịch vụ AWS là nhãn hiệu của Amazon; trong sổ tay chúng chỉ được nhắc tới nhằm nhận diện tính năng. Đây là tài liệu độc lập, không phải ấn bản chính thức của AWS. <a href="index.html#nguon">Nguồn tài liệu &amp; ghi nhận</a> · <a href="https://ktzung.github.io/so-tay-amazon-kiro/">Sổ tay Amazon Kiro</a></p>
+</div></footer>
+<script src="assets/app.js"></script>
+</body></html>
