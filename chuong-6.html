@@ -106,7 +106,7 @@
 </section><section class="sec"><h2 id="6-3-microsoft-graph-outlook-onedrive-sharepoint-teams-actions">6.3 Microsoft Graph — Outlook, OneDrive, SharePoint, Teams (Actions)</h2>
 <h3 id="buoc-trong-entra-theo-tai-lieu-goc">Bước trong Entra (theo tài liệu gốc)</h3>
 <ol type="1">
-<li>Đăng nhập <code>entra.microsoft.com</code> — <strong>dùng tài khoản có quyền quản trị app</strong>; tài liệu gốc khuyên dùng tài khoản cá nhân cho bước đăng ký app, nhưng <strong>app phải nằm trong tenant chứa dữ liệu doanh nghiệp</strong>, nếu không người dùng không cấp quyền (consent) được. Hãy thống nhất một account quản trị.</li>
+<li>Đăng nhập <code>entra.microsoft.com</code> bằng <strong>tài khoản có quyền quản trị app</strong>. Tài liệu gốc khuyên dùng tài khoản cá nhân để đăng ký app, nhưng app phải nằm trong tenant chứa dữ liệu doanh nghiệp. Nếu app nằm ở tenant khác, người dùng không cấp quyền (consent) được. Hãy thống nhất một account quản trị.</li>
 <li><strong>App registrations → New registration</strong>.</li>
 <li>Điền:
 <ul>
@@ -116,7 +116,7 @@
 </ul></li>
 <li>Mở app vừa tạo → <strong>lưu Application (client) ID</strong>.</li>
 <li><strong>Certificates &amp; secrets → New client secret</strong> → <strong>lưu Value</strong> (chỉ hiện một lần).</li>
-<li><em>(Khuyến nghị kiểm tra thêm)</em> <strong>API permissions → Add a permission → Microsoft Graph → Delegated</strong> rồi thêm các quyền tối thiểu cho nghiệp vụ (ví dụ <code>Mail.Read</code>, <code>Sites.Read.All</code>) và <strong>Grant admin consent</strong> — tài liệu gốc <strong>bỏ qua bước này</strong>; thiếu scope thì kết nối vẫn login được nhưng action trả 403.</li>
+<li><em>(Nên kiểm tra thêm)</em> Vào <strong>API permissions → Add a permission → Microsoft Graph → Delegated</strong>, thêm các quyền tối thiểu cho nghiệp vụ (ví dụ <code>Mail.Read</code>, <code>Sites.Read.All</code>), rồi bấm <strong>Grant admin consent</strong>. Tài liệu gốc bỏ qua bước này. Thiếu scope thì kết nối vẫn đăng nhập được, nhưng action sẽ trả 403.</li>
 </ol>
 <h3 id="buoc-trong-quick">Bước trong Quick</h3>
 <ol start="7" type="1">
@@ -262,7 +262,7 @@
 </tbody>
 </table></div>
 <aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
-<p><strong>Chỉ Jira Cloud.</strong> Nếu dùng Jira Server/Data Center tự hosted thì không có integration này. Và nhớ: Jira chỉ có <strong>Actions</strong> — Quick <strong>không</strong> index nội dung Jira để trả lời câu hỏi.</p>
+<p><strong>Chỉ Jira Cloud.</strong> Jira Server/Data Center tự hosted không có integration này. Xem lại hệ quả ở Mục 6.1: muốn AI trả lời từ nội dung ticket, phải đưa nội dung sang Confluence.</p>
 </div></aside>
 <hr/>
 </section><section class="sec"><h2 id="6-6-google-drive-qua-mcp-va-nghia-vu-tham-dinh">6.6 Google Drive qua MCP — và nghĩa vụ thẩm định</h2>
@@ -272,7 +272,7 @@
 <li>Điền <strong>Name</strong>, <strong>Description</strong>, <strong>MCP server endpoint</strong>: <code>https://googledrive.run.tools</code> → <strong>Next</strong>.</li>
 <li><strong>Create and continue</strong> → đăng nhập Gmail và cấp quyền → <strong>Next</strong> → <strong>Done</strong>.</li>
 </ol>
-<p>⚠️ <strong>Điểm phải đưa vào hồ sơ an toàn:</strong> <code>googledrive.run.tools</code> là <strong>server MCP của bên thứ ba</strong>, không thuộc Google hay AWS. Trước khi dùng cho dữ liệu thật, bắt buộc: xác minh ai vận hành, chính sách xử lý token/dữ liệu, có log không, và nếu có thể thay bằng <strong>Google Drive connector chính thức</strong> (hỗ trợ cả Knowledge + Actions) thì ưu tiên connector chính thức.</p>
+<p>⚠️ <strong>Điểm phải đưa vào hồ sơ an toàn:</strong> <code>googledrive.run.tools</code> là <strong>server MCP của bên thứ ba</strong>, không thuộc Google hay AWS. Trước khi dùng cho dữ liệu thật, phải xác minh ba điều: ai vận hành server, chính sách xử lý token/dữ liệu, và có ghi log hay không. Nếu thay được bằng <strong>Google Drive connector chính thức</strong> (hỗ trợ cả Knowledge + Actions) thì hãy dùng connector chính thức.</p>
 <hr/>
 </section><section class="sec"><h2 id="6-7-amazon-s3-cung-account-va-cross-account">6.7 Amazon S3 — cùng account và cross-account</h2>
 <h3 id="cung-account-bucket-thuoc-chinh-aws-account-chua-quick">Cùng account (bucket thuộc chính AWS account chứa Quick)</h3>
@@ -281,7 +281,7 @@
 <li>Chọn nguồn: <strong>bucket từ chính tài khoản AWS</strong> hoặc <strong>bucket từ tài khoản AWS khác</strong>.</li>
 <li>Nhập <strong>bucket name</strong> → <strong>Next</strong> → chọn dữ liệu/thư mục muốn đưa vào knowledge base → <strong>Create</strong>.</li>
 </ol>
-<figure class="shot"><div class="shot-scroll"><a class="shot-link" href="assets/anh/040_2_Cho_n_Add_bucket_de_the_m_Nha_n_Next.png" rel="noopener" target="_blank"><img alt="Them bucket" decoding="async" loading="lazy" src="assets/anh/040_2_Cho_n_Add_bucket_de_the_m_Nha_n_Next.png"/></a></div><figcaption><span class="shot-tag">Hình 1</span><span class="shot-ref">Them bucket</span></figcaption></figure> <figure class="shot"><div class="shot-scroll"><a class="shot-link" href="assets/anh/043_Cho_n_du_lie_u_muo_n_the_m_va_o_knowledge_.png" rel="noopener" target="_blank"><img alt="Chon du lieu" decoding="async" loading="lazy" src="assets/anh/043_Cho_n_du_lie_u_muo_n_the_m_va_o_knowledge_.png"/></a></div><figcaption><span class="shot-tag">Hình 2</span><span class="shot-ref">Chon du lieu</span></figcaption></figure>
+<figure class="shot"><div class="shot-scroll"><a class="shot-link" href="assets/anh/040_2_Cho_n_Add_bucket_de_the_m_Nha_n_Next.png" rel="noopener" target="_blank"><img alt="Thêm bucket" decoding="async" loading="lazy" src="assets/anh/040_2_Cho_n_Add_bucket_de_the_m_Nha_n_Next.png"/></a></div><figcaption><span class="shot-tag">Hình 1</span><span class="shot-ref">Thêm bucket</span></figcaption></figure> <figure class="shot"><div class="shot-scroll"><a class="shot-link" href="assets/anh/043_Cho_n_du_lie_u_muo_n_the_m_va_o_knowledge_.png" rel="noopener" target="_blank"><img alt="Chọn dữ liệu" decoding="async" loading="lazy" src="assets/anh/043_Cho_n_du_lie_u_muo_n_the_m_va_o_knowledge_.png"/></a></div><figcaption><span class="shot-tag">Hình 2</span><span class="shot-ref">Chọn dữ liệu</span></figcaption></figure>
 <h3 id="cross-account-bucket-o-aws-account-khac-chi-trong-cung-region">Cross-account (bucket ở AWS account khác) — <strong>chỉ trong cùng region</strong></h3>
 <ol type="1">
 <li>Trong Quick: bấm <strong>Copy policy</strong> để lấy JSON policy mẫu.</li>
@@ -300,7 +300,7 @@
 <p><em>(Version <code>"2012-10-17"</code>. Giữ nguyên Sid — AWS dựa vào đó để nhận diện quyền dành cho Quick.)</em></p>
 <ol start="5" type="1">
 <li><strong>Đường dẫn admin:</strong> <em>Permissions → AWS resources → Select S3 buckets → “S3 Buckets You Can Access Across AWS”</em>.</li>
-<li>Có tuỳ chọn <strong>“Restrict bucket access to knowledge base creator”</strong> → bật nếu muốn mỗi KB chỉ người tạo ra nó thấy được.</li>
+<li>Có tuỳ chọn <strong>“Restrict bucket access to knowledge base creator”</strong> → bật nếu muốn mỗi KB chỉ hiện với đúng người tạo ra nó.</li>
 </ol>
 <p>Ảnh các bước bucket policy: <code>044</code>→<code>049</code>.</p>
 <hr/>

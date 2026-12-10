@@ -35,7 +35,7 @@
 <section class="ch-banner"><div class="wrap"><span class="ch-ghost">01</span><p class="ch-eyebrow">Chương 1 · Amazon Quick là gì</p><h1>AMAZON QUICK LÀ GÌ (bản chất, kiến trúc, tên gọi)</h1><p class="ch-lead">Cập nhật: 07-12-2026 · Nguồn: docs.aws.amazon.com/quick/latest/userguide/what-is.html , aws.amazon.com/quick/pricing/ , thông báo ra mắt 09-10-2025</p><ul class="ch-meta"><li><b>8</b>mục</li><li><b>3</b>bảng</li><li><b>1</b>hộp lưu ý</li><li><b>1</b>khối mã</li></ul></div></section><section class="doc"><div class="wrap"><div class="doc-grid"><nav class="toc" id="toc" aria-label="Mục lục trang này"><p class="toc-title">Mục lục trang này</p><ul><li><a href="#1-1-goi-ten-cho-dung-tranh-hieu-nham-khi-tra-tai-lieu" class="lvl2">1.1 Gọi tên cho đúng — tránh hiểu nhầm khi tra tài liệu</a><ul></ul></li><li><a href="#1-2-ban-chat-mot-workspace-agent-khong-phai-mot-chatbot" class="lvl2">1.2 Bản chất: một workspace agent , không phải một chatbot</a><ul></ul></li><li><a href="#1-3-ban-do-thanh-phan-day-la-muc-luc-that-cua-san-pham" class="lvl2">1.3 Bản đồ thành phần (đây là mục lục thật của sản phẩm)</a><ul></ul></li><li><a href="#1-4-dieu-gi-dung-chung-dieu-gi-tach-rieng" class="lvl2">1.4 Điều gì dùng chung, điều gì tách riêng</a><ul></ul></li><li><a href="#1-5-ai-duoc-lam-gi-vai-tro-va-quyen-rut-gon" class="lvl2">1.5 Ai được làm gì — vai trò và quyền (rút gọn)</a><ul></ul></li><li><a href="#1-6-region-cho-de-vap-nhat-khi-lap-ho-so-trien-khai" class="lvl2">1.6 Region: chỗ dễ vấp nhất khi lập hồ sơ triển khai</a><ul></ul></li><li><a href="#1-7-nhung-gi-quick-khong-thay-the" class="lvl2">1.7 Những gì Quick không thay thế</a><ul></ul></li><li><a href="#1-8-ba-viec-nen-lam-trong-tuan-dau" class="lvl2">1.8 Ba việc nên làm trong tuần đầu</a><ul></ul></li></ul></nav><article class="prose"><section class="sec sec-intro">
 <p><em>Cập nhật: 07-12-2026 · Nguồn: <code>docs.aws.amazon.com/quick/latest/userguide/what-is.html</code>, <code>aws.amazon.com/quick/pricing/</code>, thông báo ra mắt 09-10-2025</em></p>
 <aside class="cal cal-tip"><p class="cal-title"><span class="cal-ico"><svg aria-hidden="true" viewbox="0 0 20 20"><path d="M10 2.6a4.6 4.6 0 0 0-2.7 8.4v1.6h5.4V11A4.6 4.6 0 0 0 10 2.6Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"></path><path d="M8.3 15.4h3.4M9 17.6h2" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"></path></svg></span><span>Lưu ý</span><button class="cal-copy" type="button">Sao chép</button></p><div class="cal-body">
-<p><strong>Thuật ngữ xuất hiện trong chương</strong> — giải thích đầy đủ ở <a href="chuong-9.html">Chương 9</a> và <a href="chuong-10.html">Chương 10</a>: <strong>agent</strong> = AI tự lập kế hoạch rồi gọi công cụ, khác chatbot “trả lời rồi dừng” → <a class="term-ref" href="chuong-9.html#b-1-agent-tac-nhan-ai" title="Mở mục giải thích: 9-B.1">9-B.1</a> · <strong>chỉ mục hoá (index)</strong> = đọc &amp; cắt tài liệu thành đoạn nhỏ để AI tra theo nghĩa → <a class="term-ref" href="chuong-9.html#b-6-chi-muc-hoa-indexing-chunk-embedding-tim-kiem-ngu-nghia-vector" title="Mở mục giải thích: 9-B.6">9-B.6</a> · <strong>SPICE</strong> = bản sao dữ liệu nạp bộ nhớ để dashboard phản hồi tức thì → <a class="term-ref" href="chuong-10.html#phan-e-thuat-ngu-bi-aws-quick-sight" title="Mở mục giải thích: 10-E">10-E</a> · <strong>Topic</strong> = “từ điển” cho phép hỏi bằng ngôn ngữ thường ngày → <a class="term-ref" href="chuong-10.html#phan-e-thuat-ngu-bi-aws-quick-sight" title="Mở mục giải thích: 10-E">10-E</a> · <strong>region</strong> = vùng địa lý nơi dữ liệu bạn nằm → <a class="term-ref" href="chuong-9.html#a-3-region-vung-dia-ly" title="Mở mục giải thích: 9-A.3">9-A.3</a> · <strong>guardrail</strong> = chốt chặn nội dung/nguồn do admin đặt → <a class="term-ref" href="chuong-10.html#phan-f-thuat-ngu-chi-phi-han-muc-quan-tri" title="Mở mục giải thích: 10-F">10-F</a> · <strong>HITL</strong> = có người duyệt giữa quy trình → <a class="term-ref" href="chuong-9.html#b-11-hitl-human-in-the-loop-nguoi-duyet-giua-chung" title="Mở mục giải thích: 9-B.11">9-B.11</a> · <strong>CloudTrail</strong> = nhật ký cuộc gọi API AWS · <strong>CloudWatch</strong> = nơi chứa log · <strong>Cost Explorer</strong> = tra hoá đơn AWS → Mục J Ch.10 · <strong>data sovereignty</strong> = dữ liệu ở nước nào thì luật nước đó chi phối → <a class="term-ref" href="chuong-10.html#phan-f-thuat-ngu-chi-phi-han-muc-quan-tri" title="Mở mục giải thích: 10-F">10-F</a> · <strong>BYO Bedrock / Amazon Q Business index</strong> = <em>dịch vụ AWS láng giềng</em> (không phải tính năng Quick): Bedrock = nền tảng xây AI/RAG của AWS, Q Business = trợ lý doanh nghiệp đời trước của Quick — “BYO” nghĩa là Quick cho phép <strong>mang chỉ mục đã có sẵn</strong> từ hai dịch vụ đó vào dùng → <a class="term-ref" href="chuong-10.html#phan-d-thuat-ngu-san-pham-amazon-quick" title="Mở mục giải thích: 10-D">10-D</a> (BYO index).</p>
+<p><strong>Thuật ngữ xuất hiện trong chương</strong> — giải thích đầy đủ ở <a href="chuong-9.html">Chương 9</a> và <a href="chuong-10.html">Chương 10</a>: <strong>agent</strong> = AI tự lập kế hoạch rồi gọi công cụ, khác chatbot “trả lời rồi dừng” → <a class="term-ref" href="chuong-9.html#b-1-agent-tac-nhan-ai" title="Mở mục giải thích: 9-B.1">9-B.1</a> · <strong>chỉ mục hoá (index)</strong> = đọc &amp; cắt tài liệu thành đoạn nhỏ để AI tra theo nghĩa → <a class="term-ref" href="chuong-9.html#b-6-chi-muc-hoa-indexing-chunk-embedding-tim-kiem-ngu-nghia-vector" title="Mở mục giải thích: 9-B.6">9-B.6</a> · <strong>SPICE</strong> = bản sao dữ liệu nạp bộ nhớ để dashboard phản hồi tức thì → <a class="term-ref" href="chuong-10.html#phan-e-thuat-ngu-bi-aws-quick-sight" title="Mở mục giải thích: 10-E">10-E</a> · <strong>Topic</strong> = “từ điển” cho phép hỏi bằng ngôn ngữ thường ngày → <a class="term-ref" href="chuong-10.html#phan-e-thuat-ngu-bi-aws-quick-sight" title="Mở mục giải thích: 10-E">10-E</a> · <strong>region</strong> = vùng địa lý nơi dữ liệu bạn nằm → <a class="term-ref" href="chuong-9.html#a-3-region-vung-dia-ly" title="Mở mục giải thích: 9-A.3">9-A.3</a> · <strong>guardrail</strong> = chốt chặn nội dung/nguồn do admin đặt → <a class="term-ref" href="chuong-10.html#phan-f-thuat-ngu-chi-phi-han-muc-quan-tri" title="Mở mục giải thích: 10-F">10-F</a> · <strong>HITL</strong> = có người duyệt giữa quy trình → <a class="term-ref" href="chuong-9.html#b-11-hitl-human-in-the-loop-nguoi-duyet-giua-chung" title="Mở mục giải thích: 9-B.11">9-B.11</a> · <strong>CloudTrail</strong> = nhật ký cuộc gọi API AWS · <strong>CloudWatch</strong> = nơi chứa log · <strong>Cost Explorer</strong> = tra hoá đơn AWS → Mục J Ch.10 · <strong>data sovereignty</strong> = dữ liệu ở nước nào thì luật nước đó chi phối → <a class="term-ref" href="chuong-10.html#phan-f-thuat-ngu-chi-phi-han-muc-quan-tri" title="Mở mục giải thích: 10-F">10-F</a> · <strong>BYO Bedrock / Amazon Q Business index</strong> = <em>hai dịch vụ AWS riêng biệt nằm cạnh Quick</em> (không phải tính năng của Quick): Bedrock = nền tảng xây AI/RAG của AWS, Q Business = trợ lý doanh nghiệp đời trước của Quick — “BYO” nghĩa là Quick cho phép <strong>mang chỉ mục đã có sẵn</strong> từ hai dịch vụ đó vào dùng → <a class="term-ref" href="chuong-10.html#phan-d-thuat-ngu-san-pham-amazon-quick" title="Mở mục giải thích: 10-D">10-D</a> (BYO index).</p>
 </div></aside>
 <hr/>
 </section><section class="sec"><h2 id="1-1-goi-ten-cho-dung-tranh-hieu-nham-khi-tra-tai-lieu">1.1 Gọi tên cho đúng — tránh hiểu nhầm khi tra tài liệu</h2>
@@ -56,12 +56,12 @@
 <td data-label="Hệ quả khi dùng">Tài liệu nội bộ, email mời, tên bot cũ (“Amazon Quick Suite” trong Slack/Teams) vẫn giữ tên này — <strong>cùng một sản phẩm</strong></td>
 </tr>
 <tr>
-<td data-label="Thực tế">Tài liệu hiện tại brand là <strong>“AWS Quick”</strong>, thường gọi tắt <strong>“Quick”</strong></td>
-<td data-label="Hệ quả khi dùng">Khi Google, hãy tìm <code>AWS Quick &lt;tính năng&gt;</code>; <code>docs.aws.amazon.com/quick/latest/userguide/</code> là kho hướng dẫn chính</td>
+<td data-label="Thực tế">Tài liệu hiện tại dùng nhãn <strong>“AWS Quick”</strong>, thường gọi tắt là <strong>“Quick”</strong></td>
+<td data-label="Hệ quả khi dùng">Khi tìm trên Google, hãy gõ <code>AWS Quick &lt;tính năng&gt;</code>; <code>docs.aws.amazon.com/quick/latest/userguide/</code> là kho hướng dẫn chính.</td>
 </tr>
 <tr>
 <td data-label="Thực tế">URL đăng ký vẫn dùng tham số <code>app=AmazonQuickSuite</code></td>
-<td data-label="Hệ quả khi dùng">Đừng tưởng nhầm đường dẫn khác sản phẩm</td>
+<td data-label="Hệ quả khi dùng">Đừng nhầm đây là đường dẫn của sản phẩm khác</td>
 </tr>
 <tr>
 <td data-label="Thực tế"><em>“AWS Quick evolved from Amazon QuickSight. QuickSight continues as AWS Quick Sight”</em></td>
@@ -72,13 +72,13 @@
 <p><strong>Trong sổ tay này:</strong> “Quick” = toàn bộ nền tảng; “Quick Sight” = phần BI; “AWS” = nơi quản trị tài khoản &amp; hoá đơn.</p>
 <hr/>
 </section><section class="sec"><h2 id="1-2-ban-chat-mot-workspace-agent-khong-phai-mot-chatbot">1.2 Bản chất: một <em>workspace agent</em>, không phải một chatbot</h2>
-<p>Ba lớp năng lực phân biệt Quick với ChatGPT/Copilot:</p>
+<p>Quick khác ChatGPT/Copilot ở ba lớp năng lực sau:</p>
 <ol type="1">
 <li><strong>Nói được với dữ liệu của tổ chức</strong> — Quick tự chỉ mục hoá tài liệu từ SharePoint, OneDrive, Google Drive, S3, Confluence… (gọi là <em>Knowledge</em>), rồi trả lời <strong>có trích dẫn nguồn</strong> và <strong>giới hạn trong những gì bạn có quyền xem</strong>. Nguyên tắc nền tảng trong tài liệu AWS: <em>“An agent never goes beyond your access.”</em></li>
 <li><strong>Làm được việc thật</strong> — qua <em>Actions</em> (kết nối OAuth tới Jira, Slack, Microsoft Graph…), Quick viết/đọc ngược lại hệ thống nguồn: tạo issue, gửi tin nhắn, cập nhật bản ghi.</li>
 <li><strong>Tự động hoá được</strong> — <em>Flows</em> (quy trình có cấu trúc, ai cũng tạo được), <em>Routines</em> (lịch chạy), <em>Automate</em> (điều phối đa bước có người duyệt).</li>
 </ol>
-<p>Điểm cần nói rõ với lãnh đạo: <strong>Quick không “học lỏm” dữ liệu của bạn để huấn luyện mô hình chung</strong>, và mọi câu trả lời chỉ dựa trên tập tài liệu mà người hỏi được phép truy cập. Vì vậy phần lớn công việc triển khai nằm ở <strong>phân quyền và chọn nguồn dữ liệu</strong>, không ở việc “vặt prompt”.</p>
+<p>Điểm cần nói rõ với lãnh đạo: <strong>Quick không “học lỏm” dữ liệu của bạn để huấn luyện mô hình chung</strong>. Vì vậy phần lớn công việc triển khai nằm ở <strong>phân quyền và chọn nguồn dữ liệu</strong>, chứ không ở cách viết câu hỏi (prompt).</p>
 <hr/>
 </section><section class="sec"><h2 id="1-3-ban-do-thanh-phan-day-la-muc-luc-that-cua-san-pham">1.3 Bản đồ thành phần (đây là mục lục thật của sản phẩm)</h2>
 <pre class="lst"><span class="lst-cap">Văn bản</span><code>AWS Quick
@@ -106,8 +106,8 @@
 <p>Mỗi nhánh có chương riêng trong sổ tay này — xem <a href="gioi-thieu.html">Mục lục tổng</a>.</p>
 <hr/>
 </section><section class="sec"><h2 id="1-4-dieu-gi-dung-chung-dieu-gi-tach-rieng">1.4 Điều gì dùng chung, điều gì tách riêng</h2>
-<p><strong>Dùng chung (một đồng hồ đo duy nhất):</strong> mọi tính năng AI — Chat, Research, Flows, Automate, sinh tài liệu, custom agent/app — đều trừ vào cùng một kho <strong>agent hours</strong>, đo <strong>từng giây</strong>, bất kể bạn dùng web, desktop, mobile hay extension. Chi tiết và bẫy tính tiền ở <a href="chuong-2.html">Chương 2</a>.</p>
-<p><strong>Tách riêng (tiền khác nhau, hạn mức khác nhau):</strong> - <strong>Index storage</strong> — dung lượng <em>gốc</em> của tài liệu được đưa vào chỉ mục để AI trả lời. Tính theo GB/tháng, $5/GB khi vượt pool. - <strong>SPICE</strong> — bộ nhớ in-memory cho dashboard Quick Sight. Tính theo GB/tháng $0.38, kèm 10 GB mỗi Author. - <strong>Phí hạ tầng $250/account/tháng</strong> — chỉ gói tổ chức, miễn trong trial.</p>
+<p><strong>Dùng chung (một đồng hồ đo duy nhất):</strong> mọi tính năng AI — Chat, Research, Flows, Automate, sinh tài liệu, custom agent/app — đều trừ vào cùng một kho <strong>agent hours</strong>. Hệ thống đo <strong>từng giây</strong>, không phân biệt bạn dùng web, desktop, mobile hay extension. Chi tiết và bẫy tính tiền ở <a href="chuong-2.html">Chương 2</a>.</p>
+<p><strong>Tách riêng (tiền khác nhau, hạn mức khác nhau):</strong> - <strong>Index storage</strong> — dung lượng <em>gốc</em> của tài liệu được đưa vào chỉ mục để AI trả lời. Tính theo GB/tháng, $5/GB khi vượt pool. - <strong>SPICE</strong> — bộ nhớ in-memory cho dashboard Quick Sight. Giá $0,38/GB/tháng, mỗi Author được kèm 10 GB. - <strong>Phí hạ tầng $250/account/tháng</strong> — chỉ gói tổ chức, miễn trong trial.</p>
 <hr/>
 </section><section class="sec"><h2 id="1-5-ai-duoc-lam-gi-vai-tro-va-quyen-rut-gon">1.5 Ai được làm gì — vai trò và quyền (rút gọn)</h2>
 <div class="table-scroll"><table>
@@ -145,9 +145,9 @@
 <hr/>
 </section><section class="sec"><h2 id="1-6-region-cho-de-vap-nhat-khi-lap-ho-so-trien-khai">1.6 Region: chỗ dễ vấp nhất khi lập hồ sơ triển khai</h2>
 <ul>
-<li>Trang giá liệt kê <strong>rất nhiều region khả dụng cho Quick Sight</strong>, nhưng <strong>các tính năng agentic của Quick chỉ chạy ở một phần region</strong> (kiểm tra ngày 07-12-2026: khoảng 12 region; danh sách chính thức thay đổi theo quý).</li>
+<li>Trang giá liệt kê <strong>rất nhiều region khả dụng cho Quick Sight</strong>, nhưng <strong>các tính năng agentic của Quick chỉ chạy ở một số region</strong> (kiểm tra ngày 07-12-2026: khoảng 12 region; danh sách chính thức thay đổi theo quý).</li>
 <li><strong>Apps in AWS Quick</strong> chỉ có ở <code>us-east-1</code>, <code>us-west-2</code>, <code>eu-west-1</code>, <code>ap-southeast-2</code>.</li>
-<li><strong>Việt Nam chưa có region AWS</strong> → nếu yêu cầu “dữ liệu không ra khỏi lãnh thổ”, phải làm rõ với pháp chế rằng Quick là dịch vụ vùng: bạn chọn region <em>khả dụng gần nhất</em>, không phải region tuỳ ý. Region mặc định khi tạo tài khoản là <strong>us-east-1</strong> và <strong>không đổi được sau khi tạo</strong>.</li>
+<li><strong>Việt Nam chưa có region AWS.</strong> Nếu đơn vị đặt yêu cầu “dữ liệu không ra khỏi lãnh thổ”, bạn cần trao đổi riêng với bộ phận pháp chế: Quick là dịch vụ vùng, nên chỉ chọn được region <em>gần nhất trong danh sách khả dụng</em>, không chọn tuỳ ý. Region mặc định khi tạo tài khoản là <strong>us-east-1</strong> và <strong>không đổi được sau khi tạo</strong>.</li>
 <li><strong>Việc phải làm:</strong> mở trang region của AWS Quick, ghi lại region dự định dùng + ảnh chụp + ngày, đưa vào hồ sơ thẩm định. Đừng sao chép danh sách region từ tài liệu cũ.</li>
 </ul>
 <hr/>
@@ -170,7 +170,7 @@
 </tr>
 <tr>
 <td data-label="Kỳ vọng thường gặp">“Trả lời luôn đúng”</td>
-<td data-label="Thực tế cần nói rõ">Có trích dẫn để kiểm chứng, nhưng vẫn có lỗi suy luận. Quy tắc bắt buộc: <strong>người có trách nhiệm duyệt trước khi dùng ra quyết định/ban hành</strong></td>
+<td data-label="Thực tế cần nói rõ">Có trích dẫn để kiểm chứng, nhưng vẫn có lỗi suy luận. Quy tắc bắt buộc: <strong>người có trách nhiệm phải duyệt trước khi dùng kết quả để ra quyết định hoặc ban hành</strong></td>
 </tr>
 <tr>
 <td data-label="Kỳ vọng thường gặp">“Rẻ vì tính theo user”</td>
@@ -178,11 +178,11 @@
 </tr>
 <tr>
 <td data-label="Kỳ vọng thường gặp">“Thay được BI/Copilot đang dùng”</td>
-<td data-label="Thực tế cần nói rõ">Quick Sight đủ làm BI phổ thông; dashboard phức tạp/embedding quy mô lớn vẫn cần so sánh riêng theo giá Capacity (Mục 2.5)</td>
+<td data-label="Thực tế cần nói rõ">Quick Sight đủ làm BI phổ thông. Với dashboard phức tạp hoặc embedding quy mô lớn, bạn vẫn phải so sánh riêng theo giá Capacity (Mục 2.5)</td>
 </tr>
 <tr>
 <td data-label="Kỳ vọng thường gặp">“Cứ lên mạng là dùng được”</td>
-<td data-label="Thực tế cần nói rõ">Nhiều tính năng (desktop, extension M365, Automate, Quick Sight) <strong>phụ thuộc tài khoản được cấp phép qua AWS Console/IAM Identity Center</strong>, không có với gói Free/Plus</td>
+<td data-label="Thực tế cần nói rõ">Nhiều tính năng (desktop, extension M365, Automate, Quick Sight) <strong>phụ thuộc tài khoản được cấp phép qua AWS Management Console/IAM Identity Center</strong>, không có với gói Free/Plus</td>
 </tr>
 </tbody>
 </table></div>
